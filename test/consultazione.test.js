@@ -146,8 +146,8 @@ check("KRAS PDAC: il badge NCCN dichiara 2A/2B e «non Cat 1» (la legenda dello
   /NCCN cat\. 2A\/2B, non Cat 1/.test(krasPdac.evidence) && evBadgesTesto(krasPdac.evidence).some(t => /non Cat 1/.test(t)));
 check("KRAS PDAC: in nota NCCN «non consultate (accesso riservato)»; nessun riferimento all'adattamento polacco né a versione/categorie NCCN (decisione di Filippo 05/12/2026)",
   /linee guida NCCN non consultate \(accesso riservato\)/.test(krasPdac.note) && !/adattamento polacco|v3\.2026|2A|2B/.test(krasPdac.note + krasPdac.drug + krasPdac.action + krasPdac.referto));
-check("KRAS PDAC: referto di Filippo (G12C bersaglio di inibitori specifici, da valutare in sede multidisciplinare); label FDA, EMA e AIFA in nota",
-  krasPdac.referto === "Identificata mutazione di {GENI} ({variante}). La variante G12C è bersaglio di inibitori specifici (sotorasib, adagrasib), da valutare in sede multidisciplinare."
+check("KRAS PDAC: referto di Filippo con segnaposto [variante] da compilare e blocco opzionale [Per variante G12C: …]; nessun segnaposto {variante} non sostituito; label FDA, EMA e AIFA in nota",
+  krasPdac.referto === "Identificata mutazione di {GENI} ([variante]). [Per variante G12C: bersaglio di inibitori specifici (sotorasib, adagrasib), da valutare in sede multidisciplinare.]" && !/\{variante\}/.test(krasPdac.referto)
   && /nelle label FDA consultate \(sotorasib 01\/2025, adagrasib 08\/2026\) il PDAC non è indicato/.test(krasPdac.note) && /indicazione EMA nel PDAC non reperita al 05\/12\/2026/.test(krasPdac.note));
 check("KRAS PDAC: la nota separa label FDA, EMA e AIFA",
   /indicazione EMA nel PDAC non reperita al 05\/12\/2026 \(EPAR Lumykras e Krazati: solo NSCLC\); stato AIFA non reperito al 05\/12\/2026/.test(krasPdac.note) && /da valutare in sede multidisciplinare/.test(krasPdac.action));
@@ -616,7 +616,7 @@ check("MSI CRC (441): link diretti a EPAR Opdivo/Yervoy e alle GU delle determin
   ["https://www.ema.europa.eu/en/medicines/human/EPAR/opdivo", "https://www.ema.europa.eu/en/medicines/human/EPAR/yervoy", "https://www.gazzettaufficiale.it/eli/gu/2022/11/02/256/sg/pdf", "https://www.gazzettaufficiale.it/eli/gu/2026/04/28/97/sg/pdf"].every(u => msiC.note.includes(u)));
 check("MSI CRC (441): screening Lynch, referto, IHC e classificazione invariati; nessuno stato negativo",
   /dMMR → test germinale Lynch$/.test(msiC.action) && /^Pannello Bethesda esteso 126 marcatori\. MSI-H → IO in I linea\. dMMR → screening Lynch\./.test(msiC.note)
-  && /predittivo di risposta a pembrolizumab in prima linea e impone approfondimento per sindrome di Lynch/.test(msiC.referto)
+  && /predittivo di risposta a pembrolizumab e impone approfondimento per sindrome di Lynch/.test(msiC.referto) && /pembrolizumab I linea/.test(msiC.action)
   && msiC.ihc && msiC.ihc.type === "primary" && msiC.prio === "D" && msiC.role === "misto" && msiC.evidence === "FDA I linea · EMA · NCCN Cat 1 · AIOM"
   && JSON.stringify(msiC.type) === '["msi"]' && !NEG.test(tutto(msiC)), msiC.evidence);
 check("POLE CRC e ERBB2 CRC: classificazione invariata (tipo, ruolo, priorità, farmaci, badge)",
@@ -843,13 +843,15 @@ const TOCCATE_12 = [["crc","ERBB2"],["crc","POLE"],["crc","BAT25"],["nsclc","ROS
   ["mammella","ERBB2"],["mammella","ESR1"],["mammella","PIK3CA"],["melanoma","BRAF"],["melanoma","NRAS"],["melanoma","KIT"],["melanoma","GNAQ"],["pancreas","KRAS"],["pancreas","FGFR2"],["pancreas","IDH1"],
   ["pancreas","BAT25"],["pancreas","NRG1"],["gist","PDGFRA"],["tiroide","BRAF"],["tiroide","RET"],["glioma","IDH1"],["glioma","BRAF"],["agnostico","NTRK1"],["agnostico","RET"],["agnostico","POLE"]];
 const refCampi = e => [e.referto, e.referto_diag, e.referto_pred].filter(Boolean).join(" ");
-const violazioni = TOCCATE_12.map(([sc, g]) => [sc, g, refCampi(entryDi(sc, g))]).filter(([, , t]) => /https?:|\d{2}\/\d{2}\/\d{4}|non reperit|\bFDA\b|\bEMA\b|\bEU\b|\bAIFA\b|NCCN|ESMO|AIOM|L\. 648|approvat|autorizzat|indicazione (EMA|EU|FDA)/i.test(t));
-check("nessun campo referto delle card toccate nel giro 12/2026 contiene link, date gg/mm/aaaa, «non reperito» o stato regolatorio/linee guida (EMA, AIFA, FDA, NCCN, ESMO, AIOM, L. 648/96)", violazioni.length === 0, violazioni.map(v => v[0] + "/" + v[1]).join(" "));
+const violazioni = TOCCATE_12.map(([sc, g]) => [sc, g, refCampi(entryDi(sc, g))]).filter(([, , t]) => /https?:|\d{2}\/\d{2}\/\d{4}|non reperit|prima linea|\bI linea\b|\bFDA\b|\bEMA\b|\bEU\b|\bAIFA\b|NCCN|ESMO|AIOM|L\. 648|approvat|autorizzat|indicazione (EMA|EU|FDA)/i.test(t));
+check("nessun campo referto delle card toccate nel giro 12/2026 contiene link, date gg/mm/aaaa, «non reperito» o stato regolatorio/linee guida (EMA, AIFA, FDA, NCCN, ESMO, AIOM, L. 648/96) o linea di terapia", violazioni.length === 0, violazioni.map(v => v[0] + "/" + v[1]).join(" "));
 check("tutte le card toccate esistono (lista di controllo valida)", TOCCATE_12.every(([sc, g]) => entryDi(sc, g)), TOCCATE_12.filter(([sc, g]) => !entryDi(sc, g)).join(" "));
 check("MSI gastrico: in note e action le indicazioni EMA di I linea basate su PD-L1 (pembrolizumab CPS ≥1, gastrico e GEJ; nivolumab CPS ≥5, HER2-negativo, gastrico/GEJ/esofageo), con link EPAR",
   msiG.note.includes("pembrolizumab + chemioterapia a base di fluoropirimidina e platino, adenocarcinoma gastrico o della GEJ HER2-negativo, PD-L1 CPS ≥1 (con trastuzumab se HER2-positivo, CPS ≥1) (https://www.ema.europa.eu/en/medicines/human/EPAR/keytruda)")
   && msiG.note.includes("nivolumab + chemioterapia a base di fluoropirimidina e platino, adenocarcinoma gastrico, della GEJ o esofageo HER2-negativo, PD-L1 CPS ≥5 (https://www.ema.europa.eu/en/medicines/human/EPAR/opdivo)")
   && /dipendono da PD-L1, non dallo stato MSI"?$/.test(msiG.action), msiG.action.slice(-200));
+check("referti: nessun segnaposto tra graffe diverso da {GENI} (makeRef sostituisce solo {GENI})",
+  SC.every(sc => sc.entries.every(e => !/\{(?!GENI\})[^}]*\}/.test([e.referto, e.referto_diag, e.referto_pred].filter(Boolean).join(" ")))));
 check("CLAUDE.md e AGENTS.md riportano la regola sui campi referto",
   ["CLAUDE.md", "AGENTS.md"].every(f => require("fs").readFileSync(require("path").join(__dirname, "..", f), "utf8").includes("no regulatory or guideline status of any kind (EMA, AIFA, FDA, NCCN, ESMO, AIOM included)")));
 
