@@ -703,6 +703,18 @@ check("pancreas/vie biliari: farmaci e badge invariati; last_review 2026-12 su t
   && SC.find(s => s.id === "pancreas").entries.every(e => e.last_review === "2026-12"), SC.find(s => s.id === "pancreas").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, blocco GIST (verifica_fonti_2026-12.md)");
+
+// Spec: export EMA del 05/12/2026 (Ayvakyt, condizionata, GIST PDGFRA D842V) e GU SG n. 3 del 05/01/2022 (Det. DG/1510/2021, classe C).
+const pdgfraG = entryDi("gist", "PDGFRA"), kitG = entryDi("gist", "KIT");
+check("PDGFRA GIST: avapritinib EMA (link EPAR Ayvakyt) e AIFA classe C (Det. DG/1510/2021, link GU); successivi «non reperiti»; referto senza FDA",
+  pdgfraG.note.includes("EMA: avapritinib in monoterapia nel GIST non resecabile o metastatico con mutazione PDGFRA D842V (EPAR Ayvakyt, autorizzazione condizionata: https://www.ema.europa.eu/en/medicines/human/EPAR/ayvakyt).")
+  && pdgfraG.note.includes("AIFA: classe C (Det. DG/1510/2021, GU SG n. 3 del 05/01/2022: https://www.gazzettaufficiale.it/eli/gu/2022/01/05/3/sg/pdf); determine successive e registro non reperiti al 05/12/2026.")
+  && /La variante D842V è resistente a imatinib; nel GIST non resecabile o metastatico con D842V avapritinib ha indicazione EMA\./.test(pdgfraG.referto) && pdgfraG.action === "PDGFRA D842V, GIST non resecabile o metastatico → avapritinib (EMA); altri esoni → imatinib" && !/FDA/.test(pdgfraG.referto) && !NEG.test(tutto(pdgfraG)), pdgfraG.note.slice(-260));
+check("GIST: farmaci e badge invariati; last_review 2026-12 su PDGFRA, KIT invariato",
+  pdgfraG.drug === "Avapritinib (D842V) / imatinib (altri esoni)" && pdgfraG.evidence === "FDA · EMA" && pdgfraG.last_review === "2026-12" && kitG.last_review === "2026-03", `${pdgfraG.last_review} ${kitG.last_review}`);
+
+/* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);
 if (fail) { console.log("\n  Difetti:"); failures.forEach(f => console.log(`    · ${f}`)); }
 process.exitCode = fail ? 1 : 0;

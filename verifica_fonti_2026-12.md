@@ -188,6 +188,22 @@ Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/
 - **480 MSI PDAC/CCA, formulazione aggiornata**: la card citava solo l'approvazione FDA tumor-agnostica. Aggiunti indicazione EMA per le vie biliari (dopo almeno una terapia precedente, link), «non reperita» per il PDAC, AIFA classe H; FDA spostata in `note`; last_review 2026-12.
 - **481 NRG1 PDAC, formulazione aggiornata**: aggiunto «stato EMA e AIFA non reperito al 05/12/2026»; last_review da 2026-11 a 2026-12 (test di novembre aggiornato). **Da decidere con Filippo**: `drug`, `action` e `referto` citano l'approvazione FDA accelerata, unico stato regolatorio del farmaco; spostarla in nota (CLAUDE.md: FDA solo in nota) lascerebbe la card senza stato. Stessa questione per «label FDA» nel referto della card 477 e per i badge `evidence`.
 
+## Blocco 7 — GIST (card 484-485)
+
+Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/11/2026 e chiusi al 02/11/2026, link nella sezione «Fonti usate in questo blocco» del blocco 1). [G] per questo blocco: le linee guida ESMO e AIOM della sede non sono state consultate al 05/12/2026: verifica pendente (passaggio unico previsto sui PDF forniti da Filippo); NCCN non consultato (accesso riservato). La nota [G] del blocco 1 riguarda solo le linee guida del polmone.
+
+| # | Indicazione | EMA (verifica 05/12/2026) | AIFA (verifica 05/12/2026) | LG |
+|---|---|---|---|---|
+| 66 | KIT × imatinib (metastatico; adiuvante ad alto rischio) | Autorizzato. [EPAR Glivec](https://www.ema.europa.eu/en/medicines/human/EPAR/glivec) | Determina, classe e registro non reperiti al 05/12/2026 | [G] |
+| 67 | KIT × sunitinib, dopo imatinib | Autorizzato. [EPAR Sutent](https://www.ema.europa.eu/en/medicines/human/EPAR/sutent) | Non reperito al 05/12/2026 (registro Sutent nei CSV solo per pNET, chiuso) | [G] |
+| 68 | KIT × regorafenib, dopo imatinib e sunitinib | Autorizzato. [EPAR Stivarga](https://www.ema.europa.eu/en/medicines/human/EPAR/stivarga) | Non reperito al 05/12/2026 | [G] |
+| 69 | KIT × ripretinib, dopo tre o più TKI incluso imatinib | Autorizzato. [EPAR Qinlock](https://www.ema.europa.eu/en/medicines/human/EPAR/qinlock) | Classe H per la confezione da 90 compresse (confezione da 30 compresse in classe C), Fondo farmaci innovativi: [Det. 577/2023 del 06/09/2023, GU SG n. 216 del 15/09/2023](https://www.gazzettaufficiale.it/eli/gu/2023/09/15/216/sg/pdf). Registro attivo (dal 16/09/2023) | [G] |
+| 70 | PDGFRA D842V × avapritinib | Autorizzato (condizionata). [EPAR Ayvakyt](https://www.ema.europa.eu/en/medicines/human/EPAR/ayvakyt) | **Classe C** per tutte e tre le confezioni (100, 200, 300 mg): [Det. DG/1510/2021 del 16/12/2021, GU SG n. 3 del 05/01/2022](https://www.gazzettaufficiale.it/eli/gu/2022/01/05/3/sg/pdf) (classificazione iniziale C(nn): Det. 141/2020, GU SG n. 310 del 15/12/2020). Determine successive (una Det. 69/2022 compare nei risultati di ricerca, contenuto non letto) e registro non reperiti al 05/12/2026 | [G] |
+
+### Confronto con le card (blocco 7)
+- **484 KIT**: nessuna discordanza con gli EPAR. Card non modificata.
+- **485 PDGFRA, formulazione aggiornata**: aggiunti stato EMA (link) e AIFA (classe C, con link GU); FDA tolta dal referto; `action` e `referto` limitati al GIST non resecabile o metastatico, come nell'EPAR (prima: «richiede avapritinib» senza limite di stadio); last_review 2026-12. **Da segnalare a Filippo**: in Italia avapritinib risulta in classe C (a carico del paziente) secondo l'ultima determina letta; una determina successiva non è stata reperita.
+
 ## Lacune da valutare (non aggiunte)
 - EGFR ex20ins × amivantamab (NSCLC): **non è una lacuna**. È già nella card 444 (campi `note` e `action`), ma non nel campo `drug`.
 - KRAS G12C nel CRC (sotorasib + panitumumab, adagrasib + cetuximab): indicazione EU non reperita al 05/12/2026; da ricontrollare al prossimo giro. Nessuna card (decisione di Filippo del 05/12/2026). Dettaglio alla riga 38.
