@@ -374,13 +374,13 @@ check("ESR1: imlunestrant FDA 25/09/2025 ed EMA 09/01/2026; associazione con abe
 check("HER2 polmone: zongertinib (08/08/2025, estesa 26/02/2026) e sevabertinib (19/11/2025, estesa 09/09/2026) come FDA accelerata; EMA non reperito al 05/12/2026; badge FDA accel.",
   /zongertinib/.test(her2L.drug) && /sevabertinib/.test(her2L.drug) && /08\/08\/2025/.test(her2L.note) && /26\/02\/2026/.test(her2L.note) && /19\/11\/2025/.test(her2L.note) && /09\/09\/2026/.test(her2L.note) && !/senza il requisito/.test(her2L.note) && /non solo le inserzioni dell'esone 20/.test(her2L.note) && /non limitate alle inserzioni dell'esone 20/.test(her2L.referto)
   && /Zongertinib e sevabertinib: stato EMA non reperito al 05\/12\/2026/.test(her2L.note) && evClass(tag(her2L, /accel/) || "") === "ev-FDAaccel" && /T-DXd: FDA, approvazione accelerata dell'11\/08\/2022/.test(her2L.note) && !/T-DXd approvato FDA\/EMA/.test(her2L.note), her2L.evidence);
-check("ROS1 polmone: repotrectinib FDA 15/11/2023 ed EMA condizionata 13/01/2025; taletrectinib FDA 11/06/2025, EMA non verificato; indicazione NTRK EU distinta",
+check("ROS1 polmone: repotrectinib FDA 15/11/2023 ed EMA condizionata 13/01/2025; taletrectinib FDA 11/06/2025, EMA non reperito al 05/12/2026; indicazione NTRK EU distinta",
   /repotrectinib \/ taletrectinib/.test(ros1.drug) && /FDA 15\/11\/2023/.test(ros1.note) && /popolazione di efficacia inclusi pazienti già trattati/.test(ros1.note) && /condizionata dal 13\/01\/2025/.test(ros1.note) && /FDA 11\/06\/2025/.test(ros1.note)
-  && /stato EMA non verificato/.test(ros1.note) && /fusione NTRK \(non pertinente a ROS1\)/.test(ros1.note) && /taletrectinib; per taletrectinib stato EMA non verificato/.test(ros1.referto), ros1.note.slice(-220));
+  && /stato EMA non reperito al 05\/12\/2026 \(il principio attivo non compare nell'export EMA\)/.test(ros1.note) && /fusione NTRK \(non pertinente a ROS1\)/.test(ros1.note) && /taletrectinib; per taletrectinib stato EMA non reperito al 05\/12\/2026/.test(ros1.referto) && !/stato EMA non verificato/.test(ros1.note + ros1.referto), ros1.note.slice(-220));
 check("BRAF polmone: encorafenib+binimetinib autorizzato EMA (EPAR Braftovi/Mektovi), FDA non verificato; dabrafenib+trametinib invariato",
   /encorafenib \+ binimetinib \(EMA\)/.test(brafL.drug) && /stato FDA non verificato/.test(brafL.note) && /dabrafenib\+trametinib oppure encorafenib\+binimetinib \(EMA\)/.test(brafL.action) && !/nessuna restrizione di linea/.test(brafL.note) && /Dabrafenib \+ trametinib/.test(brafL.drug));
-check("ROS1, BRAF polmone restano a last_review 2026-03; HER2 polmone ed ESR1 passano a 2026-12 (verifica regolatoria 12/2026)",
-  [ros1, brafL].every(e => e.last_review === "2026-03") && her2L.last_review === "2026-12" && esr1.last_review === "2026-12" && ![esr1, her2L, ros1, brafL].some(e => /non approvat/i.test(tutto(e))), [esr1, her2L, ros1, brafL].map(e => e.last_review).join(" "));
+check("BRAF polmone resta a last_review 2026-03; HER2 polmone, ROS1 ed ESR1 passano a 2026-12 (verifica regolatoria 12/2026)",
+  brafL.last_review === "2026-03" && ros1.last_review === "2026-12" && her2L.last_review === "2026-12" && esr1.last_review === "2026-12" && ![esr1, her2L, ros1, brafL].some(e => /non approvat/i.test(tutto(e))), [esr1, her2L, ros1, brafL].map(e => e.last_review).join(" "));
 
 check("descrizioni dei geni (ROS1, ESR1, ERBB2, BRAF) e documento clinico allineati alle novità terapeutiche",
   /repotrectinib, taletrectinib/.test(GENE_DESC.ROS1) && /imlunestrant/.test(GENE_DESC.ESR1) && /zongertinib\/sevabertinib/.test(GENE_DESC.ERBB2) && /encorafenib\+binimetinib \(EMA\)/.test(GENE_DESC.BRAF)
@@ -583,15 +583,15 @@ check("GENE_DESC.MET allineato alla card: amplificazione high-level con indicazi
 check("GENE_DESC.ERBB2 allineato alla card: mutazioni attivanti (in prevalenza inserzioni dell'esone 20) → T-DXd; TKI HER2 invariati",
   /Mutazioni attivanti \(in prevalenza inserzioni dell'esone 20\) → T-DXd/.test(GENE_DESC.ERBB2) && !/Mutazioni attivanti esone 20 → T-DXd/.test(GENE_DESC.ERBB2) && /zongertinib\/sevabertinib \(FDA\)/.test(GENE_DESC.ERBB2), GENE_DESC.ERBB2);
 const nsclcAltre = ["EGFR", "ALK", "ROS1", "KRAS", "BRAF", "RET", "NRG1"].map(g => entryDi("nsclc", g));
-const lrAttesi = { EGFR: "2026-03", ALK: "2026-03", ROS1: "2026-03", KRAS: "2026-03", BRAF: "2026-03", RET: "2026-03", NRG1: "2026-11" }; // valori prima del giro 12/2026
-check("last_review 2026-12 solo su MET ed ERBB2 polmone; le altre schede NSCLC verificate senza modifiche mantengono il last_review precedente",
+const lrAttesi = { EGFR: "2026-03", ALK: "2026-03", ROS1: "2026-12", KRAS: "2026-03", BRAF: "2026-03", RET: "2026-03", NRG1: "2026-11" }; // valori prima del giro 12/2026
+check("last_review 2026-12 su MET, ERBB2 e ROS1 polmone (ROS1: formulazione taletrectinib, OK di Filippo 05/12/2026); le altre schede NSCLC mantengono il last_review precedente",
   met12.last_review === "2026-12" && her12.last_review === "2026-12" && nsclcAltre.every(e => e.last_review === lrAttesi[e.genes[0]]), nsclcAltre.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
 group("Verifica regolatoria 12/2026, blocco CRC (verifica_fonti_2026-12.md)");
 
 // Spec: istruzioni di Filippo del 05/12/2026 (P1, P2, card 441) + export EMA del 05/12/2026, determine in GU, CSV registri e L. 648/96.
-const poleC = entryDi("crc", "POLE"), her2C = entryDi("crc", "ERBB2");
+const poleC = entryDi("crc", "POLE"), her2C = entryDi("crc", "ERBB2"), msiC = entryDi("crc", "BAT25");
 const poleAg = SC.find(s => s.id === "agnostico").entries.find(e => e.genes.includes("POLE"));
 check("POLE CRC (P1): indicazione EMA basata su POLE/TMB «non reperita al 05/12/2026» in note e action; IO da discutere in MDT; mai stato negativo",
   /Pembrolizumab\/nivolumab: indicazione EMA basata su POLE o TMB non reperita al 05\/12\/2026 \(nel CRC le indicazioni EMA sono per MSI-H\/dMMR\)\./.test(poleC.note)
@@ -600,16 +600,35 @@ check("POLE CRC (P1): indicazione EMA basata su POLE/TMB «non reperita al 05/12
 check("ERBB2 CRC (P2): tucatinib nel CRC con indicazione EMA non reperita al 05/12/2026 (EPAR Tukysa solo mammella); resto della nota invariato",
   /IHC prima \(FISH se 2\+\)\. Tucatinib nel CRC: indicazione EMA non reperita al 05\/12\/2026 \(EPAR Tukysa: solo carcinoma mammario\)\.$/.test(her2C.note)
   && /^Tucatinib\+trastuzumab: opzione preferenziale FDA\./.test(her2C.note) && !NEG.test(tutto(her2C)), her2C.note);
-// I check della card 441 (MSI) sono in attesa di OK di Filippo: proposta in verifica_fonti_2026-12.md (P3).
+check("MSI CRC (441): nivolumab + ipilimumab con linea, stato EMA e AIFA e fonti (EPAR, determine, GU)",
+  /nivolumab \+ ipilimumab \(I linea del CRC non resecabile o metastatico; mCRC dopo chemioterapia di associazione a base di fluoropirimidina\)/.test(msiC.drug) && /^Pembrolizumab \(I linea MSI-H\)/.test(msiC.drug)
+  && /EMA, I linea del CRC non resecabile o metastatico e mCRC dopo chemioterapia di associazione a base di fluoropirimidina \(EPAR Opdivo: https:\/\/www\.ema\.europa\.eu\/en\/medicines\/human\/EPAR\/opdivo · EPAR Yervoy: https:\/\/www\.ema\.europa\.eu\/en\/medicines\/human\/EPAR\/yervoy\)/.test(msiC.note)
+  && /AIFA, dopo fluoropirimidina: classe H, Det\. 772\/2022 e 774\/2022 \(GU SG n\. 256 del 02\/11\/2022: https:/.test(msiC.note)
+  && /AIFA, I linea: Det\. Pres\. 521\/2026 e 530\/2026 \(avviso in GU SG n\. 97 del 28\/04\/2026: https:\/\/www\.gazzettaufficiale\.it\/eli\/gu\/2026\/04\/28\/97\/sg\/pdf\), registri attivi dal 29\/04\/2026, classe non reperita al 05\/12\/2026/.test(msiC.note)
+  && /^MSI-H\/dMMR metastatico → pembrolizumab I linea; MSI-H\/dMMR non resecabile o metastatico → nivolumab \+ ipilimumab in I linea \(EMA\); mCRC MSI-H\/dMMR dopo chemioterapia di associazione a base di fluoropirimidina → nivolumab \+ ipilimumab \(EMA\);/.test(msiC.action)
+  && !/nivolumab \+ ipilimumab \((?!I linea del CRC non resecabile o metastatico; mCRC dopo chemioterapia di associazione)/.test(msiC.drug), msiC.action);
+check("MSI CRC (441): dostarlimab nel retto localmente avanzato MSI-H presentato come L. 648/96, non come indicazione EMA, con il link all'elenco 648",
+  /Dostarlimab nell'adenocarcinoma del retto localmente avanzato \(stadio II-III\) con MSI-H: erogabile a carico del SSN ai sensi della L\. 648\/96/.test(msiC.note)
+  && /Uso ai sensi della L\. 648\/96, non come indicazione EMA: un'indicazione EMA di Jemperli nel retto è non reperita al 05\/12\/2026\./.test(msiC.note)
+  && msiC.note.includes("https://www.aifa.gov.it/documents/20142/4308001/elenco-farmaci-MR-l648_25.11.2026.csv")
+  && /retto localmente avanzato MSI-H → dostarlimab solo ai sensi della L\. 648\/96/.test(msiC.action)
+  && !/dostarlimab[^.;]*\(EMA\)/i.test(msiC.action) && !/[Dd]ostarlimab/.test(msiC.drug), msiC.action);
+check("MSI CRC (441): link diretti a EPAR Opdivo/Yervoy e alle GU delle determine AIFA (decisione A1 «ognuna con link EMA»)",
+  ["https://www.ema.europa.eu/en/medicines/human/EPAR/opdivo", "https://www.ema.europa.eu/en/medicines/human/EPAR/yervoy", "https://www.gazzettaufficiale.it/eli/gu/2022/11/02/256/sg/pdf", "https://www.gazzettaufficiale.it/eli/gu/2026/04/28/97/sg/pdf"].every(u => msiC.note.includes(u)));
+check("MSI CRC (441): screening Lynch, referto, IHC e classificazione invariati; nessuno stato negativo",
+  /dMMR → test germinale Lynch$/.test(msiC.action) && /^Pannello Bethesda esteso 126 marcatori\. MSI-H → IO in I linea\. dMMR → screening Lynch\./.test(msiC.note)
+  && /predittivo di risposta a pembrolizumab in prima linea e impone approfondimento per sindrome di Lynch/.test(msiC.referto)
+  && msiC.ihc && msiC.ihc.type === "primary" && msiC.prio === "D" && msiC.role === "misto" && msiC.evidence === "FDA I linea · EMA · NCCN Cat 1 · AIOM"
+  && JSON.stringify(msiC.type) === '["msi"]' && !NEG.test(tutto(msiC)), msiC.evidence);
 check("POLE CRC e ERBB2 CRC: classificazione invariata (tipo, ruolo, priorità, farmaci, badge)",
   poleC.evidence === "FDA · Trial F3" && poleC.drug === "Pembrolizumab / nivolumab" && poleC.prio === "T" && poleC.role === "predittivo"
   && her2C.evidence === "FDA accel. · Off-label storico" && /^Tucatinib \+ trastuzumab \(FDA 2023/.test(her2C.drug) && her2C.prio === "R" && her2C.role === "predittivo",
   `${poleC.evidence} | ${her2C.evidence}`);
 const crcAltre = ["KRAS", "BRAF", "SMAD4"].map(g => entryDi("crc", g));
 const lrCrc = { KRAS: "2026-03", BRAF: "2026-11", SMAD4: "2026-03" }; // valori prima del giro 12/2026
-check("last_review 2026-12 su POLE ed ERBB2 CRC; KRAS, BRAF e SMAD4 CRC (verificate senza modifiche) invariati; POLE agnostico aggiornato nel blocco agnostiche",
-  [poleC, her2C].every(e => e.last_review === "2026-12") && crcAltre.every(e => e.last_review === lrCrc[e.genes[0]]) && poleAg.last_review === "2026-12",
-  [poleC, her2C, ...crcAltre].map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
+check("last_review 2026-12 su POLE, ERBB2 e MSI CRC; KRAS, BRAF e SMAD4 CRC (verificate senza modifiche) invariati; POLE agnostico aggiornato nel blocco agnostiche",
+  [poleC, her2C, msiC].every(e => e.last_review === "2026-12") && crcAltre.every(e => e.last_review === lrCrc[e.genes[0]]) && poleAg.last_review === "2026-12",
+  [poleC, her2C, msiC, ...crcAltre].map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
 group("Verifica regolatoria 12/2026, blocco gastrico (verifica_fonti_2026-12.md)");
@@ -628,9 +647,9 @@ check("MSI gastrico: I linea MSI-specifica e GEJ «non reperita al 05/12/2026»;
   /un'indicazione EMA specifica per MSI-H in I linea è non reperita al 05\/12\/2026/.test(msiG.note) && /in I linea e nella GEJ un'indicazione EMA specifica per MSI-H è non reperita al 05\/12\/2026$/.test(msiG.action)
   && /per l'adenocarcinoma della GEJ MSI-H un'indicazione EMA è non reperita al 05\/12\/2026/.test(msiG.note)
   && msiG.note.includes("AIFA: classe H per la stessa indicazione (Det. 476/2023, GU SG n. 166 del 18/07/2023: https://www.gazzettaufficiale.it/eli/gu/2023/07/18/166/sg/pdf)") && !NEG.test(tutto(msiG)), msiG.note);
-check("MSI gastrico: classificazione, IHC e badge invariati; last_review 2026-12; altre card gastriche invariate",
+check("MSI gastrico: classificazione, IHC e badge invariati; last_review 2026-12; CLDN18 non toccata",
   msiG.prio === "T" && msiG.role === "predittivo" && msiG.evidence === "FDA I linea · EMA · NCCN Cat 1" && msiG.ihc.type === "primary" && msiG.last_review === "2026-12"
-  && SC.find(s => s.id === "gastrico").entries.filter(e => e !== msiG).every(e => e.last_review !== "2026-12"), msiG.last_review);
+  && entryDi("gastrico", "CLDN18").last_review === undefined, msiG.last_review);
 
 /* ─────────────────────────────────────────────────────────────── */
 group("Verifica regolatoria 12/2026, blocco mammella (verifica_fonti_2026-12.md)");
@@ -638,18 +657,19 @@ group("Verifica regolatoria 12/2026, blocco mammella (verifica_fonti_2026-12.md)
 // Spec: export EMA del 05/12/2026 (Enhertu, Inluriyo, Orserdu) e GU SG n. 293 del 16/12/2023 (Det. 143/2023, Orserdu in C(nn)).
 const her2B = entryDi("mammella", "ERBB2"), esr1B = entryDi("mammella", "ESR1");
 const ENH = "https://www.ema.europa.eu/en/medicines/human/EPAR/enhertu";
-check("ERBB2 mammella: T-DXd per la mutazione con indicazione EMA «non reperita al 05/12/2026» in note, action e referto, con link EPAR Enhertu",
-  her2B.note.includes("Mutazioni di HER2 nel carcinoma mammario: indicazione EMA di T-DXd non reperita al 05/12/2026 (le indicazioni mammarie dell'EPAR Enhertu sono per HER2-positivo e HER2-low/ultralow: " + ENH + ").")
-  && her2B.action === "HER2 amp → standard; HER2 mut attivante → T-DXd (indicazione EMA per la mutazione non reperita al 05/12/2026)"
-  && /la mutazione attivante è predittiva di risposta a T-DXd \(indicazione EMA per la mutazione non reperita al 05\/12\/2026\)\.$/.test(her2B.referto) && !NEG.test(tutto(her2B)), her2B.action);
+check("ERBB2 mammella (decisione di Filippo 05/12/2026): nessuna predittività di T-DXd per la mutazione; «indicazione EMA per la mutazione HER2 non reperita al 05/12/2026; dati di attività solo da studi non registrativi», con link EPAR Enhertu",
+  her2B.note.includes("Mutazioni attivanti (L755S, V777L): indicazione EMA per la mutazione HER2 non reperita al 05/12/2026 (le indicazioni mammarie dell'EPAR Enhertu sono per HER2-positivo e HER2-low/ultralow: " + ENH + "); dati di attività solo da studi non registrativi.")
+  && her2B.action === "HER2 amp → standard; HER2 mut attivante → indicazione EMA per la mutazione HER2 non reperita al 05/12/2026; dati di attività solo da studi non registrativi"
+  && /Per la mutazione attivante: indicazione EMA per la mutazione HER2 non reperita al 05\/12\/2026; dati di attività solo da studi non registrativi\.$/.test(her2B.referto)
+  && !/predittiva di risposta a T-DXd|T-DXd specifico/.test(tutto(her2B)) && !NEG.test(tutto(her2B)), her2B.action);
 check("ESR1: action con i requisiti EMA di elacestrant (dopo CDK4/6) e imlunestrant, con link; AIFA elacestrant C(nn) 2023, classificazione successiva e imlunestrant «non reperito al 05/12/2026»",
   esr1B.note.includes("AIFA: elacestrant classificato in C(nn) dalla Det. 143/2023 (GU SG n. 293 del 16/12/2023: https://www.gazzettaufficiale.it/eli/id/2023/12/16/23A06800/sg); classificazione successiva non reperita al 05/12/2026. Imlunestrant: stato AIFA non reperito al 05/12/2026.")
-  && esr1B.action === "ESR1 mut → elacestrant (EMA: dopo almeno una linea endocrina comprendente un inibitore CDK4/6, https://www.ema.europa.eu/en/medicines/human/EPAR/orserdu) o imlunestrant (EMA: dopo un regime endocrino, https://www.ema.europa.eu/en/medicines/human/EPAR/inluriyo); imlunestrant + abemaciclib (FDA)"
+  && esr1B.action.startsWith("ESR1 mut → elacestrant (EMA: dopo almeno una linea endocrina comprendente un inibitore CDK4/6, https://www.ema.europa.eu/en/medicines/human/EPAR/orserdu) o imlunestrant (EMA: dopo un regime endocrino, https://www.ema.europa.eu/en/medicines/human/EPAR/inluriyo);") && esr1B.action.endsWith("; imlunestrant + abemaciclib (FDA)")
   && !/sotto AI/.test(esr1B.action)
-  && /\(l'EPAR Inluriyo indica solo la monoterapia\)/.test(esr1B.note) && /approvata FDA \(stato EMA non reperito al 05\/12\/2026\)\.$/.test(esr1B.referto) && !NEG.test(tutto(esr1B)), esr1B.note.slice(-300));
-check("mammella: farmaci, badge e classificazione invariati; last_review 2026-12 solo su ERBB2 ed ESR1",
-  her2B.drug === "T-DXd / trastuzumab / pertuzumab" && her2B.evidence === "FDA I linea · EMA · NCCN Cat 1 · AIOM" && esr1B.drug === "Elacestrant / imlunestrant (imlunestrant + abemaciclib: solo FDA)" && esr1B.evidence === "FDA · EMA"
-  && [her2B, esr1B].every(e => e.last_review === "2026-12") && ["PIK3CA", "AKT1", "NTRK1"].every(g => entryDi("mammella", g).last_review !== "2026-12"),
+  && /\(l'EPAR Inluriyo indica solo la monoterapia\)/.test(esr1B.note) && /approvata FDA \(stato EMA non reperito al 05\/12\/2026\)\./.test(esr1B.referto) && !NEG.test(tutto(esr1B)), esr1B.note.slice(-300));
+check("mammella: badge e classificazione invariati; farmaci come approvati da Filippo; last_review 2026-12 su ERBB2, ESR1, PIK3CA",
+  her2B.drug === "T-DXd / trastuzumab / pertuzumab" && her2B.evidence === "FDA I linea · EMA · NCCN Cat 1 · AIOM" && esr1B.drug === "Elacestrant / imlunestrant / camizestrant + inibitore CDK4/6 (imlunestrant + abemaciclib: solo FDA)" && esr1B.evidence === "FDA · EMA"
+  && [her2B, esr1B, entryDi("mammella", "PIK3CA")].every(e => e.last_review === "2026-12") && ["AKT1", "NTRK1"].every(g => entryDi("mammella", g).last_review !== "2026-12"),
   SC.find(s => s.id === "mammella").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
@@ -658,12 +678,13 @@ group("Verifica regolatoria 12/2026, blocco melanoma (verifica_fonti_2026-12.md)
 // Spec: export EMA del 05/12/2026 (Kimmtrak autorizzato 01/04/2022; Balimek «Application withdrawn» 04/01/2018, melanoma NRAS Q61)
 // e GU SG n. 57 del 08/03/2023 (Det. 121/2023, Kimmtrak classe H).
 const nrasM = entryDi("melanoma", "NRAS"), gnaM = entryDi("melanoma", "GNAQ");
-check("NRAS melanoma: domanda EU di binimetinib ritirata (04/01/2018, link EMA); indicazione EMA per NRAS «non reperita al 05/12/2026»; nessuno stato negativo non documentato",
+check("NRAS melanoma (decisione di Filippo 05/12/2026): nessun orientamento a binimetinib; «nessuna terapia target con indicazione EMA reperita al 05/12/2026; valutare trial/MDT»; ritiro Balimek in nota con link",
   nrasM.note.includes("risulta ritirata il 04/01/2018 (export EMA, «Application withdrawn»: https://www.ema.europa.eu/en/medicines/human/EPAR/balimek)")
   && /Indicazione EMA per NRAS non reperita al 05\/12\/2026; stato FDA non riverificato in questo giro\./.test(nrasM.note)
-  && nrasM.action === "NRAS Q61 → binimetinib in pazienti selezionati (MDT) — indicazione EMA per NRAS non reperita al 05/12/2026"
-  && /Un'indicazione EMA specifica per NRAS nel melanoma è non reperita al 05\/12\/2026\.$/.test(nrasM.referto)
-  && !/nessuna approvazione|Non esistono approvazioni|EMA ha ritirato/.test(tutto(nrasM) + GENE_DESC.NRAS) && /indicazione EMA per NRAS non reperita al 05\/12\/2026/.test(GENE_DESC.NRAS), nrasM.action);
+  && nrasM.action === "NRAS Q61 → nessuna terapia target con indicazione EMA reperita al 05/12/2026; valutare trial/MDT"
+  && /Nessuna terapia target con indicazione EMA reperita al 05\/12\/2026; valutare trial\/MDT\.$/.test(nrasM.referto)
+  && nrasM.drug === "Nessuna terapia target con indicazione EMA reperita al 05/12/2026" && !/binimetinib/i.test(nrasM.drug + nrasM.action + nrasM.referto)
+  && !/nessuna approvazione|Non esistono approvazioni|EMA ha ritirato/.test(tutto(nrasM) + GENE_DESC.NRAS) && /nessuna terapia target con indicazione EMA reperita al 05\/12\/2026; valutare trial\/MDT/.test(GENE_DESC.NRAS) && !/binimetinib/.test(GENE_DESC.NRAS), nrasM.action);
 check("GNAQ/GNA11: tebentafusp autorizzato EMA (link EPAR Kimmtrak) e AIFA classe H (Det. 121/2023, link GU); FDA solo in nota, non nel referto",
   gnaM.note.includes("EMA: tebentafusp in monoterapia nel melanoma uveale non resecabile o metastatico HLA-A*02:01-positivo (EPAR Kimmtrak, autorizzato 01/04/2022: https://www.ema.europa.eu/en/medicines/human/EPAR/kimmtrak).")
   && gnaM.note.includes("AIFA: classe H (Det. 121/2023, GU SG n. 57 del 08/03/2023: https://www.gazzettaufficiale.it/eli/gu/2023/03/08/57/sg/pdf).")
@@ -674,9 +695,9 @@ check("KIT melanoma: imatinib in L. 648/96 (c-KIT esone 11 o 13, GU 161/2017, li
   && /la voce non comprende l'amplificazione né altri esoni\. Nilotinib: voce L\. 648\/96 non reperita al 05\/12\/2026\. Indicazione EMA nel melanoma non reperita al 05\/12\/2026 per entrambi\./.test(kitM.note) && !NEG.test(tutto(kitM)), kitM.note.slice(-200));
 check("NRAS melanoma: parere provvisorio del CHMP al ritiro (benefici non superiori ai rischi) riportato con la fonte EMA",
   /Al momento del ritiro il CHMP era del parere provvisorio che i benefici di Balimek non superassero i rischi/.test(nrasM.note) && nrasM.note.split("https://www.ema.europa.eu/en/medicines/human/EPAR/balimek").length === 3);
-check("melanoma: farmaci, badge e classificazione invariati; last_review 2026-12 su NRAS, KIT e GNAQ/GNA11",
-  nrasM.drug === "Binimetinib (pazienti selezionati, MDT)" && nrasM.evidence === "Dati clinici · MDT" && gnaM.drug === "Tebentafusp (solo HLA-A*02:01+)" && gnaM.evidence === "FDA (tebentafusp) · Trial F3"
-  && [nrasM, gnaM, entryDi("melanoma", "KIT")].every(e => e.last_review === "2026-12") && entryDi("melanoma", "BRAF").last_review !== "2026-12" && entryDi("melanoma", "KIT").drug === "Imatinib / nilotinib",
+check("melanoma: badge e classificazione invariati; last_review 2026-12 su tutte e quattro le card",
+  nrasM.evidence === "Dati clinici · MDT" && gnaM.drug === "Tebentafusp (solo HLA-A*02:01+)" && gnaM.evidence === "FDA (tebentafusp) · Trial F3"
+  && [nrasM, gnaM, entryDi("melanoma", "KIT")].every(e => e.last_review === "2026-12") && entryDi("melanoma", "BRAF").last_review === "2026-12",
   SC.find(s => s.id === "melanoma").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
@@ -760,11 +781,11 @@ group("Verifica regolatoria 12/2026, blocco agnostiche (verifica_fonti_2026-12.m
 // Spec: export EMA del 05/12/2026 (Vitrakvi, Rozlytrek, Retsevmo; nessuna indicazione con POLE o TMB) e CSV registri AIFA attivi al 19/11/2026.
 // Istruzioni di Filippo: NTRK verificato come agnostico; RET: indicazione agnostica EU di selpercatinib; MSI agnostico: solo stato FDA; POLE/TMB «non reperita».
 const ntrkA = entryDi("agnostico", "NTRK1"), retA = entryDi("agnostico", "RET"), msiA = entryDi("agnostico", "BAT25");
-check("NTRK agnostico: condizioni EMA (localmente avanzato/metastatico o resezione a rischio, senza opzioni soddisfacenti) in note, action e referto; età minima di entrectinib dichiarata discordante tra le fonti; link EPAR, registri AIFA; FDA solo in nota",
+check("NTRK agnostico: condizioni EMA (localmente avanzato/metastatico o resezione a rischio, senza opzioni soddisfacenti) in note, action e referto; età minima di entrectinib dall'RCP (par. 4.1, superiore a 1 mese); link EPAR, registri AIFA; FDA solo in nota",
   ntrkA.note.includes("(EPAR Vitrakvi: https://www.ema.europa.eu/en/medicines/human/EPAR/vitrakvi · EPAR Rozlytrek: https://www.ema.europa.eu/en/medicines/human/EPAR/rozlytrek)")
-  && /entrectinib, senza precedente inibitore NTRK \(età minima: fonti discordanti al 05\/12\/2026/.test(ntrkA.note) && !/entrectinib, da 12 anni/.test(ntrkA.note) && /AIFA: registri attivi Vitrakvi \(dal 08\/09\/2021\) e Rozlytrek \(dal 22\/11\/2025\)/.test(ntrkA.note)
-  && ntrkA.action === "NTRK fusione, qualsiasi sede, malattia localmente avanzata, metastatica o con resezione a rischio di morbilità grave, senza opzioni terapeutiche soddisfacenti → larotrectinib (EMA); entrectinib (EMA) solo senza precedente inibitore NTRK"
-  && /senza opzioni terapeutiche soddisfacenti: larotrectinib; entrectinib solo in assenza di un precedente inibitore NTRK\.$/.test(ntrkA.referto)
+  && ntrkA.note.includes("e entrectinib, adulti e pediatrici di età superiore a 1 mese, senza precedente inibitore NTRK (RCP, par. 4.1: https://www.ema.europa.eu/en/documents/product-information/rozlytrek-epar-product-information_en.pdf;") && !/fonti discordanti/.test(ntrkA.note) && /AIFA: registri attivi Vitrakvi \(dal 08\/09\/2021\) e Rozlytrek \(dal 22\/11\/2025\)/.test(ntrkA.note)
+  && ntrkA.action.startsWith("NTRK fusione, qualsiasi sede, malattia localmente avanzata, metastatica o con resezione a rischio di morbilità grave, senza opzioni terapeutiche soddisfacenti → larotrectinib (EMA); entrectinib (EMA) solo senza precedente inibitore NTRK;")
+  && /senza opzioni terapeutiche soddisfacenti: larotrectinib; entrectinib solo in assenza di un precedente inibitore NTRK\./.test(ntrkA.referto)
   && !/FDA/.test(ntrkA.action + ntrkA.referto) && !/OVUNQUE/.test(ntrkA.action) && !NEG.test(tutto(ntrkA)), ntrkA.action);
 check("RET agnostico: indicazione agnostica EMA di selpercatinib (opzioni non dirette a RET con beneficio limitato o esaurite; link) in note, action e referto; AIFA agnostico «non reperito»; FDA solo in nota",
   retA.note.includes("(EPAR Retsevmo: https://www.ema.europa.eu/en/medicines/human/EPAR/retsevmo)") && /AIFA per l'indicazione agnostica: determina e registro non reperiti al 05\/12\/2026/.test(retA.note)
@@ -772,10 +793,50 @@ check("RET agnostico: indicazione agnostica EMA di selpercatinib (opzioni non di
   && /in adulti e pazienti da 2 anni, quando le opzioni non dirette a RET offrono un beneficio clinico limitato o sono esaurite, selpercatinib ha indicazione EMA tumor-agnostica\.$/.test(retA.referto) && !/FDA/.test(retA.action + retA.referto) && !NEG.test(tutto(retA)), retA.action);
 check("POLE agnostico: indicazione EMA basata su POLE/TMB «non reperita al 05/12/2026» in note e action; nessuno stato negativo",
   /Pembrolizumab: indicazione EMA basata su POLE o TMB non reperita al 05\/12\/2026/.test(poleAg.note) && poleAg.action === "POLE mut patogenetica → TMB-ultra-high → discutere IO in MDT (indicazione EMA non reperita al 05/12/2026)" && !NEG.test(tutto(poleAg)), poleAg.action);
-check("agnostiche: farmaci e badge invariati; MSI agnostico invariato (solo stato FDA, per istruzione); last_review 2026-12 su NTRK, RET, POLE",
-  ntrkA.drug === "Larotrectinib / entrectinib" && retA.drug === "Selpercatinib" && retA.evidence === "FDA agnostico 2022 · EMA" && poleAg.drug === "Pembrolizumab (TMB-ultra-high)"
+check("agnostiche: badge invariati; farmaci come approvati da Filippo; MSI agnostico invariato (solo stato FDA, per istruzione); last_review 2026-12 su NTRK, RET, POLE",
+  ntrkA.drug === "Larotrectinib / entrectinib / repotrectinib" && retA.drug === "Selpercatinib" && retA.evidence === "FDA agnostico 2022 · EMA" && poleAg.drug === "Pembrolizumab (TMB-ultra-high)"
   && [ntrkA, retA, poleAg].every(e => e.last_review === "2026-12") && msiA.last_review === "2026-03" && /In Europa: approvazione sede-specifica/.test(msiA.note),
   SC.find(s => s.id === "agnostico").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
+
+/* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, decisioni di Filippo del 05/12/2026 sull'elenco «In attesa di OK»");
+
+// Spec: istruzioni di Filippo (aggiunte A1-A6 con link EMA, AIFA «non reperito» se non letta; C9-C13; D14; F 446).
+// Fonti: export EMA 05/12/2026; RCP Etcamah par. 4.1-4.2 e 5.1 (SERENA-6, ctDNA); RCP Rozlytrek par. 4.1; comunicato Amgen 03/02/2026; elenco L. 648/96 al 25/11/2026.
+const erbG = entryDi("gastrico", "ERBB2"), fgfrG = entryDi("gastrico", "FGFR2"), pik = entryDi("mammella", "PIK3CA"), aktB = entryDi("mammella", "AKT1"), brafMel = entryDi("melanoma", "BRAF");
+const EP = "https://www.ema.europa.eu/en/medicines/human/EPAR/";
+check("A2 ERBB2 gastrico: trastuzumab deruxtecan dopo un regime con trastuzumab (EMA, link EPAR Enhertu); AIFA registro dal 21/12/2023, determina e classe «non reperite»",
+  /trastuzumab deruxtecan \(dopo un regime con trastuzumab\)/.test(erbG.drug) && erbG.note.includes("(EPAR Enhertu: " + EP + "enhertu)") && /AIFA: registro attivo dal 21\/12\/2023 per la stessa indicazione/.test(erbG.note)
+  && /dopo un regime con trastuzumab, malattia avanzata → trastuzumab deruxtecan \(EMA\)$/.test(erbG.action) && /Solo se la positività HER2 è accertata \(IHC\/ISH\), nell'adenocarcinoma avanzato già trattato con un regime a base di trastuzumab, trastuzumab deruxtecan ha indicazione EMA\.$/.test(erbG.referto) && erbG.last_review === "2026-12" && !NEG.test(tutto(erbG)), erbG.action);
+check("A3 PIK3CA: inavolisib e capivasertib con popolazione EMA esatta (capivasertib: PIK3CA/AKT1/PTEN, coerente con la scheda AKT1), link EPAR, AIFA C(nn) con link GU",
+  pik.drug === "Alpelisib + fulvestrant / inavolisib + palbociclib + fulvestrant / capivasertib + fulvestrant"
+  && ["piqray", "itovebi", "truqap"].every(n => pik.note.includes(EP + n)) && /recidiva durante o entro 12 mesi dal completamento della terapia endocrina adiuvante/.test(pik.note)
+  && /capivasertib \+ fulvestrant, ER\+\/HER2− con una o più alterazioni di PIK3CA\/AKT1\/PTEN, dopo recidiva o progressione durante o dopo un regime endocrino/.test(pik.note) && /PIK3CA\/AKT1\/PTEN/.test(aktB.note)
+  && /inavolisib in C\(nn\) \(Det\. 1364\/2025/.test(pik.note) && /capivasertib in C\(nn\) \(Det\. 598\/2024/.test(pik.note) && /alterazioni PIK3CA\/AKT1\/PTEN, dopo un regime endocrino\) \(EMA\)$/.test(pik.action) && !NEG.test(tutto(pik)), pik.action);
+check("A4 + C10 ESR1: camizestrant con il campione esplicito (plasma o tessuto ogni 3 mesi durante la I linea; registrativo solo ctDNA; NGS su tessuto alla diagnosi ≠ setting), link EPAR e RCP; istotipo senza «post AI»",
+  !/post progressione a AI/.test(esr1B.histotype) && /elacestrant: dopo almeno una linea endocrina comprendente un CDK4\/6/.test(esr1B.histotype)
+  && esr1B.note.includes("(Etcamah, EMA dal 20/07/2026: " + EP + "etcamah)") && esr1B.note.includes("https://www.ema.europa.eu/en/documents/product-information/etcamah-epar-product-information_en.pdf")
+  && /ricercata su plasma o su campione tumorale prelevato ogni 3 mesi durante la I linea, fino alla rilevazione; nello studio registrativo SERENA-6 la mutazione era rilevata solo su ctDNA plasmatico/.test(esr1B.note)
+  && /Un NGS su tessuto eseguito alla diagnosi non corrisponde a questo setting\./.test(esr1B.note) && /Camizestrant: stato AIFA non reperito al 05\/12\/2026/.test(esr1B.note)
+  && /camizestrant \+ inibitore CDK4\/6 \(EMA: mutazione ESR1 rilevata durante la I linea endocrina con CDK4\/6, senza progressione; monitoraggio su plasma o campione tumorale ogni 3 mesi, nello studio registrativo solo ctDNA/.test(esr1B.action)
+  && /nello studio registrativo la mutazione era rilevata su ctDNA plasmatico\.$/.test(esr1B.referto), esr1B.histotype);
+check("A5 BRAF melanoma: encorafenib + binimetinib (EMA, link EPAR Braftovi e Mektovi); AIFA registro dal 10/04/2020, determina e classe «non reperite»",
+  /encorafenib \+ binimetinib/.test(brafMel.drug) && brafMel.note.includes(EP + "braftovi") && brafMel.note.includes(EP + "mektovi") && /AIFA: registro attivo dal 10\/04\/2020/.test(brafMel.note) && !NEG.test(tutto(brafMel)), brafMel.drug);
+check("A6 + D14 NTRK: repotrectinib (EMA condizionata, link EPAR Augtyro; AIFA C(nn)); entrectinib da RCP par. 4.1 (età superiore a 1 mese)",
+  ntrkA.note.includes("Repotrectinib (EMA, autorizzazione condizionata; EPAR Augtyro: " + EP + "augtyro)") && /AIFA: repotrectinib in C\(nn\)/.test(ntrkA.note)
+  && /repotrectinib \(EMA, da 12 anni, malattia avanzata\): dopo un inibitore NTRK, o senza precedente inibitore se le opzioni non dirette a NTRK offrono beneficio limitato o sono esaurite$/.test(ntrkA.action)
+  && /Repotrectinib ha indicazione EMA nei tumori solidi avanzati con fusione NTRK da 12 anni: dopo un precedente inibitore NTRK oppure, senza precedente inibitore, quando le opzioni non dirette a NTRK offrono un beneficio clinico limitato o sono esaurite\.$/.test(ntrkA.referto), ntrkA.action);
+check("C12 KIT melanoma: referto separa mutazione (esoni 11/13 → imatinib, L. 648/96, link) e amplificazione (non bersaglio); nilotinib uso non coperto",
+  kitM.drug === "Imatinib (L. 648/96, mutazioni degli esoni 11 o 13) / nilotinib (uso non coperto)"
+  && kitM.referto.includes("Solo se è identificata una mutazione degli esoni 11 o 13: imatinib è erogabile ai sensi della L. 648/96") && kitM.referto.includes("https://www.aifa.gov.it/documents/20142/4308001/elenco-farmaci-MR-l648_25.11.2026.csv")
+  && /Nilotinib: uso non coperto/.test(kitM.referto) && /Se è identificata la sola amplificazione di \{GENI\}, o una mutazione di altri esoni, non va considerata un bersaglio terapeutico/.test(kitM.referto)
+  && !/mutazione\/amplificazione/.test(kitM.referto) && !/predittiva di risposta a imatinib\/nilotinib/.test(kitM.referto) && /amplificazione isolata: non è un bersaglio$/.test(kitM.action), kitM.referto);
+check("C13 FGFR2 gastrico: «sviluppo interrotto» sostituito dalla formulazione della fonte primaria (comunicato Amgen 03/02/2026, link); interruzione completa «non verificata»; EMA/AIFA non reperito",
+  !/sviluppo interrotto|SVILUPPO INTERROTTO|sviluppo regolatorio interrotto/i.test(tutto(fgfrG) + GENE_DESC.FGFR2)
+  && fgfrG.note.includes("https://www.amgen.com/newsroom/press-releases/2026/02/amgen-reports-fourth-quarter-and-full-year-2025-financial-results")
+  && /non intende chiedere l'autorizzazione di bemarituzumab nel carcinoma gastrico di I linea/.test(fgfrG.note) && /Un'interruzione completa dello sviluppo non è verificata al 05\/12\/2026/.test(fgfrG.note)
+  && /Una terapia FGFR2b-diretta con indicazione EMA nel carcinoma gastrico\/GEJ è non reperita al 05\/12\/2026\./.test(fgfrG.referto) && !/Non esiste terapia/.test(fgfrG.referto)
+  && /NON proporre/.test(fgfrG.drug) && fgfrG.last_review === "2026-12" && evClass(fgfrG.evidence) !== "ev-Discont" && !/interrott/i.test(fgfrG.evidence), fgfrG.evidence);
 
 /* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);
