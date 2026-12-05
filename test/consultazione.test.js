@@ -352,10 +352,10 @@ check("documento clinico (fusioni PTC): NTRK 3–5%, ALK senza frequenza WHO, sc
   && /non dato WHO\): un pannello DNA/.test(rFus) && /RNA-based/.test(rFus), rFus.slice(0, 200));
 
 // Tracciabilità: last_review 2026-11 solo sulle schede verificate; revisione generale 03/2026 invariata, aggiornamento parziale 11/2026.
-// ERBB2 CRC, NRG1 PDAC, BRAF e RET tiroide passano a 2026-12 con la verifica regolatoria 12/2026: controllate nei gruppi dedicati.
-const verificate = [["crc","BRAF"],["nsclc","NRG1"],["mammella","AKT1"],["tiroide","NRAS"],["tiroide","PPARG"],["tiroide","TERT"],["glioma","IDH1"],["glioma","TERT"],["glioma","EGFR"],["glioma","CDKN2A"]];
+// ERBB2 CRC, NRG1 PDAC, BRAF e RET tiroide, IDH glioma passano a 2026-12 con la verifica regolatoria 12/2026: controllate nei gruppi dedicati.
+const verificate = [["crc","BRAF"],["nsclc","NRG1"],["mammella","AKT1"],["tiroide","NRAS"],["tiroide","PPARG"],["tiroide","TERT"],["glioma","TERT"],["glioma","EGFR"],["glioma","CDKN2A"]];
 const nonVerificate = [["pancreas","FGFR2"],["nsclc","RET"],["agnostico","RET"],["crc","KRAS"],["nsclc","EGFR"],["gist","KIT"]];
-check("last_review 2026-11 sulle 10 schede verificate a novembre e non toccate a dicembre",
+check("last_review 2026-11 sulle 9 schede verificate a novembre e non toccate a dicembre",
   verificate.every(([sc,g]) => entryDi(sc,g).last_review === "2026-11"), verificate.filter(([sc,g]) => entryDi(sc,g).last_review !== "2026-11").join(" | "));
 check("last_review NON aggiornato sulle schede solo parzialmente o non verificate (FGFR2 iCCA, RET NSCLC, RET agnostico, KRAS/EGFR/KIT)",
   nonVerificate.every(([sc,g]) => entryDi(sc,g).last_review !== "2026-11"), nonVerificate.map(([sc,g]) => `${sc}/${g}=${entryDi(sc,g).last_review}`).join(" "));
@@ -732,6 +732,27 @@ check("BRAF tiroide: action e referto con la popolazione EMA completa (localment
 check("tiroide: farmaci e badge invariati; last_review 2026-12 su BRAF e RET, 2026-11 sulle altre",
   brafT12.drug === "Dabrafenib + trametinib" && retT12.evidence === "FDA · EMA · NCCN Cat 1" && [brafT12, retT12].every(e => e.last_review === "2026-12")
   && ["NRAS", "PPARG", "TERT"].every(g => entryDi("tiroide", g).last_review === "2026-11"), SC.find(s => s.id === "tiroide").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
+
+/* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, blocco SNC (verifica_fonti_2026-12.md)");
+
+// Spec: export EMA del 05/12/2026 (Finlee/Spexotras: solo pediatrici da 1 anno, LGG che richiede terapia sistemica, HGG dopo RT e/o chemioterapia;
+// Voranigo), CSV registri AIFA attivi al 19/11/2026 (Finlee/Spexotras dal 01/01/2025; Voranigo dal 06/11/2026).
+const brafSnc = entryDi("glioma", "BRAF"), idhSnc = entryDi("glioma", "IDH1");
+check("BRAF glioma: indicazione EMA solo pediatrica (da 1 anno; LGG con terapia sistemica; HGG dopo RT/chemioterapia), con link; adulti/PXA dell'adulto «non reperita al 05/12/2026»; referto senza FDA",
+  brafSnc.action === "BRAF V600E, glioma pediatrico (da 1 anno): basso grado che richiede terapia sistemica, o alto grado dopo radioterapia e/o chemioterapia → dabrafenib+trametinib (EMA); adulti, compreso il PXA dell'adulto: indicazione EMA non reperita al 05/12/2026"
+  && brafSnc.note.includes("https://www.ema.europa.eu/en/medicines/human/EPAR/finlee") && brafSnc.note.includes("https://www.ema.europa.eu/en/medicines/human/EPAR/spexotras")
+  && /AIFA: registri Finlee e Spexotras attivi dal 01\/01\/2025/.test(brafSnc.note) && /Negli adulti un'indicazione EMA è non reperita al 05\/12\/2026\.$/.test(brafSnc.referto_pred)
+  && !/FDA/.test(brafSnc.action + brafSnc.referto_pred) && !/WHO Gr1-2: indicazione approvata/.test(brafSnc.referto_pred) && !NEG.test(tutto(brafSnc)), brafSnc.action);
+check("IDH glioma: link EPAR Voranigo e registro AIFA dal 06/11/2026; action e referto con età, peso e assenza di necessità immediata di RT/chemioterapia (EMA)",
+  idhSnc.note.includes("(EPAR Voranigo: https://www.ema.europa.eu/en/medicines/human/EPAR/voranigo). AIFA: registro attivo dal 06/11/2026 per la stessa indicazione") && /determina e classe non reperite al 05\/12\/2026\.$/.test(idhSnc.note)
+  && /NON Gr3, NON Gr4/.test(idhSnc.note) && !NEG.test(tutto(idhSnc))
+  && /EU: Gr2 non captante, IDH1 R132 \/ IDH2 R172, da 12 anni e ≥40 kg, dopo sola chirurgia e senza necessità immediata di RT o chemioterapia\)/.test(idhSnc.action)
+  && /in pazienti da 12 anni e di almeno 40 kg, dopo sola chirurgia e senza necessità immediata di radioterapia o chemioterapia\./.test(idhSnc.referto_pred), idhSnc.action);
+check("SNC: farmaci, badge e avvisi di copertura invariati; last_review 2026-12 su BRAF e IDH, 2026-11 su TERT, EGFR, CDKN2A",
+  brafSnc.drug === "Dabrafenib + trametinib" && brafSnc.evidence === "FDA (V600E glioma Gr1-2) · EMA" && /KIAA1549-BRAF/.test(brafSnc.panel_coverage_warning)
+  && [brafSnc, idhSnc].every(e => e.last_review === "2026-12") && ["TERT", "EGFR", "CDKN2A"].every(g => entryDi("glioma", g).last_review === "2026-11"),
+  SC.find(s => s.id === "glioma").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);
