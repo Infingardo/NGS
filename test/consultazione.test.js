@@ -612,6 +612,27 @@ check("last_review 2026-12 su POLE ed ERBB2 CRC; KRAS, BRAF e SMAD4 CRC (verific
   [poleC, her2C, ...crcAltre].map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, blocco gastrico (verifica_fonti_2026-12.md)");
+
+// Spec: EPAR Keytruda (export EMA del 05/12/2026): MSI-H/dMMR gastrico in monoterapia dopo almeno una terapia precedente;
+// Det. AIFA 476/2023 (GU SG n. 166 del 18/07/2023), classe H. Correzione di un dato contraddetto dall'EMA, con link nel campo.
+const msiG = SC.find(s => s.id === "gastrico").entries.find(e => e.genes.includes("BAT25"));
+const KEY = "https://www.ema.europa.eu/en/medicines/human/EPAR/keytruda";
+check("MSI gastrico: pembrolizumab non più presentato come I linea; indicazione EMA dopo almeno una terapia precedente, con link all'EPAR",
+  !/I linea MSI-H|in prima linea\.|± chemio I linea/.test(msiG.drug + msiG.action + msiG.referto)
+  && msiG.drug === "Pembrolizumab (MSI-H/dMMR: monoterapia dopo almeno una terapia precedente, EMA)"
+  && msiG.action.startsWith("MSI-H/dMMR, carcinoma gastrico non resecabile o metastatico con progressione durante o dopo almeno una terapia precedente → pembrolizumab in monoterapia (EMA: " + KEY + ")")
+  && msiG.note.includes(KEY) && /progressione durante o dopo almeno una terapia precedente/.test(msiG.note)
+  && /\(indicazione EMA nel carcinoma gastrico, in monoterapia dopo almeno una terapia precedente; per la GEJ indicazione EMA non reperita al 05\/12\/2026\)\.$/.test(msiG.referto), msiG.action);
+check("MSI gastrico: I linea MSI-specifica e GEJ «non reperita al 05/12/2026»; AIFA classe H con determina e GU; nessuno stato negativo",
+  /un'indicazione EMA specifica per MSI-H in I linea è non reperita al 05\/12\/2026/.test(msiG.note) && /in I linea e nella GEJ un'indicazione EMA specifica per MSI-H è non reperita al 05\/12\/2026$/.test(msiG.action)
+  && /per l'adenocarcinoma della GEJ MSI-H un'indicazione EMA è non reperita al 05\/12\/2026/.test(msiG.note)
+  && msiG.note.includes("AIFA: classe H per la stessa indicazione (Det. 476/2023, GU SG n. 166 del 18/07/2023: https://www.gazzettaufficiale.it/eli/gu/2023/07/18/166/sg/pdf)") && !NEG.test(tutto(msiG)), msiG.note);
+check("MSI gastrico: classificazione, IHC e badge invariati; last_review 2026-12; altre card gastriche invariate",
+  msiG.prio === "T" && msiG.role === "predittivo" && msiG.evidence === "FDA I linea · EMA · NCCN Cat 1" && msiG.ihc.type === "primary" && msiG.last_review === "2026-12"
+  && SC.find(s => s.id === "gastrico").entries.filter(e => e !== msiG).every(e => e.last_review !== "2026-12"), msiG.last_review);
+
+/* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);
 if (fail) { console.log("\n  Difetti:"); failures.forEach(f => console.log(`    · ${f}`)); }
 process.exitCode = fail ? 1 : 0;
