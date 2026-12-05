@@ -607,8 +607,8 @@ check("POLE CRC e ERBB2 CRC: classificazione invariata (tipo, ruolo, priorità, 
   `${poleC.evidence} | ${her2C.evidence}`);
 const crcAltre = ["KRAS", "BRAF", "SMAD4"].map(g => entryDi("crc", g));
 const lrCrc = { KRAS: "2026-03", BRAF: "2026-11", SMAD4: "2026-03" }; // valori prima del giro 12/2026
-check("last_review 2026-12 su POLE ed ERBB2 CRC; KRAS, BRAF e SMAD4 CRC (verificate senza modifiche) e POLE agnostico invariati",
-  [poleC, her2C].every(e => e.last_review === "2026-12") && crcAltre.every(e => e.last_review === lrCrc[e.genes[0]]) && poleAg.last_review === "2026-03",
+check("last_review 2026-12 su POLE ed ERBB2 CRC; KRAS, BRAF e SMAD4 CRC (verificate senza modifiche) invariati; POLE agnostico aggiornato nel blocco agnostiche",
+  [poleC, her2C].every(e => e.last_review === "2026-12") && crcAltre.every(e => e.last_review === lrCrc[e.genes[0]]) && poleAg.last_review === "2026-12",
   [poleC, her2C, ...crcAltre].map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
@@ -753,6 +753,29 @@ check("SNC: farmaci, badge e avvisi di copertura invariati; last_review 2026-12 
   brafSnc.drug === "Dabrafenib + trametinib" && brafSnc.evidence === "FDA (V600E glioma Gr1-2) · EMA" && /KIAA1549-BRAF/.test(brafSnc.panel_coverage_warning)
   && [brafSnc, idhSnc].every(e => e.last_review === "2026-12") && ["TERT", "EGFR", "CDKN2A"].every(g => entryDi("glioma", g).last_review === "2026-11"),
   SC.find(s => s.id === "glioma").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
+
+/* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, blocco agnostiche (verifica_fonti_2026-12.md)");
+
+// Spec: export EMA del 05/12/2026 (Vitrakvi, Rozlytrek, Retsevmo; nessuna indicazione con POLE o TMB) e CSV registri AIFA attivi al 19/11/2026.
+// Istruzioni di Filippo: NTRK verificato come agnostico; RET: indicazione agnostica EU di selpercatinib; MSI agnostico: solo stato FDA; POLE/TMB «non reperita».
+const ntrkA = entryDi("agnostico", "NTRK1"), retA = entryDi("agnostico", "RET"), msiA = entryDi("agnostico", "BAT25");
+check("NTRK agnostico: condizioni EMA (localmente avanzato/metastatico o resezione a rischio, senza opzioni soddisfacenti) in note, action e referto; età minima di entrectinib dichiarata discordante tra le fonti; link EPAR, registri AIFA; FDA solo in nota",
+  ntrkA.note.includes("(EPAR Vitrakvi: https://www.ema.europa.eu/en/medicines/human/EPAR/vitrakvi · EPAR Rozlytrek: https://www.ema.europa.eu/en/medicines/human/EPAR/rozlytrek)")
+  && /entrectinib, senza precedente inibitore NTRK \(età minima: fonti discordanti al 05\/12\/2026/.test(ntrkA.note) && !/entrectinib, da 12 anni/.test(ntrkA.note) && /AIFA: registri attivi Vitrakvi \(dal 08\/09\/2021\) e Rozlytrek \(dal 22\/11\/2025\)/.test(ntrkA.note)
+  && ntrkA.action === "NTRK fusione, qualsiasi sede, malattia localmente avanzata, metastatica o con resezione a rischio di morbilità grave, senza opzioni terapeutiche soddisfacenti → larotrectinib (EMA); entrectinib (EMA) solo senza precedente inibitore NTRK"
+  && /senza opzioni terapeutiche soddisfacenti: larotrectinib; entrectinib solo in assenza di un precedente inibitore NTRK\.$/.test(ntrkA.referto)
+  && !/FDA/.test(ntrkA.action + ntrkA.referto) && !/OVUNQUE/.test(ntrkA.action) && !NEG.test(tutto(ntrkA)), ntrkA.action);
+check("RET agnostico: indicazione agnostica EMA di selpercatinib (opzioni non dirette a RET con beneficio limitato o esaurite; link) in note, action e referto; AIFA agnostico «non reperito»; FDA solo in nota",
+  retA.note.includes("(EPAR Retsevmo: https://www.ema.europa.eu/en/medicines/human/EPAR/retsevmo)") && /AIFA per l'indicazione agnostica: determina e registro non reperiti al 05\/12\/2026/.test(retA.note)
+  && retA.action === "RET fusione, tumore solido avanzato, adulti e pazienti da 2 anni, opzioni non dirette a RET con beneficio limitato o esaurite → selpercatinib (EMA)"
+  && /in adulti e pazienti da 2 anni, quando le opzioni non dirette a RET offrono un beneficio clinico limitato o sono esaurite, selpercatinib ha indicazione EMA tumor-agnostica\.$/.test(retA.referto) && !/FDA/.test(retA.action + retA.referto) && !NEG.test(tutto(retA)), retA.action);
+check("POLE agnostico: indicazione EMA basata su POLE/TMB «non reperita al 05/12/2026» in note e action; nessuno stato negativo",
+  /Pembrolizumab: indicazione EMA basata su POLE o TMB non reperita al 05\/12\/2026/.test(poleAg.note) && poleAg.action === "POLE mut patogenetica → TMB-ultra-high → discutere IO in MDT (indicazione EMA non reperita al 05/12/2026)" && !NEG.test(tutto(poleAg)), poleAg.action);
+check("agnostiche: farmaci e badge invariati; MSI agnostico invariato (solo stato FDA, per istruzione); last_review 2026-12 su NTRK, RET, POLE",
+  ntrkA.drug === "Larotrectinib / entrectinib" && retA.drug === "Selpercatinib" && retA.evidence === "FDA agnostico 2022 · EMA" && poleAg.drug === "Pembrolizumab (TMB-ultra-high)"
+  && [ntrkA, retA, poleAg].every(e => e.last_review === "2026-12") && msiA.last_review === "2026-03" && /In Europa: approvazione sede-specifica/.test(msiA.note),
+  SC.find(s => s.id === "agnostico").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);

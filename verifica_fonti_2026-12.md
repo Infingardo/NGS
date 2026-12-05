@@ -234,6 +234,24 @@ Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/
 - **502 BRAF glioma, corretta (fonte EMA che contraddice la card)**: `action` diceva «BRAF V600E pediatrico/PXA → dabrafenib+trametinib (approvato FDA/EMA)» e `referto_pred` «glioma pediatrico WHO Gr1-2: indicazione approvata FDA/EMA». L'EMA autorizza solo i pazienti pediatrici (da 1 anno), con basso grado che richiede terapia sistemica o alto grado dopo radioterapia e/o chemioterapia; per l'adulto (PXA dell'adulto compreso) l'indicazione non è reperita. Corretti `action`, `note` (link EPAR, registri AIFA), `referto_pred` (senza FDA); last_review 2026-12. Il badge `evidence` («FDA (V600E glioma Gr1-2) · EMA») non è stato modificato.
 - **498 IDH, formulazione aggiornata**: aggiunti link EPAR Voranigo e registro AIFA (dal 06/11/2026); `action` e `referto_pred` completati con i limiti EMA mancanti (da 12 anni e ≥40 kg; nell'action anche «senza necessità immediata di RT o chemioterapia» e IDH1 R132 / IDH2 R172); last_review 2026-12 (test di novembre aggiornato). Il referto cita ancora la data FDA (questione «FDA solo in nota» rimessa a Filippo).
 
+## Blocco 10 — Agnostiche (card 505-508; PD-L1, card 509, esclusa)
+
+Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/11/2026 e chiusi al 02/11/2026, link nella sezione «Fonti usate in questo blocco» del blocco 1). Istruzioni di Filippo: NTRK come agnostico; RET con l'indicazione agnostica EU di selpercatinib; MSI agnostico solo con lo stato FDA (indicazioni EU verificate per istotipo: righe 33-36, 43, 64); POLE/TMB «non reperita». [G] per questo blocco: le linee guida ESMO e AIOM della sede non sono state consultate al 05/12/2026: verifica pendente (passaggio unico previsto sui PDF forniti da Filippo); NCCN non consultato (accesso riservato). La nota [G] del blocco 1 riguarda solo le linee guida del polmone.
+
+| # | Indicazione | EMA (verifica 05/12/2026) | AIFA (verifica 05/12/2026) | LG |
+|---|---|---|---|---|
+| 79 | NTRK fusione, tumori solidi × larotrectinib | Autorizzato (condizionata), adulti e pediatrici; malattia localmente avanzata, metastatica o con resezione a rischio di morbilità grave, senza opzioni soddisfacenti. [EPAR Vitrakvi](https://www.ema.europa.eu/en/medicines/human/EPAR/vitrakvi) | Registro attivo (dal 08/09/2021), stessa indicazione. Determina non letta: classe non reperita al 05/12/2026 | [G] |
+| 80 | NTRK fusione, tumori solidi × entrectinib | Autorizzato (condizionata), senza precedente inibitore NTRK. **Età minima discordante nella stessa pagina EPAR**: sezione «Therapeutic indication» «12 years of age and older», sintesi «from 1 month of age» (pagina scaricata il 05/12/2026; export EMA aggiornato al 03/11/2026, procedura PSUSA/00010874/202406). [EPAR Rozlytrek](https://www.ema.europa.eu/en/medicines/human/EPAR/rozlytrek) | Registro attivo dal 22/11/2025: «pazienti adulti e pediatrici di età superiore a 1 mese»; il registro precedente (da 12 anni, dal 08/09/2021) è chiuso. Determina non letta: classe non reperita al 05/12/2026 | [G] |
+| 81 | NTRK fusione × repotrectinib | Autorizzato (condizionata), da 12 anni, con o senza precedente inibitore NTRK (in quest'ultimo caso se le opzioni non dirette a NTRK offrono beneficio limitato o sono esaurite). [EPAR Augtyro](https://www.ema.europa.eu/en/medicines/human/EPAR/augtyro) | Classe C(nn) per il medicinale: [estratto GU SG del 16/04/2025 (25A02300)](https://www.gazzettaufficiale.it/atto/serie_generale/caricaArticolo?art.versione=1&art.idGruppo=0&art.flagTipoArticolo=1&art.codiceRedazionale=25A02300&art.idArticolo=1&art.idSottoArticolo=1&art.idSottoArticolo1=10&art.dataPubblicazioneGazzetta=2025-04-16&art.progressivo=0) (vedi anche riga 13); registro NTRK non reperito al 05/12/2026 nei [CSV dei registri attivi al 19/11/2026](https://www.aifa.gov.it/documents/20142/3258518/Elenco_Registri_PT_attivi_19.11.2026.csv) | [G] |
+| 82 | RET fusione, tumori solidi avanzati × selpercatinib | **Autorizzato (indicazione agnostica EU)**: adulti e pazienti da 2 anni, quando le opzioni non dirette a RET offrono beneficio clinico limitato o sono esaurite. [EPAR Retsevmo](https://www.ema.europa.eu/en/medicines/human/EPAR/retsevmo) | Per l'indicazione agnostica: determina e registro non reperiti al 05/12/2026 (registri Retsevmo solo NSCLC e tiroide) | [G] |
+| 83 | POLE (dominio esonucleasico) / TMB × pembrolizumab | Indicazione non reperita al 05/12/2026 (riga 37) | Non reperito al 05/12/2026 | [G] |
+
+### Confronto con le card (blocco 10)
+- **505 NTRK, corretta e aggiornata**: `action` diceva «TRK inibitore OVUNQUE», senza le condizioni EMA (malattia localmente avanzata, metastatica o con resezione a rischio, senza opzioni soddisfacenti). Corretti `action` e `referto` (FDA tolta, resta in nota come «non riverificato»; larotrectinib ed entrectinib distinti, entrectinib solo senza precedente inibitore NTRK); aggiunti EMA e registri AIFA con link; last_review 2026-12. **Da decidere con Filippo**: età minima di entrectinib (fonti discordanti, riga 80; la card lo dichiara); repotrectinib per NTRK non è nella card (aggiunta di farmaco).
+- **506 RET, aggiornata**: la card citava solo l'approvazione agnostica FDA 2022; ora riporta l'indicazione agnostica EMA di selpercatinib con le sue condizioni, età compresa, in `note`, `action` e `referto` (link), «AIFA non reperito» per l'agnostica, FDA in nota; last_review 2026-12. Il punto aperto in STATO.md (card 506) è chiuso.
+- **507 MSI**: invariata per istruzione (solo stato FDA; rinvio alle card per sede).
+- **508 POLE, aggiornata**: «indicazione EMA basata su POLE o TMB non reperita al 05/12/2026» in `note` e `action`; last_review 2026-12 (test del blocco CRC aggiornato).
+
 ## Lacune da valutare (non aggiunte)
 - EGFR ex20ins × amivantamab (NSCLC): **non è una lacuna**. È già nella card 444 (campi `note` e `action`), ma non nel campo `drug`.
 - KRAS G12C nel CRC (sotorasib + panitumumab, adagrasib + cetuximab): indicazione EU non reperita al 05/12/2026; da ricontrollare al prossimo giro. Nessuna card (decisione di Filippo del 05/12/2026). Dettaglio alla riga 38.
@@ -243,4 +261,39 @@ Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/
 - PIK3CA nella mammella × inavolisib (voce indicata da Filippo il 05/12/2026): autorizzato EMA, AIFA C(nn) (riga 51); non citato nella card 466. Da decidere.
 - PIK3CA × capivasertib + fulvestrant (riga 52): autorizzato EMA anche per PIK3CA; la card 466 cita solo alpelisib.
 - ESR1 × camizestrant + inibitore CDK4/6 (riga 49): autorizzato EMA dal 20/07/2026; non citato nella card 465.
+- NTRK × repotrectinib (riga 81): autorizzato EMA, AIFA C(nn); non citato nella card 505.
 - Melanoma BRAF V600 × encorafenib + binimetinib (riga 55): autorizzato EMA, registro AIFA attivo; la card 471 cita solo vemurafenib/dabrafenib + cobimetinib/trametinib.
+
+## In attesa di OK di Filippo (fine giro, 05/12/2026)
+
+**A. Aggiunte di farmaci o indicazioni alle card (non applicate)**
+1. Card 441 MSI CRC, proposta P3: nivolumab + ipilimumab (I linea; mCRC dopo chemioterapia di associazione a base di fluoropirimidina) e dostarlimab nel retto localmente avanzato MSI-H come L. 648/96. Patch pronta, test compresi (242/0 se applicata): `~/.claude/verify-agent/runs/NGS-20261205-170346/proposta_441.patch`.
+2. Card 458 ERBB2 gastrico: trastuzumab deruxtecan dopo un regime con trastuzumab (riga 41).
+3. Card 466 PIK3CA: inavolisib + palbociclib + fulvestrant (riga 51) e capivasertib + fulvestrant per PIK3CA (riga 52).
+4. Card 465 ESR1: camizestrant + inibitore CDK4/6 (riga 49).
+5. Card 471 BRAF melanoma: encorafenib + binimetinib (riga 55).
+6. Card 505 NTRK: repotrectinib (riga 81).
+7. KRAS G12C nel CRC: nessuna card (decisione del 05/12/2026); indicazione EU non reperita al 05/12/2026, da ricontrollare al prossimo giro.
+
+**B. Regola «FDA solo in nota» (questione di sistema)**
+8. Molti badge `evidence` contengono stati FDA (es. «FDA I linea» nella card 460 MSI gastrico, dove l'EMA indica pembrolizumab dopo almeno una terapia); in alcune card la FDA resta in `drug`, `action` o `referto` perché è l'unico stato reperito (481 NRG1 PDAC, 477 «label FDA», 492 ATC, 498 data FDA di vorasidenib). Spostarla in nota cambia il comportamento visibile di molte card: serve una tua regola.
+
+**C. Contenuto clinico da rivedere (non modificato)**
+9. Card 464 ERBB2 mammella: «la mutazione attivante è predittiva di risposta a T-DXd» (senza fonte nella card).
+10. Card 465 ESR1: istotipo «post progressione a AI», mentre l'EMA indica elacestrant dopo una linea endocrina con CDK4/6.
+11. Card 472 NRAS melanoma: orientamento a binimetinib «in pazienti selezionati (MDT)», dato il parere provvisorio del CHMP al ritiro di Balimek.
+12. Card 473 KIT melanoma: il referto unisce mutazione e amplificazione, imatinib e nilotinib; la L. 648/96 copre solo imatinib e le mutazioni degli esoni 11 o 13.
+13. Card 459 FGFR2 gastrico: «sviluppo interrotto (Amgen, febbraio 2026)» non verificato su fonte primaria.
+
+**D. Fonti discordanti**
+14. Entrectinib, età minima nelle fusioni NTRK: l'EPAR Rozlytrek riporta sia «12 years of age and older» sia «from 1 month of age», il registro AIFA dal 22/11/2025 «superiore a 1 mese» (riga 80). La card 505 lo dichiara.
+15. Lazertinib: classe C(nn) e amivantamab + lazertinib in classe H (riga 3), lasciata aperta per tua decisione.
+
+**E. Da rileggere quando aifa.gov.it risponde (HTTP 502 il 05/12/2026)**
+16. Det. Pres. 521/2026 e 530/2026 (nivolumab + ipilimumab I linea CRC): classe; determina Erbitux 2016; comunicati del CdA su elacestrant (10/04/2025) e capivasertib (28/10/2025); le determine segnate «non letta».
+
+**F. Altro**
+17. `pannello_NGS_Diatech_documento_clinico.md` non è stato aggiornato in questo giro: contiene ancora formulazioni superate (es. KRAS PDAC «stato EMA/AIFA non verificato»). Da decidere se allinearlo.
+18. Card 446 ROS1 (NSCLC): «taletrectinib, stato EMA non verificato» potrebbe diventare «non reperito al 05/12/2026» (formulazione). Non fatto per non riaprire il blocco NSCLC già pubblicato.
+19. Linee guida ESMO/AIOM: passaggio unico sui tuoi PDF; PD-L1: giro dedicato.
+20. Pubblicazione: tutti i blocchi 2-10 sono sul branch locale `verifica-regolatoria-2026-12-crc`, non pushato.
