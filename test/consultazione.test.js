@@ -254,7 +254,7 @@ const brafTir = entryDi("tiroide", "BRAF");
 check("BRAF tiroide: il badge EMA è limitato al DTC refrattario a radioiodio (non all'ATC)",
   /EMA \(DTC refrattario a radioiodio\)/.test(brafTir.evidence) && /FDA \(ATC\)/.test(brafTir.evidence) && evClass(tag(brafTir, /^EMA/) || "") === "ev-EMA", brafTir.evidence);
 check("BRAF tiroide: la nota dichiara nessuna indicazione EMA nell'ATC e l'indicazione EU nel DTC; l'azione distingue FDA (ATC) ed EMA (DTC)",
-  /EMA: nessuna indicazione nell'ATC/.test(brafTir.note) && /refrattario o non idoneo a radioiodio/.test(brafTir.note) && /\(FDA\)/.test(brafTir.action) && /\(EMA\)/.test(brafTir.action), brafTir.action);
+  /EMA: indicazione nell'ATC non reperita al 05\/12\/2026/.test(brafTir.note) && /refrattario o non idoneo a radioiodio/.test(brafTir.note) && /\(FDA\)/.test(brafTir.action) && /\(EMA\)/.test(brafTir.action), brafTir.action);
 check("BRAF tiroide: nessun «valore prognostico sfavorevole»/«comportamento aggressivo» attribuito al solo BRAF nel PTC",
   !/valore prognostico sfavorevole|valore diagnostico di comportamento aggressivo/.test(tutto(brafTir)) && /analisi multivariata/.test(brafTir.referto_pred) && /analisi multivariata/.test(brafTir.referto_diag), tutto(brafTir).slice(0, 120));
 const rigaAtcDoc = docRiga("**BRAF V600E nel carcinoma anaplastico");
@@ -352,10 +352,10 @@ check("documento clinico (fusioni PTC): NTRK 3–5%, ALK senza frequenza WHO, sc
   && /non dato WHO\): un pannello DNA/.test(rFus) && /RNA-based/.test(rFus), rFus.slice(0, 200));
 
 // Tracciabilità: last_review 2026-11 solo sulle schede verificate; revisione generale 03/2026 invariata, aggiornamento parziale 11/2026.
-// ERBB2 CRC e NRG1 PDAC passano a 2026-12 con la verifica regolatoria 12/2026: controllate nei gruppi dedicati.
-const verificate = [["crc","BRAF"],["nsclc","NRG1"],["mammella","AKT1"],["tiroide","NRAS"],["tiroide","PPARG"],["tiroide","BRAF"],["tiroide","RET"],["tiroide","TERT"],["glioma","IDH1"],["glioma","TERT"],["glioma","EGFR"],["glioma","CDKN2A"]];
+// ERBB2 CRC, NRG1 PDAC, BRAF e RET tiroide passano a 2026-12 con la verifica regolatoria 12/2026: controllate nei gruppi dedicati.
+const verificate = [["crc","BRAF"],["nsclc","NRG1"],["mammella","AKT1"],["tiroide","NRAS"],["tiroide","PPARG"],["tiroide","TERT"],["glioma","IDH1"],["glioma","TERT"],["glioma","EGFR"],["glioma","CDKN2A"]];
 const nonVerificate = [["pancreas","FGFR2"],["nsclc","RET"],["agnostico","RET"],["crc","KRAS"],["nsclc","EGFR"],["gist","KIT"]];
-check("last_review 2026-11 sulle 12 schede verificate a novembre e non toccate a dicembre",
+check("last_review 2026-11 sulle 10 schede verificate a novembre e non toccate a dicembre",
   verificate.every(([sc,g]) => entryDi(sc,g).last_review === "2026-11"), verificate.filter(([sc,g]) => entryDi(sc,g).last_review !== "2026-11").join(" | "));
 check("last_review NON aggiornato sulle schede solo parzialmente o non verificate (FGFR2 iCCA, RET NSCLC, RET agnostico, KRAS/EGFR/KIT)",
   nonVerificate.every(([sc,g]) => entryDi(sc,g).last_review !== "2026-11"), nonVerificate.map(([sc,g]) => `${sc}/${g}=${entryDi(sc,g).last_review}`).join(" "));
@@ -713,6 +713,25 @@ check("PDGFRA GIST: avapritinib EMA (link EPAR Ayvakyt) e AIFA classe C (Det. DG
   && /La variante D842V è resistente a imatinib; nel GIST non resecabile o metastatico con D842V avapritinib ha indicazione EMA\./.test(pdgfraG.referto) && pdgfraG.action === "PDGFRA D842V, GIST non resecabile o metastatico → avapritinib (EMA); altri esoni → imatinib" && !/FDA/.test(pdgfraG.referto) && !NEG.test(tutto(pdgfraG)), pdgfraG.note.slice(-260));
 check("GIST: farmaci e badge invariati; last_review 2026-12 su PDGFRA, KIT invariato",
   pdgfraG.drug === "Avapritinib (D842V) / imatinib (altri esoni)" && pdgfraG.evidence === "FDA · EMA" && pdgfraG.last_review === "2026-12" && kitG.last_review === "2026-03", `${pdgfraG.last_review} ${kitG.last_review}`);
+
+/* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, blocco tiroide (verifica_fonti_2026-12.md)");
+
+// Spec: export EMA del 05/12/2026 (Tafinlar/Mekinist DTC; Retsevmo tiroide e MTC); Det. AIFA 568/2022 (GU SG 185/2022) e 781/2024 (GU SG 304/2024), classe H.
+const brafT12 = entryDi("tiroide", "BRAF"), retT12 = entryDi("tiroide", "RET");
+check("BRAF tiroide: ATC «indicazione EMA non reperita al 05/12/2026» (non più «nessuna indicazione»); DTC con link EPAR Tafinlar; AIFA DTC non reperito",
+  !/nessuna indicazione/.test(brafT12.note) && brafT12.note.includes("(EPAR Tafinlar: https://www.ema.europa.eu/en/medicines/human/EPAR/tafinlar). AIFA per il DTC: determina e registro non reperiti al 05/12/2026.") && !NEG.test(tutto(brafT12)), brafT12.note.slice(-260));
+check("RET tiroide: selpercatinib EMA (fusione RET refrattario a radioiodio; MTC con mutazione RET; link) e AIFA classe H per fusioni dopo sorafenib/lenvatinib (568/2022) e MTC (781/2024), con link; rimborsabilità più ristretta dichiarata",
+  retT12.note.includes("(EPAR Retsevmo: https://www.ema.europa.eu/en/medicines/human/EPAR/retsevmo)") && /dopo sorafenib e\/o lenvatinib \(Det\. 568\/2022, GU SG n\. 185 del 09\/08\/2022: https:\/\/www\.gazzettaufficiale\.it\//.test(retT12.note)
+  && retT12.note.includes("(Det. 781/2024, GU SG n. 304 del 30/12/2024: https://www.gazzettaufficiale.it/eli/gu/2024/12/30/304/sg/pdf)") && /La rimborsabilità AIFA per le fusioni è più ristretta dell'indicazione EMA\./.test(retT12.note)
+  && /pralsetinib: autorizzazione EU ritirata il 24\/10\/2024/.test(retT12.drug) && !NEG.test(tutto(retT12))
+  && retT12.referto_pred.includes("agli inibitori selettivi di RET (selpercatinib, con indicazione EMA; pralsetinib: autorizzazione EU ritirata il 24/10/2024). Nel MTC: le mutazioni somatiche RET indicano selpercatinib (indicazione EMA).") && !/stessi TKI/.test(retT12.referto_pred), retT12.note.slice(-300));
+check("BRAF tiroide: action e referto con la popolazione EMA completa (localmente avanzato o metastatico, refrattario o non idoneo a radioiodio, progressione durante o dopo terapia sistemica)",
+  /DTC\/PTC BRAF V600E localmente avanzato o metastatico, refrattario o non idoneo a radioiodio, con progressione durante o dopo terapia sistemica → dabrafenib\+trametinib \(EMA\)/.test(brafT12.action)
+  && /refrattario o non idoneo a radioiodio e in progressione durante o dopo terapia sistemica: dabrafenib\+trametinib è indicato in EU \(EMA\)/.test(brafT12.referto_pred), brafT12.action);
+check("tiroide: farmaci e badge invariati; last_review 2026-12 su BRAF e RET, 2026-11 sulle altre",
+  brafT12.drug === "Dabrafenib + trametinib" && retT12.evidence === "FDA · EMA · NCCN Cat 1" && [brafT12, retT12].every(e => e.last_review === "2026-12")
+  && ["NRAS", "PPARG", "TERT"].every(g => entryDi("tiroide", g).last_review === "2026-11"), SC.find(s => s.id === "tiroide").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);

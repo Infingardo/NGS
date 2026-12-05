@@ -204,6 +204,22 @@ Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/
 - **484 KIT**: nessuna discordanza con gli EPAR. Card non modificata.
 - **485 PDGFRA, formulazione aggiornata**: aggiunti stato EMA (link) e AIFA (classe C, con link GU); FDA tolta dal referto; `action` e `referto` limitati al GIST non resecabile o metastatico, come nell'EPAR (prima: «richiede avapritinib» senza limite di stadio); last_review 2026-12. **Da segnalare a Filippo**: in Italia avapritinib risulta in classe C (a carico del paziente) secondo l'ultima determina letta; una determina successiva non è stata reperita.
 
+## Blocco 8 — Tiroide (card 490-494)
+
+Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/11/2026 e chiusi al 02/11/2026, link nella sezione «Fonti usate in questo blocco» del blocco 1). Card 490 (RAS), 491 (PPARG), 494 (TERT): nessun farmaco, non verificate (gruppo B). [G] per questo blocco: le linee guida ESMO e AIOM della sede non sono state consultate al 05/12/2026: verifica pendente (passaggio unico previsto sui PDF forniti da Filippo); NCCN non consultato (accesso riservato). La nota [G] del blocco 1 riguarda solo le linee guida del polmone.
+
+| # | Indicazione | EMA (verifica 05/12/2026) | AIFA (verifica 05/12/2026) | LG |
+|---|---|---|---|---|
+| 71 | BRAF V600E, DTC refrattario o non idoneo a radioiodio, dopo terapia sistemica × dabrafenib + trametinib | Autorizzato. [EPAR Tafinlar](https://www.ema.europa.eu/en/medicines/human/EPAR/tafinlar) · [EPAR Mekinist](https://www.ema.europa.eu/en/medicines/human/EPAR/mekinist) | Determina e registro per il DTC non reperiti al 05/12/2026 (registri Tafinlar/Mekinist solo melanoma; una ricerca su aifa.gov.it e gazzettaufficiale.it senza esito) | [G] |
+| 72 | BRAF V600E, ATC × dabrafenib + trametinib | Indicazione non reperita al 05/12/2026 (gli EPAR citano solo il DTC) | Non reperito al 05/12/2026 | [G] |
+| 73 | RET fusione, carcinoma tiroideo avanzato refrattario a radioiodio × selpercatinib | Autorizzato (adulti e pazienti da 2 anni). [EPAR Retsevmo](https://www.ema.europa.eu/en/medicines/human/EPAR/retsevmo) | Classe H con registro, **dopo sorafenib e/o lenvatinib**: [Det. 568/2022 del 03/08/2022, GU SG n. 185 del 09/08/2022](https://www.gazzettaufficiale.it/eli/gu/2022/08/09/185/sg/pdf). Registro attivo (dal 10/08/2022) | [G] |
+| 74 | RET mutazione, MTC avanzato × selpercatinib | Autorizzato (adulti e pazienti da 2 anni). [EPAR Retsevmo](https://www.ema.europa.eu/en/medicines/human/EPAR/retsevmo) | Classe H con registro (adulti e adolescenti da 12 anni): [Det. 781/2024 del 19/12/2024, GU SG n. 304 del 30/12/2024](https://www.gazzettaufficiale.it/eli/gu/2024/12/30/304/sg/pdf). Registro attivo (dal 31/12/2024); il registro MTC del 2022 è chiuso | [G] |
+| 75 | RET × pralsetinib | AIC ritirata il 24/10/2024 (riga 23); l'indicazione EU era solo NSCLC. [EPAR Gavreto](https://www.ema.europa.eu/en/medicines/human/EPAR/gavreto) | Per la tiroide: non reperito al 05/12/2026 (l'unico registro Gavreto nei CSV, chiuso, riguarda il NSCLC) | [G] |
+
+### Confronto con le card (blocco 8)
+- **492 BRAF, formulazione aggiornata**: «EMA: nessuna indicazione nell'ATC» → «indicazione nell'ATC non reperita al 05/12/2026»; aggiunti link EPAR Tafinlar e «AIFA per il DTC non reperito»; last_review 2026-12 (test di novembre aggiornato). `action` e `referto_pred` riportano ora la popolazione EMA completa (anche «non idoneo» al radioiodio, progressione «durante o dopo» terapia sistemica). Il referto cita l'approvazione FDA per l'ATC (unico stato reperito): stessa questione «FDA solo in nota» rimessa a Filippo.
+- **493 RET, formulazione aggiornata**: aggiunti EMA (link) e AIFA (classe H con registro, Det. 568/2022 e 781/2024, link GU), con la nota che la rimborsabilità per le fusioni (dopo sorafenib e/o lenvatinib) è più ristretta dell'indicazione EMA; last_review 2026-12. `referto_pred`: «selpercatinib/pralsetinib» e «gli stessi TKI selettivi» separati, con lo stato EU di ciascuno (pralsetinib resta nel `drug`, ritiro dichiarato).
+
 ## Lacune da valutare (non aggiunte)
 - EGFR ex20ins × amivantamab (NSCLC): **non è una lacuna**. È già nella card 444 (campi `note` e `action`), ma non nel campo `drug`.
 - KRAS G12C nel CRC (sotorasib + panitumumab, adagrasib + cetuximab): indicazione EU non reperita al 05/12/2026; da ricontrollare al prossimo giro. Nessuna card (decisione di Filippo del 05/12/2026). Dettaglio alla riga 38.
