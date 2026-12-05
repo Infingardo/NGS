@@ -352,9 +352,10 @@ check("documento clinico (fusioni PTC): NTRK 3–5%, ALK senza frequenza WHO, sc
   && /non dato WHO\): un pannello DNA/.test(rFus) && /RNA-based/.test(rFus), rFus.slice(0, 200));
 
 // Tracciabilità: last_review 2026-11 solo sulle schede verificate; revisione generale 03/2026 invariata, aggiornamento parziale 11/2026.
-const verificate = [["crc","BRAF"],["crc","ERBB2"],["nsclc","NRG1"],["mammella","AKT1"],["pancreas","NRG1"],["tiroide","NRAS"],["tiroide","PPARG"],["tiroide","BRAF"],["tiroide","RET"],["tiroide","TERT"],["glioma","IDH1"],["glioma","TERT"],["glioma","EGFR"],["glioma","CDKN2A"]];
+// ERBB2 CRC passa a 2026-12 con la verifica regolatoria 12/2026 (blocco CRC): controllata nel gruppo dedicato.
+const verificate = [["crc","BRAF"],["nsclc","NRG1"],["mammella","AKT1"],["pancreas","NRG1"],["tiroide","NRAS"],["tiroide","PPARG"],["tiroide","BRAF"],["tiroide","RET"],["tiroide","TERT"],["glioma","IDH1"],["glioma","TERT"],["glioma","EGFR"],["glioma","CDKN2A"]];
 const nonVerificate = [["pancreas","FGFR2"],["nsclc","RET"],["agnostico","RET"],["crc","KRAS"],["nsclc","EGFR"],["gist","KIT"]];
-check("last_review 2026-11 sulle 14 schede verificate",
+check("last_review 2026-11 sulle 13 schede verificate a novembre e non toccate a dicembre",
   verificate.every(([sc,g]) => entryDi(sc,g).last_review === "2026-11"), verificate.filter(([sc,g]) => entryDi(sc,g).last_review !== "2026-11").join(" | "));
 check("last_review NON aggiornato sulle schede solo parzialmente o non verificate (FGFR2 iCCA, RET NSCLC, RET agnostico, KRAS/EGFR/KIT)",
   nonVerificate.every(([sc,g]) => entryDi(sc,g).last_review !== "2026-11"), nonVerificate.map(([sc,g]) => `${sc}/${g}=${entryDi(sc,g).last_review}`).join(" "));
@@ -585,6 +586,30 @@ const nsclcAltre = ["EGFR", "ALK", "ROS1", "KRAS", "BRAF", "RET", "NRG1"].map(g 
 const lrAttesi = { EGFR: "2026-03", ALK: "2026-03", ROS1: "2026-03", KRAS: "2026-03", BRAF: "2026-03", RET: "2026-03", NRG1: "2026-11" }; // valori prima del giro 12/2026
 check("last_review 2026-12 solo su MET ed ERBB2 polmone; le altre schede NSCLC verificate senza modifiche mantengono il last_review precedente",
   met12.last_review === "2026-12" && her12.last_review === "2026-12" && nsclcAltre.every(e => e.last_review === lrAttesi[e.genes[0]]), nsclcAltre.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
+
+/* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, blocco CRC (verifica_fonti_2026-12.md)");
+
+// Spec: istruzioni di Filippo del 05/12/2026 (P1, P2, card 441) + export EMA del 05/12/2026, determine in GU, CSV registri e L. 648/96.
+const poleC = entryDi("crc", "POLE"), her2C = entryDi("crc", "ERBB2");
+const poleAg = SC.find(s => s.id === "agnostico").entries.find(e => e.genes.includes("POLE"));
+check("POLE CRC (P1): indicazione EMA basata su POLE/TMB «non reperita al 05/12/2026» in note e action; IO da discutere in MDT; mai stato negativo",
+  /Pembrolizumab\/nivolumab: indicazione EMA basata su POLE o TMB non reperita al 05\/12\/2026 \(nel CRC le indicazioni EMA sono per MSI-H\/dMMR\)\./.test(poleC.note)
+  && poleC.action === "POLE mut patogenetica (dominio esonucleasico) → TMB-ultra-high → discutere IO in MDT (indicazione EMA non reperita al 05/12/2026)"
+  && /Le VUS non devono essere refertate come ultramutatore/.test(poleC.note) && !NEG.test(tutto(poleC)), poleC.action);
+check("ERBB2 CRC (P2): tucatinib nel CRC con indicazione EMA non reperita al 05/12/2026 (EPAR Tukysa solo mammella); resto della nota invariato",
+  /IHC prima \(FISH se 2\+\)\. Tucatinib nel CRC: indicazione EMA non reperita al 05\/12\/2026 \(EPAR Tukysa: solo carcinoma mammario\)\.$/.test(her2C.note)
+  && /^Tucatinib\+trastuzumab: opzione preferenziale FDA\./.test(her2C.note) && !NEG.test(tutto(her2C)), her2C.note);
+// I check della card 441 (MSI) sono in attesa di OK di Filippo: proposta in verifica_fonti_2026-12.md (P3).
+check("POLE CRC e ERBB2 CRC: classificazione invariata (tipo, ruolo, priorità, farmaci, badge)",
+  poleC.evidence === "FDA · Trial F3" && poleC.drug === "Pembrolizumab / nivolumab" && poleC.prio === "T" && poleC.role === "predittivo"
+  && her2C.evidence === "FDA accel. · Off-label storico" && /^Tucatinib \+ trastuzumab \(FDA 2023/.test(her2C.drug) && her2C.prio === "R" && her2C.role === "predittivo",
+  `${poleC.evidence} | ${her2C.evidence}`);
+const crcAltre = ["KRAS", "BRAF", "SMAD4"].map(g => entryDi("crc", g));
+const lrCrc = { KRAS: "2026-03", BRAF: "2026-11", SMAD4: "2026-03" }; // valori prima del giro 12/2026
+check("last_review 2026-12 su POLE ed ERBB2 CRC; KRAS, BRAF e SMAD4 CRC (verificate senza modifiche) e POLE agnostico invariati",
+  [poleC, her2C].every(e => e.last_review === "2026-12") && crcAltre.every(e => e.last_review === lrCrc[e.genes[0]]) && poleAg.last_review === "2026-03",
+  [poleC, her2C, ...crcAltre].map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);

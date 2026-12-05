@@ -1,20 +1,9 @@
 # STATO
 
-**Lavoro in corso:** giro di verifica regolatoria di dicembre 2026 (`verifica_fonti_2026-12.md`). Branch `verifica-regolatoria-2026-12`.
-- **Fatto (05/12/2026):** blocco 1 NSCLC, commit `1ae11d1`:
-  - card 447 (MET) e 452 (ERBB2) corrette, con `last_review` 2026-12;
-  - `GENE_DESC.MET` e `GENE_DESC.ERBB2` allineati alle card;
-  - pralsetinib: il ritiro dell'AIC EU è già dichiarato ovunque, nessuna discordanza;
-  - `/verify-agent` arrivato a convergenza in 3 round.
-- **Non pushato:** il push lo decide Filippo. `STATO.md` non è committato.
-- **Da fare:**
-  - blocco 2 CRC (KRAS G12C nel CRC, card 440 POLE);
-  - poi gastrico, mammella (inavolisib), melanoma, pancreas/vie biliari, GIST, tiroide, SNC, agnostiche;
-  - nella card agnostica RET (506) c'è solo FDA, ma l'EPAR Retsevmo ha un'indicazione agnostica EU: da verificare nel blocco agnostiche.
-- **Decisioni prese:**
-  - PD-L1 escluso dal giro;
-  - il gruppo B è controllato solo nel testo;
-  - ESMO e AIOM «non reperito», con un passaggio unico più avanti sui PDF forniti da Filippo;
-  - NCCN «non consultato (accesso riservato)»;
-  - contraddizione lazertinib C(nn)/H lasciata aperta di proposito.
-- **Test:** `node test/consultazione.test.js` → 207 passati, 0 falliti (05/12/2026).
+**Lavoro in corso:** giro di verifica regolatoria di dicembre 2026 (`verifica_fonti_2026-12.md`), in autonomia su tutti i blocchi (regole di Filippo del 05/12/2026: applico formulazione regolatoria, last_review e correzioni contraddette da fonte; mi fermo per aggiunte di farmaci/indicazioni, nuove card, rimozioni, stati negativi senza fonte). Niente push.
+- **Fatto:** blocco 1 NSCLC (in main, pubblicato). Blocco 2 CRC sul branch `verifica-regolatoria-2026-12-crc`: P1 (card 440 POLE) e P2 (card 438 ERBB2) applicate; /verify-agent convergente al round 3.
+- **In attesa di OK:** P3, card 441 MSI (nivolumab + ipilimumab; dostarlimab L. 648/96). Diff e test in `~/.claude/verify-agent/runs/NGS-20261205-170346/proposta_441_*.diff`, non applicati.
+- **Aperti CRC:** aifa.gov.it HTTP 502 il 05/12/2026: non lette Det. Pres. 521/530-2026 (Opdivo/Yervoy I linea) e determina Erbitux 2016.
+- **Da fare:** gastrico, mammella (inavolisib), melanoma, pancreas/vie biliari, GIST, tiroide, SNC, agnostiche (card 506 RET: solo FDA, EPAR Retsevmo con indicazione agnostica EU). Alla fine: elenco unico di ciò che aspetta l'OK.
+- **Decisioni prese:** PD-L1 escluso; gruppo B solo testo; ESMO/AIOM «non reperito» (passaggio unico sui PDF di Filippo); NCCN «non consultato (accesso riservato)»; lazertinib C(nn)/H aperta; POLE «non reperita» (non «non autorizzato»); KRAS G12C CRC lacuna senza card.
+- **Test:** `node test/consultazione.test.js` → 211/0 (05/12/2026, branch CRC).
