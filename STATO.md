@@ -1,20 +1,9 @@
 # STATO
 
-**Lavoro in corso:** giro di verifica regolatoria di dicembre 2026 (`verifica_fonti_2026-12.md`). Branch `verifica-regolatoria-2026-12`.
-- **Fatto (05/12/2026):** blocco 1 NSCLC, commit `1ae11d1`:
-  - card 447 (MET) e 452 (ERBB2) corrette, con `last_review` 2026-12;
-  - `GENE_DESC.MET` e `GENE_DESC.ERBB2` allineati alle card;
-  - pralsetinib: il ritiro dell'AIC EU è già dichiarato ovunque, nessuna discordanza;
-  - `/verify-agent` arrivato a convergenza in 3 round.
-- **Non pushato:** il push lo decide Filippo. `STATO.md` non è committato.
-- **Da fare:**
-  - blocco 2 CRC (KRAS G12C nel CRC, card 440 POLE);
-  - poi gastrico, mammella (inavolisib), melanoma, pancreas/vie biliari, GIST, tiroide, SNC, agnostiche;
-  - nella card agnostica RET (506) c'è solo FDA, ma l'EPAR Retsevmo ha un'indicazione agnostica EU: da verificare nel blocco agnostiche.
-- **Decisioni prese:**
-  - PD-L1 escluso dal giro;
-  - il gruppo B è controllato solo nel testo;
-  - ESMO e AIOM «non reperito», con un passaggio unico più avanti sui PDF forniti da Filippo;
-  - NCCN «non consultato (accesso riservato)»;
-  - contraddizione lazertinib C(nn)/H lasciata aperta di proposito.
-- **Test:** `node test/consultazione.test.js` → 207 passati, 0 falliti (05/12/2026).
+**Lavoro in corso:** giro di verifica regolatoria di dicembre 2026 (`verifica_fonti_2026-12.md`), in autonomia su tutti i blocchi (regole di Filippo del 05/12/2026: applico formulazione regolatoria, last_review e correzioni contraddette da fonte; mi fermo per aggiunte di farmaci/indicazioni, nuove card, rimozioni, stati negativi senza fonte). Niente push.
+- **Fatto:** blocco 1 NSCLC (in main, pubblicato). Blocco 2 CRC: P1 (card 440 POLE) e P2 (card 438 ERBB2) applicate; /verify-agent convergente al round 3. Blocco 3 gastrico: card 460 MSI corretta (EMA: pembrolizumab dopo almeno una terapia, solo gastrico); /verify-agent convergente con riserve al round 4 (badge «FDA I linea» rimesso a Filippo). Blocco 4 mammella: ERBB2 (T-DXd per mutazione: EMA non reperita) ed ESR1 (requisiti EMA, AIFA C(nn) elacestrant) aggiornate; convergenza con riserve al round 2 (predittività T-DXd nelle mutazioni HER2 rimessa a Filippo). Blocco 5 melanoma: NRAS (ritiro Balimek + parere CHMP), KIT (imatinib L. 648/96), GNA (tebentafusp EMA/AIFA H); convergenza con riserve al round 3 (orientamento NRAS→binimetinib e referto KIT rimessi a Filippo). Blocco 6 pancreas/vie biliari: tutte e 5 le card aggiornate (EMA/AIFA ivosidenib, MSI vie biliari, «non reperito» KRAS/NRG1, infigratinib); convergenza con riserve al round 2 (collocazione FDA in drug/action/referto rimessa a Filippo). Blocco 7 GIST: PDGFRA (avapritinib EMA; AIFA classe C) aggiornata; convergenza con riserve al round 1. Blocco 8 tiroide: BRAF (ATC «non reperita», popolazione EMA DTC) e RET (EMA/AIFA selpercatinib, pralsetinib distinto); convergenza con riserve al round 2. Blocco 9 SNC: BRAF glioma corretta (EMA solo pediatrico), IDH con limiti EMA e registro AIFA; convergenza con riserve al round 2.
+- **Decisioni di Filippo del 05/12/2026 applicate** (A1-A6, C9-C13, D14, F18) e **regola sui referti** (CLAUDE.md/AGENTS.md: nei campi referto nessun link, data di verifica, «non reperito» né stato regolatorio o di linea guida, FDA/NCCN compresi): applicata alle card del giro. Restano aperti: badge `evidence` (giro dedicato; 477 ha ancora il badge NCCN 2A/2B), lazertinib e letture AIFA (sito in errore), documento clinico (giro separato), linee guida, PD-L1.
+- **Aperti CRC:** aifa.gov.it HTTP 502 il 05/12/2026: non lette Det. Pres. 521/530-2026 (Opdivo/Yervoy I linea) e determina Erbitux 2016.
+- **Giro completato il 05/12/2026** (blocchi 1-10) sul branch `verifica-regolatoria-2026-12`, non pushato. Prossimo passo: OK di Filippo sul diff, poi push e PR.
+- **Decisioni prese:** PD-L1 escluso; gruppo B solo testo; ESMO/AIOM «non reperito» (passaggio unico sui PDF di Filippo); NCCN «non consultato (accesso riservato)»; lazertinib C(nn)/H aperta; POLE «non reperita» (non «non autorizzato»); KRAS G12C CRC lacuna senza card.
+- **Test:** `node test/consultazione.test.js` → 254/0 (05/12/2026, dopo le decisioni su 477, 441, 471).

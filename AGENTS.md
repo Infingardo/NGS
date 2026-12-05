@@ -18,6 +18,7 @@ Pathology decision-support tool, published on GitHub Pages. Single-page HTML/JS,
   3. **Guidelines**: ESMO (with ESCAT tier) and AIOM; then NCCN (category).
 - FDA goes only in a note (status and date). It never fills a missing EMA or AIFA field.
 - When a datum is not found, write «non reperito al [DD/MM/YYYY]». Never «assente», «non approvato» or a blank field. A negative status (withdrawn, refused, not reimbursed) is written only when a source states it, with its link.
+- The report fields (`referto`, `referto_diag`, `referto_pred`) are sentences to be copied into a pathology report: they contain no links, no verification dates, no «non reperito al» formulas and no regulatory or guideline status of any kind (EMA, AIFA, FDA, NCCN, ESMO, AIOM included). Regulatory status, guidelines and sources go only in `note` and `action`.
 - Record each round in a dated file `verifica_fonti_YYYY-MM.md`, as already done. Changing the cards in `index.html` follows the Rules above. Do not change the card schema (the single `evidence` string) without Filippo's explicit instruction.
 
 ## Note for Codex
