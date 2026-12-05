@@ -370,16 +370,16 @@ const esr1 = entryDi("mammella", "ESR1"), her2L = SC.find(s => s.id === "nsclc")
 check("ESR1: imlunestrant FDA 25/09/2025 ed EMA 09/01/2026; associazione con abemaciclib solo FDA 18/09/2026, EMA non verificato; AIFA non verificato",
   /imlunestrant/.test(esr1.drug) && /FDA 25\/09\/2025, EMA \(autorizzazione 09\/01\/2026\)/.test(esr1.note) && /imlunestrant \+ abemaciclib: FDA 18\/09\/2026; stato EMA non verificato/.test(esr1.note)
   && /AIFA\/rimborsabilità non verificato/.test(esr1.note) && /elacestrant e a imlunestrant/.test(esr1.referto) && !/non approvat/i.test(tutto(esr1)), esr1.note.slice(-260));
-check("HER2 polmone: zongertinib (08/08/2025, estesa 26/02/2026) e sevabertinib (19/11/2025, estesa 09/09/2026) come FDA accelerata; EMA non verificato; badge FDA accel.",
+check("HER2 polmone: zongertinib (08/08/2025, estesa 26/02/2026) e sevabertinib (19/11/2025, estesa 09/09/2026) come FDA accelerata; EMA non reperito al 05/12/2026; badge FDA accel.",
   /zongertinib/.test(her2L.drug) && /sevabertinib/.test(her2L.drug) && /08\/08\/2025/.test(her2L.note) && /26\/02\/2026/.test(her2L.note) && /19\/11\/2025/.test(her2L.note) && /09\/09\/2026/.test(her2L.note) && !/senza il requisito/.test(her2L.note) && /non solo le inserzioni dell'esone 20/.test(her2L.note) && /non limitate alle inserzioni dell'esone 20/.test(her2L.referto)
-  && /Stato EMA di zongertinib e sevabertinib non verificato/.test(her2L.note) && evClass(tag(her2L, /accel/) || "") === "ev-FDAaccel" && /T-DXd: FDA, approvazione accelerata dell'11\/08\/2022/.test(her2L.note) && !/T-DXd approvato FDA\/EMA/.test(her2L.note), her2L.evidence);
+  && /Zongertinib e sevabertinib: stato EMA non reperito al 05\/12\/2026/.test(her2L.note) && evClass(tag(her2L, /accel/) || "") === "ev-FDAaccel" && /T-DXd: FDA, approvazione accelerata dell'11\/08\/2022/.test(her2L.note) && !/T-DXd approvato FDA\/EMA/.test(her2L.note), her2L.evidence);
 check("ROS1 polmone: repotrectinib FDA 15/11/2023 ed EMA condizionata 13/01/2025; taletrectinib FDA 11/06/2025, EMA non verificato; indicazione NTRK EU distinta",
   /repotrectinib \/ taletrectinib/.test(ros1.drug) && /FDA 15\/11\/2023/.test(ros1.note) && /popolazione di efficacia inclusi pazienti già trattati/.test(ros1.note) && /condizionata dal 13\/01\/2025/.test(ros1.note) && /FDA 11\/06\/2025/.test(ros1.note)
   && /stato EMA non verificato/.test(ros1.note) && /fusione NTRK \(non pertinente a ROS1\)/.test(ros1.note) && /taletrectinib; per taletrectinib stato EMA non verificato/.test(ros1.referto), ros1.note.slice(-220));
 check("BRAF polmone: encorafenib+binimetinib autorizzato EMA (EPAR Braftovi/Mektovi), FDA non verificato; dabrafenib+trametinib invariato",
   /encorafenib \+ binimetinib \(EMA\)/.test(brafL.drug) && /stato FDA non verificato/.test(brafL.note) && /dabrafenib\+trametinib oppure encorafenib\+binimetinib \(EMA\)/.test(brafL.action) && !/nessuna restrizione di linea/.test(brafL.note) && /Dabrafenib \+ trametinib/.test(brafL.drug));
-check("le quattro schede aggiornate NON ricevono last_review 2026-11 (verifica integrale della scheda non ancora fatta)",
-  [esr1, her2L, ros1, brafL].every(e => e.last_review === "2026-03") && ![esr1, her2L, ros1, brafL].some(e => /non approvat/i.test(tutto(e))), [esr1, her2L, ros1, brafL].map(e => e.last_review).join(" "));
+check("ESR1, ROS1, BRAF polmone restano a last_review 2026-03; HER2 polmone passa a 2026-12 (verifica regolatoria 12/2026)",
+  [esr1, ros1, brafL].every(e => e.last_review === "2026-03") && her2L.last_review === "2026-12" && ![esr1, her2L, ros1, brafL].some(e => /non approvat/i.test(tutto(e))), [esr1, her2L, ros1, brafL].map(e => e.last_review).join(" "));
 
 check("descrizioni dei geni (ROS1, ESR1, ERBB2, BRAF) e documento clinico allineati alle novità terapeutiche",
   /repotrectinib, taletrectinib/.test(GENE_DESC.ROS1) && /imlunestrant/.test(GENE_DESC.ESR1) && /zongertinib\/sevabertinib/.test(GENE_DESC.ERBB2) && /encorafenib\+binimetinib \(EMA\)/.test(GENE_DESC.BRAF)
@@ -389,7 +389,7 @@ check("descrizioni dei geni (ROS1, ESR1, ERBB2, BRAF) e documento clinico alline
 const metL = entryDi("nsclc", "MET"), krasL = entryDi("nsclc", "KRAS");
 check("MET polmone: EMA limitata a dopo immunoterapia e/o chemioterapia a base di platino (tepotinib e capmatinib); FDA ordinaria (accelerata poi convertita); badge invariato",
   /EMA: tepotinib e capmatinib indicati nel NSCLC avanzato con MET exon 14 skipping, nei pazienti che necessitano di terapia sistemica dopo precedente immunoterapia e\/o chemioterapia a base di platino/.test(metL.note)
-  && !/Indicazione FDA da verificare separatamente/.test(metL.note) && /capmatinib: accelerata 06\/05\/2020, convertita 10\/08\/2022; tepotinib: accelerata 03\/02\/2021, convertita 15\/02\/2024/.test(metL.note) && /FDA · EMA · NCCN Cat 1/.test(metL.evidence) && metL.last_review === "2026-03", metL.note.slice(-260));
+  && !/Indicazione FDA da verificare separatamente/.test(metL.note) && /capmatinib: accelerata 06\/05\/2020, convertita 10\/08\/2022; tepotinib: accelerata 03\/02\/2021, convertita 15\/02\/2024/.test(metL.note) && /FDA · EMA · NCCN Cat 1/.test(metL.evidence) && metL.last_review === "2026-12", metL.note.slice(-260));
 check("KRAS G12C polmone: EMA condizionata (06/01/2022, 05/01/2024) dopo ≥1 terapia; FDA accelerata (28/05/2021, 12/12/2022) in corso; badge invariato; last_review invariato",
   /sotorasib \(06\/01\/2022\) e adagrasib \(05\/01\/2024\) autorizzati con procedura condizionata/.test(krasL.note) && /sotorasib \(28\/05\/2021\) e adagrasib \(12\/12\/2022\) con approvazione accelerata/.test(krasL.note)
   && /FDA · EMA/.test(krasL.evidence) && krasL.last_review === "2026-03" && !/non approvat/i.test(tutto(krasL)), krasL.note.slice(-300));
@@ -551,6 +551,40 @@ check("GIST: fonte WHO Digestive System", /Digestive System/.test(DIAGNOSI.find(
 check("UI: con più corrispondenze si chiede di scegliere l'entità", /diagnosi in elenco corrispondono al testo: scegliere quella corretta/.test(SOURCE));
 check("UI: la ricerca per diagnosi è collegata a render() e il messaggio di assenza è esplicito",
   /cercaDiagnosi\(_q\)/.test(SOURCE) && /L\\'assenza dall\\'elenco non significa/.test(SOURCE));
+
+
+/* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, blocco NSCLC (verifica_fonti_2026-12.md)");
+
+// Spec: istruzioni di Filippo del 05/12/2026 + EPAR EMA ed export EMA letti il 05/12/2026.
+// MET: per l'amplificazione nessuna indicazione EMA reperita; tepotinib/capmatinib solo METex14; l'istotipo resta un'etichetta pulita.
+const met12 = entryDi("nsclc", "MET"), her12 = entryDi("nsclc", "ERBB2");
+const NEG = /non approvat|non autorizzat|\bassente\b/i;
+check("MET polmone: istotipo pulito «NSCLC (amplificazione)», senza stato regolatorio nell'etichetta",
+  met12.histotype === "Adenocarcinoma polmonare (ex14 skip) / NSCLC (amplificazione)" && !/EMA|FDA|reperit/.test(met12.histotype), met12.histotype);
+check("MET polmone: amplificazione senza indicazione EMA reperita (note, action, referto); TKI MET solo per METex14",
+  /Amplificazione di MET: farmaco con indicazione EMA non reperito al 05\/12\/2026; tepotinib e capmatinib sono indicati solo per METex14/.test(met12.note)
+  && /MET amplificazione → indicazione EMA non reperita al 05\/12\/2026, valutare in MDT\/trial/.test(met12.action) && /MET ex14 skip → TKI MET \(EMA: dopo immunoterapia e\/o platino\)/.test(met12.action)
+  && /farmaco con indicazione EMA per l'amplificazione di MET non reperito al 05\/12\/2026\./.test(met12.referto)
+  && met12.drug === "Tepotinib / capmatinib" && !NEG.test(tutto(met12)) && !/nessun[ao]? (farmaco|indicazione)[^.;]*reperit/.test(tutto(met12)), met12.action);
+check("ERBB2 polmone: istotipo «mutazioni attivanti HER2/ERBB2», non più limitato alle inserzioni dell'esone 20",
+  her12.histotype === "Adenocarcinoma polmonare (mutazioni attivanti HER2/ERBB2, in prevalenza inserzioni dell'esone 20)" && !/exon 20 insertion/.test(her12.histotype), her12.histotype);
+check("ERBB2 polmone: T-DXd per mutazione attivante dopo platino ± IO (EMA); TKI HER2 solo FDA; EMA e AIFA «non reperito», mai stato negativo",
+  /HER2 mutazione attivante → T-DXd \(EMA: dopo chemioterapia a base di platino ± immunoterapia\)/.test(her12.action) && /zongertinib\/sevabertinib \(solo FDA\)/.test(her12.action)
+  && /\(es\. inserzione dell'esone 20\)/.test(her12.referto) && /stato EMA non reperito al 05\/12\/2026\)/.test(her12.referto)
+  && /T-DXd nel NSCLC: rimborsabilità AIFA non reperita al 05\/12\/2026/.test(her12.note) && !/non verificat/.test(her12.note + her12.referto) && !NEG.test(tutto(her12)), her12.action);
+check("MET ed ERBB2 polmone: classificazione invariata (tipo, ruolo, priorità, farmaci, badge)",
+  JSON.stringify(met12.type) === '["snv","cnv"]' && met12.prio === "T" && met12.role === "predittivo" && /^FDA · EMA · NCCN Cat 1$/.test(met12.evidence)
+  && JSON.stringify(her12.type) === '["snv","cnv"]' && her12.prio === "T" && her12.role === "predittivo" && her12.evidence === "FDA · EMA · FDA accel. (TKI HER2 TKD)"
+  && /^T-DXd \(trastuzumab deruxtecan\) \/ zongertinib \/ sevabertinib/.test(her12.drug), `${met12.evidence} | ${her12.evidence}`);
+check("GENE_DESC.MET allineato alla card: amplificazione high-level con indicazione EMA non reperita al 05/12/2026, valutare in MDT/trial; non più «targetabile»",
+  /Amplificazione high-level: indicazione EMA non reperita al 05\/12\/2026; valutare in MDT\/trial/.test(GENE_DESC.MET) && !/targetabile/.test(GENE_DESC.MET) && /Exon 14 skipping = target approvato \(tepotinib, capmatinib\)/.test(GENE_DESC.MET) && !NEG.test(GENE_DESC.MET), GENE_DESC.MET);
+check("GENE_DESC.ERBB2 allineato alla card: mutazioni attivanti (in prevalenza inserzioni dell'esone 20) → T-DXd; TKI HER2 invariati",
+  /Mutazioni attivanti \(in prevalenza inserzioni dell'esone 20\) → T-DXd/.test(GENE_DESC.ERBB2) && !/Mutazioni attivanti esone 20 → T-DXd/.test(GENE_DESC.ERBB2) && /zongertinib\/sevabertinib \(FDA\)/.test(GENE_DESC.ERBB2), GENE_DESC.ERBB2);
+const nsclcAltre = ["EGFR", "ALK", "ROS1", "KRAS", "BRAF", "RET", "NRG1"].map(g => entryDi("nsclc", g));
+const lrAttesi = { EGFR: "2026-03", ALK: "2026-03", ROS1: "2026-03", KRAS: "2026-03", BRAF: "2026-03", RET: "2026-03", NRG1: "2026-11" }; // valori prima del giro 12/2026
+check("last_review 2026-12 solo su MET ed ERBB2 polmone; le altre schede NSCLC verificate senza modifiche mantengono il last_review precedente",
+  met12.last_review === "2026-12" && her12.last_review === "2026-12" && nsclcAltre.every(e => e.last_review === lrAttesi[e.genes[0]]), nsclcAltre.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);
