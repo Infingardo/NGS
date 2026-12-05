@@ -368,9 +368,9 @@ check("README: changelog v2.0 senza dichiarare revisione completa; stato della r
 
 // Novità terapeutiche (FDA/EMA, 06/11/2026): stati regolatori separati; «non verificato» mai «non approvato»; last_review invariato.
 const esr1 = entryDi("mammella", "ESR1"), her2L = SC.find(s => s.id === "nsclc").entries.find(e => e.genes.includes("ERBB2")), ros1 = entryDi("nsclc", "ROS1"), brafL = entryDi("nsclc", "BRAF");
-check("ESR1: imlunestrant FDA 25/09/2025 ed EMA 09/01/2026; associazione con abemaciclib solo FDA 18/09/2026, EMA non verificato; AIFA non verificato",
-  /imlunestrant/.test(esr1.drug) && /FDA 25\/09\/2025, EMA \(autorizzazione 09\/01\/2026\)/.test(esr1.note) && /imlunestrant \+ abemaciclib: FDA 18\/09\/2026; stato EMA non verificato/.test(esr1.note)
-  && /AIFA\/rimborsabilità non verificato/.test(esr1.note) && /elacestrant e a imlunestrant/.test(esr1.referto) && !/non approvat/i.test(tutto(esr1)), esr1.note.slice(-260));
+check("ESR1: imlunestrant FDA 25/09/2025 ed EMA 09/01/2026; associazione con abemaciclib solo FDA 18/09/2026, EMA non reperito al 05/12/2026; AIFA (aggiornato con la verifica 12/2026)",
+  /imlunestrant/.test(esr1.drug) && /FDA 25\/09\/2025, EMA \(autorizzazione 09\/01\/2026\)/.test(esr1.note) && /imlunestrant \+ abemaciclib: FDA 18\/09\/2026; stato EMA non reperito al 05\/12\/2026/.test(esr1.note)
+  && !/non verificat/.test(esr1.note + esr1.referto) && /elacestrant e a imlunestrant/.test(esr1.referto) && !/non approvat/i.test(tutto(esr1)), esr1.note.slice(-260));
 check("HER2 polmone: zongertinib (08/08/2025, estesa 26/02/2026) e sevabertinib (19/11/2025, estesa 09/09/2026) come FDA accelerata; EMA non reperito al 05/12/2026; badge FDA accel.",
   /zongertinib/.test(her2L.drug) && /sevabertinib/.test(her2L.drug) && /08\/08\/2025/.test(her2L.note) && /26\/02\/2026/.test(her2L.note) && /19\/11\/2025/.test(her2L.note) && /09\/09\/2026/.test(her2L.note) && !/senza il requisito/.test(her2L.note) && /non solo le inserzioni dell'esone 20/.test(her2L.note) && /non limitate alle inserzioni dell'esone 20/.test(her2L.referto)
   && /Zongertinib e sevabertinib: stato EMA non reperito al 05\/12\/2026/.test(her2L.note) && evClass(tag(her2L, /accel/) || "") === "ev-FDAaccel" && /T-DXd: FDA, approvazione accelerata dell'11\/08\/2022/.test(her2L.note) && !/T-DXd approvato FDA\/EMA/.test(her2L.note), her2L.evidence);
@@ -379,8 +379,8 @@ check("ROS1 polmone: repotrectinib FDA 15/11/2023 ed EMA condizionata 13/01/2025
   && /stato EMA non verificato/.test(ros1.note) && /fusione NTRK \(non pertinente a ROS1\)/.test(ros1.note) && /taletrectinib; per taletrectinib stato EMA non verificato/.test(ros1.referto), ros1.note.slice(-220));
 check("BRAF polmone: encorafenib+binimetinib autorizzato EMA (EPAR Braftovi/Mektovi), FDA non verificato; dabrafenib+trametinib invariato",
   /encorafenib \+ binimetinib \(EMA\)/.test(brafL.drug) && /stato FDA non verificato/.test(brafL.note) && /dabrafenib\+trametinib oppure encorafenib\+binimetinib \(EMA\)/.test(brafL.action) && !/nessuna restrizione di linea/.test(brafL.note) && /Dabrafenib \+ trametinib/.test(brafL.drug));
-check("ESR1, ROS1, BRAF polmone restano a last_review 2026-03; HER2 polmone passa a 2026-12 (verifica regolatoria 12/2026)",
-  [esr1, ros1, brafL].every(e => e.last_review === "2026-03") && her2L.last_review === "2026-12" && ![esr1, her2L, ros1, brafL].some(e => /non approvat/i.test(tutto(e))), [esr1, her2L, ros1, brafL].map(e => e.last_review).join(" "));
+check("ROS1, BRAF polmone restano a last_review 2026-03; HER2 polmone ed ESR1 passano a 2026-12 (verifica regolatoria 12/2026)",
+  [ros1, brafL].every(e => e.last_review === "2026-03") && her2L.last_review === "2026-12" && esr1.last_review === "2026-12" && ![esr1, her2L, ros1, brafL].some(e => /non approvat/i.test(tutto(e))), [esr1, her2L, ros1, brafL].map(e => e.last_review).join(" "));
 
 check("descrizioni dei geni (ROS1, ESR1, ERBB2, BRAF) e documento clinico allineati alle novità terapeutiche",
   /repotrectinib, taletrectinib/.test(GENE_DESC.ROS1) && /imlunestrant/.test(GENE_DESC.ESR1) && /zongertinib\/sevabertinib/.test(GENE_DESC.ERBB2) && /encorafenib\+binimetinib \(EMA\)/.test(GENE_DESC.BRAF)
@@ -631,6 +631,26 @@ check("MSI gastrico: I linea MSI-specifica e GEJ «non reperita al 05/12/2026»;
 check("MSI gastrico: classificazione, IHC e badge invariati; last_review 2026-12; altre card gastriche invariate",
   msiG.prio === "T" && msiG.role === "predittivo" && msiG.evidence === "FDA I linea · EMA · NCCN Cat 1" && msiG.ihc.type === "primary" && msiG.last_review === "2026-12"
   && SC.find(s => s.id === "gastrico").entries.filter(e => e !== msiG).every(e => e.last_review !== "2026-12"), msiG.last_review);
+
+/* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, blocco mammella (verifica_fonti_2026-12.md)");
+
+// Spec: export EMA del 05/12/2026 (Enhertu, Inluriyo, Orserdu) e GU SG n. 293 del 16/12/2023 (Det. 143/2023, Orserdu in C(nn)).
+const her2B = entryDi("mammella", "ERBB2"), esr1B = entryDi("mammella", "ESR1");
+const ENH = "https://www.ema.europa.eu/en/medicines/human/EPAR/enhertu";
+check("ERBB2 mammella: T-DXd per la mutazione con indicazione EMA «non reperita al 05/12/2026» in note, action e referto, con link EPAR Enhertu",
+  her2B.note.includes("Mutazioni di HER2 nel carcinoma mammario: indicazione EMA di T-DXd non reperita al 05/12/2026 (le indicazioni mammarie dell'EPAR Enhertu sono per HER2-positivo e HER2-low/ultralow: " + ENH + ").")
+  && her2B.action === "HER2 amp → standard; HER2 mut attivante → T-DXd (indicazione EMA per la mutazione non reperita al 05/12/2026)"
+  && /la mutazione attivante è predittiva di risposta a T-DXd \(indicazione EMA per la mutazione non reperita al 05\/12\/2026\)\.$/.test(her2B.referto) && !NEG.test(tutto(her2B)), her2B.action);
+check("ESR1: action con i requisiti EMA di elacestrant (dopo CDK4/6) e imlunestrant, con link; AIFA elacestrant C(nn) 2023, classificazione successiva e imlunestrant «non reperito al 05/12/2026»",
+  esr1B.note.includes("AIFA: elacestrant classificato in C(nn) dalla Det. 143/2023 (GU SG n. 293 del 16/12/2023: https://www.gazzettaufficiale.it/eli/id/2023/12/16/23A06800/sg); classificazione successiva non reperita al 05/12/2026. Imlunestrant: stato AIFA non reperito al 05/12/2026.")
+  && esr1B.action === "ESR1 mut → elacestrant (EMA: dopo almeno una linea endocrina comprendente un inibitore CDK4/6, https://www.ema.europa.eu/en/medicines/human/EPAR/orserdu) o imlunestrant (EMA: dopo un regime endocrino, https://www.ema.europa.eu/en/medicines/human/EPAR/inluriyo); imlunestrant + abemaciclib (FDA)"
+  && !/sotto AI/.test(esr1B.action)
+  && /\(l'EPAR Inluriyo indica solo la monoterapia\)/.test(esr1B.note) && /approvata FDA \(stato EMA non reperito al 05\/12\/2026\)\.$/.test(esr1B.referto) && !NEG.test(tutto(esr1B)), esr1B.note.slice(-300));
+check("mammella: farmaci, badge e classificazione invariati; last_review 2026-12 solo su ERBB2 ed ESR1",
+  her2B.drug === "T-DXd / trastuzumab / pertuzumab" && her2B.evidence === "FDA I linea · EMA · NCCN Cat 1 · AIOM" && esr1B.drug === "Elacestrant / imlunestrant (imlunestrant + abemaciclib: solo FDA)" && esr1B.evidence === "FDA · EMA"
+  && [her2B, esr1B].every(e => e.last_review === "2026-12") && ["PIK3CA", "AKT1", "NTRK1"].every(g => entryDi("mammella", g).last_review !== "2026-12"),
+  SC.find(s => s.id === "mammella").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);
