@@ -653,6 +653,33 @@ check("mammella: farmaci, badge e classificazione invariati; last_review 2026-12
   SC.find(s => s.id === "mammella").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, blocco melanoma (verifica_fonti_2026-12.md)");
+
+// Spec: export EMA del 05/12/2026 (Kimmtrak autorizzato 01/04/2022; Balimek «Application withdrawn» 04/01/2018, melanoma NRAS Q61)
+// e GU SG n. 57 del 08/03/2023 (Det. 121/2023, Kimmtrak classe H).
+const nrasM = entryDi("melanoma", "NRAS"), gnaM = entryDi("melanoma", "GNAQ");
+check("NRAS melanoma: domanda EU di binimetinib ritirata (04/01/2018, link EMA); indicazione EMA per NRAS «non reperita al 05/12/2026»; nessuno stato negativo non documentato",
+  nrasM.note.includes("risulta ritirata il 04/01/2018 (export EMA, «Application withdrawn»: https://www.ema.europa.eu/en/medicines/human/EPAR/balimek)")
+  && /Indicazione EMA per NRAS non reperita al 05\/12\/2026; stato FDA non riverificato in questo giro\./.test(nrasM.note)
+  && nrasM.action === "NRAS Q61 → binimetinib in pazienti selezionati (MDT) — indicazione EMA per NRAS non reperita al 05/12/2026"
+  && /Un'indicazione EMA specifica per NRAS nel melanoma è non reperita al 05\/12\/2026\.$/.test(nrasM.referto)
+  && !/nessuna approvazione|Non esistono approvazioni|EMA ha ritirato/.test(tutto(nrasM) + GENE_DESC.NRAS) && /indicazione EMA per NRAS non reperita al 05\/12\/2026/.test(GENE_DESC.NRAS), nrasM.action);
+check("GNAQ/GNA11: tebentafusp autorizzato EMA (link EPAR Kimmtrak) e AIFA classe H (Det. 121/2023, link GU); FDA solo in nota, non nel referto",
+  gnaM.note.includes("EMA: tebentafusp in monoterapia nel melanoma uveale non resecabile o metastatico HLA-A*02:01-positivo (EPAR Kimmtrak, autorizzato 01/04/2022: https://www.ema.europa.eu/en/medicines/human/EPAR/kimmtrak).")
+  && gnaM.note.includes("AIFA: classe H (Det. 121/2023, GU SG n. 57 del 08/03/2023: https://www.gazzettaufficiale.it/eli/gu/2023/03/08/57/sg/pdf).")
+  && /Tebentafusp è autorizzato EMA \(2022\) per il melanoma uveale non resecabile o metastatico HLA-A\*02:01\+ positivo/.test(gnaM.referto_pred) && !/FDA/.test(gnaM.referto_pred) && /Tebentafusp approvato FDA 2022\./.test(gnaM.note) && !NEG.test(tutto(gnaM)), gnaM.note.slice(-260));
+const kitM = entryDi("melanoma", "KIT");
+check("KIT melanoma: imatinib in L. 648/96 (c-KIT esone 11 o 13, GU 161/2017, link all'elenco), limiti della voce espliciti; nilotinib e indicazione EMA «non reperita al 05/12/2026»",
+  kitM.note.includes("AIFA: imatinib erogabile ai sensi della L. 648/96 nel melanoma con mutazione di c-KIT (esone 11 o 13), metastatico inoperabile, non trattabile o in progressione con immunoterapia (GU n. 161 del 12/07/2017; elenco L. 648/96 al 25/11/2026: https://www.aifa.gov.it/documents/20142/4308001/elenco-farmaci-MR-l648_25.11.2026.csv)")
+  && /la voce non comprende l'amplificazione né altri esoni\. Nilotinib: voce L\. 648\/96 non reperita al 05\/12\/2026\. Indicazione EMA nel melanoma non reperita al 05\/12\/2026 per entrambi\./.test(kitM.note) && !NEG.test(tutto(kitM)), kitM.note.slice(-200));
+check("NRAS melanoma: parere provvisorio del CHMP al ritiro (benefici non superiori ai rischi) riportato con la fonte EMA",
+  /Al momento del ritiro il CHMP era del parere provvisorio che i benefici di Balimek non superassero i rischi/.test(nrasM.note) && nrasM.note.split("https://www.ema.europa.eu/en/medicines/human/EPAR/balimek").length === 3);
+check("melanoma: farmaci, badge e classificazione invariati; last_review 2026-12 su NRAS, KIT e GNAQ/GNA11",
+  nrasM.drug === "Binimetinib (pazienti selezionati, MDT)" && nrasM.evidence === "Dati clinici · MDT" && gnaM.drug === "Tebentafusp (solo HLA-A*02:01+)" && gnaM.evidence === "FDA (tebentafusp) · Trial F3"
+  && [nrasM, gnaM, entryDi("melanoma", "KIT")].every(e => e.last_review === "2026-12") && entryDi("melanoma", "BRAF").last_review !== "2026-12" && entryDi("melanoma", "KIT").drug === "Imatinib / nilotinib",
+  SC.find(s => s.id === "melanoma").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
+
+/* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);
 if (fail) { console.log("\n  Difetti:"); failures.forEach(f => console.log(`    · ${f}`)); }
 process.exitCode = fail ? 1 : 0;

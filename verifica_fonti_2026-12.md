@@ -107,7 +107,7 @@ Note FDA: non riverificate in questo giro.
 
 ## Blocco 3 — Gastrico/GEJ (card 458-461)
 
-Fonti come nei blocchi precedenti; aifa.gov.it in errore (HTTP 502) per tutto il pomeriggio del 05/12/2026: determine lette in GU. Le approvazioni del CdA AIFA segnalate dalle ricerche (comunicati su aifa.gov.it) non sono state lette. [G] per questo blocco: le linee guida ESMO e AIOM della sede non sono state consultate al 05/12/2026: verifica pendente (passaggio unico previsto sui PDF forniti da Filippo); NCCN non consultato (accesso riservato). La nota [G] del blocco 1 riguarda solo le linee guida del polmone.
+Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/11/2026 e chiusi al 02/11/2026, link nella sezione «Fonti usate in questo blocco» del blocco 1); aifa.gov.it in errore (HTTP 502) per tutto il pomeriggio del 05/12/2026: determine lette in GU. Le approvazioni del CdA AIFA segnalate dalle ricerche (comunicati su aifa.gov.it) non sono state lette. [G] per questo blocco: le linee guida ESMO e AIOM della sede non sono state consultate al 05/12/2026: verifica pendente (passaggio unico previsto sui PDF forniti da Filippo); NCCN non consultato (accesso riservato). La nota [G] del blocco 1 riguarda solo le linee guida del polmone.
 
 | # | Indicazione | EMA (verifica 05/12/2026) | AIFA (verifica 05/12/2026) | LG |
 |---|---|---|---|---|
@@ -126,7 +126,7 @@ Fonti come nei blocchi precedenti; aifa.gov.it in errore (HTTP 502) per tutto il
 
 ## Blocco 4 — Mammella (card 464-468)
 
-Fonti come nei blocchi precedenti (aifa.gov.it in errore: determine lette in GU; comunicati del CdA AIFA non letti). [G] per questo blocco: le linee guida ESMO e AIOM della sede non sono state consultate al 05/12/2026: verifica pendente (passaggio unico previsto sui PDF forniti da Filippo); NCCN non consultato (accesso riservato). La nota [G] del blocco 1 riguarda solo le linee guida del polmone.
+Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/11/2026 e chiusi al 02/11/2026, link nella sezione «Fonti usate in questo blocco» del blocco 1) (aifa.gov.it in errore: determine lette in GU; comunicati del CdA AIFA non letti). [G] per questo blocco: le linee guida ESMO e AIOM della sede non sono state consultate al 05/12/2026: verifica pendente (passaggio unico previsto sui PDF forniti da Filippo); NCCN non consultato (accesso riservato). La nota [G] del blocco 1 riguarda solo le linee guida del polmone.
 
 | # | Indicazione | EMA (verifica 05/12/2026) | AIFA (verifica 05/12/2026) | LG |
 |---|---|---|---|---|
@@ -147,6 +147,26 @@ Fonti come nei blocchi precedenti (aifa.gov.it in errore: determine lette in GU;
 - **467 AKT1**: nessuna discordanza. Informazione AIFA nuova: capivasertib in C(nn).
 - **468 NTRK**: rinvio al blocco agnostiche.
 
+## Blocco 5 — Melanoma (card 471-474)
+
+Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/11/2026 e chiusi al 02/11/2026, link nella sezione «Fonti usate in questo blocco» del blocco 1). [G] per questo blocco: le linee guida ESMO e AIOM della sede non sono state consultate al 05/12/2026: verifica pendente (passaggio unico previsto sui PDF forniti da Filippo); NCCN non consultato (accesso riservato). La nota [G] del blocco 1 riguarda solo le linee guida del polmone.
+
+| # | Indicazione | EMA (verifica 05/12/2026) | AIFA (verifica 05/12/2026) | LG |
+|---|---|---|---|---|
+| 53 | BRAF V600 × dabrafenib + trametinib (metastatico; adiuvante stadio III) | Autorizzato. [EPAR Tafinlar](https://www.ema.europa.eu/en/medicines/human/EPAR/tafinlar) · [EPAR Mekinist](https://www.ema.europa.eu/en/medicines/human/EPAR/mekinist) | Registri attivi: metastatico (dal 22/01/2017 e 30/04/2015), adiuvante (dal 17/12/2019). Determine non lette: classe non reperita al 05/12/2026 | [G] |
+| 54 | BRAF V600 × vemurafenib ± cobimetinib | Autorizzato. [EPAR Zelboraf](https://www.ema.europa.eu/en/medicines/human/EPAR/zelboraf) · [EPAR Cotellic](https://www.ema.europa.eu/en/medicines/human/EPAR/cotellic) | Registro Cotellic chiuso (inizio 16/10/2016). Determine non lette: classe non reperita al 05/12/2026 | [G] |
+| 55 | BRAF V600 × encorafenib + binimetinib | Autorizzato. [EPAR Braftovi](https://www.ema.europa.eu/en/medicines/human/EPAR/braftovi) · [EPAR Mektovi](https://www.ema.europa.eu/en/medicines/human/EPAR/mektovi) | Registro attivo (dal 10/04/2020). Determina non letta: classe non reperita al 05/12/2026 | [G] |
+| 56 | NRAS Q61 × binimetinib | Indicazione non reperita al 05/12/2026. Domanda «Balimek» (binimetinib, melanoma NRAS Q61) ritirata dal richiedente il 04/01/2018; secondo la pagina EMA, al momento del ritiro il CHMP era del parere provvisorio che i benefici non superassero i rischi (efficacia discutibile rispetto a dacarbazina, effetti avversi peggiori). [Pagina EMA Balimek](https://www.ema.europa.eu/en/medicines/human/EPAR/balimek) | Non reperito al 05/12/2026 (nessun registro nei CSV; nessuna voce L. 648/96) | [G] |
+| 57 | KIT (acrale/mucosa) × imatinib; × nilotinib | Indicazione non reperita al 05/12/2026 per entrambi: nell'export EMA né Glivec (imatinib) né Tasigna (nilotinib) hanno indicazioni nel melanoma. [EPAR Glivec](https://www.ema.europa.eu/en/medicines/human/EPAR/glivec) · [EPAR Tasigna](https://www.ema.europa.eu/en/medicines/human/EPAR/tasigna) | **Imatinib: L. 648/96**, «trattamento del melanoma ckit mutato (esone 11 o 13), metastatico inoperabile, non trattabile o in progressione con immunoterapia», GU n. 161 del 12/07/2017 ([elenco L. 648/96 al 25/11/2026](https://www.aifa.gov.it/documents/20142/4308001/elenco-farmaci-MR-l648_25.11.2026.csv)). Nilotinib: voce L. 648/96 non reperita al 05/12/2026 | [G] |
+| 58 | Melanoma uveale HLA-A*02:01+ × tebentafusp | Autorizzato (01/04/2022), monoterapia, non resecabile o metastatico. [EPAR Kimmtrak](https://www.ema.europa.eu/en/medicines/human/EPAR/kimmtrak) | Classe H: [Det. 121/2023 del 15/02/2023, GU SG n. 57 del 08/03/2023](https://www.gazzettaufficiale.it/eli/gu/2023/03/08/57/sg/pdf) (classificazione iniziale C(nn): Det. 156/2022, GU SG n. 234 del 06/10/2022, non letta). Registro: non reperito al 05/12/2026 nei CSV; voce L. 648/96 non reperita al 05/12/2026 | [G] |
+
+### Confronto con le card (blocco 5)
+- **473 KIT, da rivedere con Filippo**: il `referto` dice che «mutazione/amplificazione» è predittiva di risposta a «imatinib/nilotinib»; l'unico accesso AIFA documentato (L. 648/96) riguarda imatinib e le mutazioni degli esoni 11 o 13. Contenuto clinico: non modificato.
+- **472 NRAS, formulazione aggiornata il 05/12/2026**: «EMA ha ritirato la domanda» attribuiva il ritiro all'EMA; l'export dice solo «Application withdrawn» (04/01/2018). Aggiunto il parere provvisorio del CHMP al momento del ritiro (benefici non superiori ai rischi), con la fonte EMA. **Da rivedere con Filippo**: la card continua a orientare verso binimetinib «in pazienti selezionati (MDT)» (contenuto clinico). «Nessuna approvazione EMA/FDA» e «Non esistono approvazioni FDA o EMA» erano stati negativi senza fonte (FDA non riverificata): sostituiti con «indicazione EMA per NRAS non reperita al 05/12/2026», con link EMA. Allineato anche `GENE_DESC.NRAS`. last_review 2026-12.
+- **474 GNAQ/GNA11, formulazione aggiornata il 05/12/2026**: la card citava solo la FDA; aggiunti stato EMA (EPAR Kimmtrak) e AIFA (classe H, Det. 121/2023), con link; last_review 2026-12. La menzione FDA è stata tolta da `referto_pred` (CLAUDE.md: FDA solo in nota) e resta in `note`. Il badge `evidence` («FDA (tebentafusp) · Trial F3») non è stato modificato.
+- **471 BRAF**: nessuna discordanza. La card non cita encorafenib + binimetinib (riga 55): lacuna.
+- **473 KIT, formulazione aggiornata il 05/12/2026**: nessuna discordanza; aggiunto lo stato AIFA trovato (imatinib in L. 648/96 per c-KIT esone 11 o 13, con link all'elenco; nilotinib e indicazione EMA «non reperita»); last_review 2026-12. La card dice «KIT mut/amp»: la voce L. 648/96 non comprende l'amplificazione, ed è scritto nella nota.
+
 ## Lacune da valutare (non aggiunte)
 - EGFR ex20ins × amivantamab (NSCLC): **non è una lacuna**. È già nella card 444 (campi `note` e `action`), ma non nel campo `drug`.
 - KRAS G12C nel CRC (sotorasib + panitumumab, adagrasib + cetuximab): indicazione EU non reperita al 05/12/2026; da ricontrollare al prossimo giro. Nessuna card (decisione di Filippo del 05/12/2026). Dettaglio alla riga 38.
@@ -156,3 +176,4 @@ Fonti come nei blocchi precedenti (aifa.gov.it in errore: determine lette in GU;
 - PIK3CA nella mammella × inavolisib (voce indicata da Filippo il 05/12/2026): autorizzato EMA, AIFA C(nn) (riga 51); non citato nella card 466. Da decidere.
 - PIK3CA × capivasertib + fulvestrant (riga 52): autorizzato EMA anche per PIK3CA; la card 466 cita solo alpelisib.
 - ESR1 × camizestrant + inibitore CDK4/6 (riga 49): autorizzato EMA dal 20/07/2026; non citato nella card 465.
+- Melanoma BRAF V600 × encorafenib + binimetinib (riga 55): autorizzato EMA, registro AIFA attivo; la card 471 cita solo vemurafenib/dabrafenib + cobimetinib/trametinib.
