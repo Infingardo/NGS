@@ -146,10 +146,10 @@ check("KRAS PDAC: il badge NCCN dichiara 2A/2B e «non Cat 1» (la legenda dello
   /NCCN cat\. 2A\/2B, non Cat 1/.test(krasPdac.evidence) && evBadgesTesto(krasPdac.evidence).some(t => /non Cat 1/.test(t)));
 check("KRAS PDAC: G12C attribuito a NCCN, con versione e categorie 2A e 2B",
   /NCCN/.test(krasPdac.evidence) && /v3\.2026/.test(krasPdac.note) && /2A/.test(krasPdac.note) && /2B/.test(krasPdac.note));
-check("KRAS PDAC: il referto limita la negazione alla label FDA e dichiara EMA/AIFA non verificati",
-  /non è un'indicazione di label FDA nel PDAC \(stato EMA\/AIFA non verificato\)/.test(krasPdac.referto));
+check("KRAS PDAC: il referto limita la negazione alla label FDA; EMA e AIFA «non reperiti al 05/12/2026» (verifica 12/2026)",
+  /non è un'indicazione di label FDA nel PDAC \(indicazione EMA e stato AIFA non reperiti al 05\/12\/2026\)/.test(krasPdac.referto));
 check("KRAS PDAC: la nota separa raccomandazione, label e stato italiano",
-  /raccomandazione, non un'indicazione di label/.test(krasPdac.note) && /EMA\/AIFA non verificato/.test(krasPdac.note) && /rimborsabilità in Italia/.test(krasPdac.note));
+  /raccomandazione, non un'indicazione di label/.test(krasPdac.note) && /indicazione EMA nel PDAC non reperita al 05\/12\/2026 \(EPAR Lumykras e Krazati: solo NSCLC\); stato AIFA non reperito al 05\/12\/2026/.test(krasPdac.note) && /rimborsabilità in Italia/.test(krasPdac.note));
 check("KRAS PDAC: G12D resta in trial, nessun target approvato per le altre varianti",
   /G12D.*trial/.test(krasPdac.referto) && /no target approvati/.test(krasPdac.referto));
 
@@ -198,8 +198,8 @@ check("BRAF CRC: la I linea indica FOLFOX per EMA e mFOLFOX6 per FDA; il backbon
 const fgfrIcca = entryDi("pancreas", "FGFR2");
 check("iCCA FGFR2: infigratinib non è proposto tra i farmaci né nel referto",
   !/infigratinib/i.test(fgfrIcca.drug) && !/infigratinib/i.test(fgfrIcca.referto) && !/infigratinib/i.test(fgfrIcca.action));
-check("iCCA FGFR2: la nota dichiara ritiro FDA 16/05/2024 e assenza in EU",
-  /Infigratinib: approvazione FDA ritirata il 16\/05\/2024/.test(fgfrIcca.note) && /mai autorizzato in EU/.test(fgfrIcca.note));
+check("iCCA FGFR2: la nota dichiara ritiro FDA 16/05/2024 e, nell'UE, domanda ritirata e indicazione EMA non reperita (verifica 12/2026)",
+  /Infigratinib: approvazione FDA ritirata il 16\/05\/2024/.test(fgfrIcca.note) && /nell'UE la domanda di autorizzazione \(Febseltiq\) risulta ritirata l'11\/10\/2022/.test(fgfrIcca.note) && /un'indicazione EMA è non reperita al 05\/12\/2026 — non proporre\./.test(fgfrIcca.note) && !/mai autorizzato/.test(fgfrIcca.note));
 check("documento clinico (FGFR2 iCCA): infigratinib non più tra gli approvati, ritiro dichiarato",
   !/pemigatinib, infigratinib/.test(docRiga("**FGFR2 nel CCA")) && /16\/05\/2024/.test(docRiga("**FGFR2 nel CCA")));
 
@@ -352,10 +352,10 @@ check("documento clinico (fusioni PTC): NTRK 3–5%, ALK senza frequenza WHO, sc
   && /non dato WHO\): un pannello DNA/.test(rFus) && /RNA-based/.test(rFus), rFus.slice(0, 200));
 
 // Tracciabilità: last_review 2026-11 solo sulle schede verificate; revisione generale 03/2026 invariata, aggiornamento parziale 11/2026.
-// ERBB2 CRC passa a 2026-12 con la verifica regolatoria 12/2026 (blocco CRC): controllata nel gruppo dedicato.
-const verificate = [["crc","BRAF"],["nsclc","NRG1"],["mammella","AKT1"],["pancreas","NRG1"],["tiroide","NRAS"],["tiroide","PPARG"],["tiroide","BRAF"],["tiroide","RET"],["tiroide","TERT"],["glioma","IDH1"],["glioma","TERT"],["glioma","EGFR"],["glioma","CDKN2A"]];
+// ERBB2 CRC e NRG1 PDAC passano a 2026-12 con la verifica regolatoria 12/2026: controllate nei gruppi dedicati.
+const verificate = [["crc","BRAF"],["nsclc","NRG1"],["mammella","AKT1"],["tiroide","NRAS"],["tiroide","PPARG"],["tiroide","BRAF"],["tiroide","RET"],["tiroide","TERT"],["glioma","IDH1"],["glioma","TERT"],["glioma","EGFR"],["glioma","CDKN2A"]];
 const nonVerificate = [["pancreas","FGFR2"],["nsclc","RET"],["agnostico","RET"],["crc","KRAS"],["nsclc","EGFR"],["gist","KIT"]];
-check("last_review 2026-11 sulle 13 schede verificate a novembre e non toccate a dicembre",
+check("last_review 2026-11 sulle 12 schede verificate a novembre e non toccate a dicembre",
   verificate.every(([sc,g]) => entryDi(sc,g).last_review === "2026-11"), verificate.filter(([sc,g]) => entryDi(sc,g).last_review !== "2026-11").join(" | "));
 check("last_review NON aggiornato sulle schede solo parzialmente o non verificate (FGFR2 iCCA, RET NSCLC, RET agnostico, KRAS/EGFR/KIT)",
   nonVerificate.every(([sc,g]) => entryDi(sc,g).last_review !== "2026-11"), nonVerificate.map(([sc,g]) => `${sc}/${g}=${entryDi(sc,g).last_review}`).join(" "));
@@ -678,6 +678,29 @@ check("melanoma: farmaci, badge e classificazione invariati; last_review 2026-12
   nrasM.drug === "Binimetinib (pazienti selezionati, MDT)" && nrasM.evidence === "Dati clinici · MDT" && gnaM.drug === "Tebentafusp (solo HLA-A*02:01+)" && gnaM.evidence === "FDA (tebentafusp) · Trial F3"
   && [nrasM, gnaM, entryDi("melanoma", "KIT")].every(e => e.last_review === "2026-12") && entryDi("melanoma", "BRAF").last_review !== "2026-12" && entryDi("melanoma", "KIT").drug === "Imatinib / nilotinib",
   SC.find(s => s.id === "melanoma").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
+
+/* ─────────────────────────────────────────────────────────────── */
+group("Verifica regolatoria 12/2026, blocco pancreas/vie biliari (verifica_fonti_2026-12.md)");
+
+// Spec: export EMA del 05/12/2026 (Lumykras/Krazati solo NSCLC; Tibsovo CCA IDH1 R132; Keytruda MSI-H vie biliari dopo ≥1 terapia;
+// Febseltiq «Application withdrawn» 11/10/2022; zenocutuzumab assente dall'export), CSV registri AIFA, Det. 476/2023.
+const idhP = entryDi("pancreas", "IDH1"), msiP = entryDi("pancreas", "BAT25"), nrgP = entryDi("pancreas", "NRG1");
+check("IDH1 iCCA: ivosidenib autorizzato EMA (link EPAR Tibsovo), registro AIFA dal 31/01/2025; referto senza FDA; IDH2 investigational invariato",
+  idhP.drug === "Ivosidenib (IDH1, EMA) / enasidenib (IDH2, investigational)" && idhP.action === "iCCA IDH1 R132, localmente avanzato o metastatico, dopo almeno una linea sistemica → ivosidenib (EMA); IDH2: investigational" && idhP.note.includes("(EPAR Tibsovo: https://www.ema.europa.eu/en/medicines/human/EPAR/tibsovo)")
+  && idhP.note.includes("AIFA: registro attivo dal 31/01/2025 per la stessa indicazione (elenco registri AIFA attivi al 19/11/2026: https://www.aifa.gov.it/documents/20142/3258518/Elenco_Registri_PT_attivi_19.11.2026.csv); determina e classe non reperite al 05/12/2026.")
+  && /ivosidenib autorizzato EMA per il colangiocarcinoma localmente avanzato o metastatico con mutazione IDH1 R132, dopo almeno una linea di terapia sistemica\. IDH2: uso investigational\./.test(idhP.referto) && !/FDA/.test(idhP.referto) && !NEG.test(tutto(idhP)), idhP.referto);
+check("MSI PDAC/CCA: EMA solo vie biliari dopo almeno una terapia precedente (link), PDAC «non reperita al 05/12/2026»; AIFA classe H vie biliari; FDA solo in nota",
+  msiP.note.includes("https://www.ema.europa.eu/en/medicines/human/EPAR/keytruda") && /nel PDAC un'indicazione EMA per MSI-H è non reperita al 05\/12\/2026/.test(msiP.note)
+  && msiP.note.includes("AIFA: classe H per le vie biliari (Det. 476/2023, GU SG n. 166 del 18/07/2023: https://www.gazzettaufficiale.it/eli/gu/2023/07/18/166/sg/pdf); registro specifico non reperito al 05/12/2026.")
+  && msiP.action === "MSI-H, vie biliari non resecabili o metastatiche con progressione durante o dopo almeno una terapia precedente → pembrolizumab (EMA); MSI-H nel PDAC → indicazione EMA non reperita al 05/12/2026"
+  && /indicazione EMA in monoterapia nella malattia non resecabile o metastatica con progressione durante o dopo almeno una terapia precedente\)/.test(msiP.referto)
+  && !/FDA/.test(msiP.action + msiP.referto) && /FDA: indicazione tumor-agnostica \(stato non riverificato in questo giro\)/.test(msiP.note) && !NEG.test(tutto(msiP)), msiP.action);
+check("NRG1 PDAC e iCCA FGFR2: stato EMA/AIFA di zenocutuzumab «non reperito al 05/12/2026»; ritiro della domanda EU di infigratinib con link EMA",
+  /Stato EMA non reperito al 05\/12\/2026 \(zenocutuzumab non compare nell'export EMA\); stato AIFA non reperito al 05\/12\/2026\./.test(nrgP.note)
+  && fgfrIcca.note.includes("(export EMA: https://www.ema.europa.eu/en/medicines/human/EPAR/febseltiq)"), nrgP.note);
+check("pancreas/vie biliari: farmaci e badge invariati; last_review 2026-12 su tutte e cinque le card",
+  idhP.evidence === "FDA (IDH1) · Trial (IDH2)" && msiP.evidence === "FDA (agnostico)" && msiP.drug === "Pembrolizumab" && nrgP.evidence === "FDA accel. 2024" && fgfrIcca.drug === "Pemigatinib / futibatinib"
+  && SC.find(s => s.id === "pancreas").entries.every(e => e.last_review === "2026-12"), SC.find(s => s.id === "pancreas").entries.map(e => `${e.genes[0]}:${e.last_review}`).join(" "));
 
 /* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);
