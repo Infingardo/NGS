@@ -916,6 +916,8 @@ const cardPdl1 = tutteLeEntry.find(e => e.genes.includes("PD-L1"));
 const htmlPdl1 = renderDisp(D.IHC[cardPdl1.ihc.test]);
 check("card PD-L1: il markup mostra avviso SP263, strumento PD-L1 e le due fonti Blueprint",
   htmlPdl1.includes(D.PDL1_AVVISO) && htmlPdl1.includes(D.PDL1_LINK) && D.PDL1_FONTI.every(u => htmlPdl1.includes(`href="${u}"`)));
+check("home: pulsante che porta allo strumento PD-L1",
+  /<a id="home-pdl1" href="https:\/\/infingardo\.github\.io\/PDL1\/"/.test(SOURCE));
 check("le due pagine caricano disponibilita.js con percorso relativo",
   [SOURCE, complSrc].every(h => h.includes('<script src="./disponibilita.js"></script>')));
 check("index.html mostra la disponibilità in home, nelle card e nella ricerca per diagnosi",
