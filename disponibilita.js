@@ -74,9 +74,8 @@
     fos: i("FOS (IHC o FISH)"),
     fgfr2b: i("IHC FGFR2b"),
     dpyd: i("DPYD germinale"),
-
-    nr4a3: v("IHC NR4A3"),
-    mammaglobina: v("IHC mammaglobina"),
+    nr4a3: i("IHC NR4A3"),
+    mammaglobina: i("IHC mammaglobina"),
   };
 
   const PDL1_AVVISO = "PD-L1: quando il clone companion diagnostic richiesto è 22C3 o 28-8, non è disponibile in sede. Alternativa in sede: SP263 (Ventana), su indicazione dell'oncologo curante, oppure invio esterno del clone companion. Concordanza analitica >90% (Hirsch 2017, Tsao 2018, studi Blueprint). SP263 non è il companion diagnostic del trial: la concordanza analitica non equivale a intercambiabilità regolatoria formale, né a equivalenza clinico-decisionale vicino ai cutoff. L'uso del clone alternativo va documentato nel referto. SP142 non è intercambiabile.";

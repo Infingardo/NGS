@@ -994,8 +994,8 @@ check("mucinoso ed epiteliale-mioepiteliale: AKT1 e HRAS letti", esitoDi("mucino
 check("avvisi WHO: MAML2 da confermare, RET falsamente negativa, NFIB non specifico, ex adenoma pleomorfo",
   /confermata con PCR per MAML2 o NGS/.test(diag("mucoepidermoide").avviso) && /falsamente negativa con NCOA4::RET/.test(diag("intraduttale_salivare").avviso)
   && /NFIB da solo non è specifico/.test(diag("adenoidocistico").avviso) && /da soli non provano la malignità/.test(diag("ex_pleomorfo").avviso));
-check("AR e S100 in sede, PLAG1 da inviare per NGS, NR4A3 e mammaglobina da verificare",
-  stati(["arIhc","s100"], "sede") && stati(["plag1"], "invio") && stati(["nr4a3","mammaglobina"], "verificare"));
+check("AR e S100 in sede, PLAG1 da inviare per NGS, NR4A3 e mammaglobina non in sede (da inviare)",
+  stati(["arIhc","s100"], "sede") && stati(["plag1","nr4a3","mammaglobina"], "invio"));
 check("ricerca «plag1»: fuori pannello, NGS esterno, diagnosi salivari",
   cerca("plag1").fuori.includes("PLAG1") && cerca("plag1").esami.includes("plag1") && cerca("plag1").diagnosi.includes("Carcinoma ex adenoma pleomorfo"), JSON.stringify(cerca("plag1")));
 check("le voci salivari non compaiono per sedi diverse",
