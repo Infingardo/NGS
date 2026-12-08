@@ -603,7 +603,7 @@ check("MSI CRC (441): nivolumab + ipilimumab con linea, stato EMA e AIFA e fonti
   /nivolumab \+ ipilimumab \(I linea del CRC non resecabile o metastatico; mCRC dopo chemioterapia di associazione a base di fluoropirimidina\)/.test(msiC.drug) && /^Pembrolizumab \(I linea MSI-H\)/.test(msiC.drug)
   && /EMA, I linea del CRC non resecabile o metastatico e mCRC dopo chemioterapia di associazione a base di fluoropirimidina \(EPAR Opdivo: https:\/\/www\.ema\.europa\.eu\/en\/medicines\/human\/EPAR\/opdivo · EPAR Yervoy: https:\/\/www\.ema\.europa\.eu\/en\/medicines\/human\/EPAR\/yervoy\)/.test(msiC.note)
   && /AIFA, dopo fluoropirimidina: classe H, Det\. 772\/2022 e 774\/2022 \(GU SG n\. 256 del 02\/11\/2022: https:/.test(msiC.note)
-  && /AIFA, I linea: Det\. Pres\. 521\/2026 e 530\/2026 \(avviso in GU SG n\. 97 del 28\/04\/2026: https:\/\/www\.gazzettaufficiale\.it\/eli\/gu\/2026\/04\/28\/97\/sg\/pdf\), registri attivi dal 29\/04\/2026, classe non reperita al 05\/12\/2026/.test(msiC.note)
+  && /AIFA, I linea: classe H per entrambi, Det\. Pres\. 521\/2026 \(Opdivo: https:\/\/www\.aifa\.gov\.it\/documents\/20142\/847786\/Determina_Pres-521-2026_OPDIVO\.pdf\) e 530\/2026 \(Yervoy: https:\/\/www\.aifa\.gov\.it\/documents\/20142\/847786\/Determina_Pres-530-2026_YERVOY\.pdf\), avviso in GU SG n\. 97 del 28\/04\/2026 \(https:\/\/www\.gazzettaufficiale\.it\/eli\/gu\/2026\/04\/28\/97\/sg\/pdf\), registri attivi dal 29\/04\/2026 \(elenco registri al 19\/11\/2026: https:\/\/www\.aifa\.gov\.it\/documents\/20142\/3258518\/Elenco_Registri_PT_attivi_19\.11\.2026\.csv\), verificato il 08\/12\/2026/.test(msiC.note)
   && /^MSI-H\/dMMR metastatico → pembrolizumab I linea; MSI-H\/dMMR non resecabile o metastatico → nivolumab \+ ipilimumab in I linea \(EMA\); mCRC MSI-H\/dMMR dopo chemioterapia di associazione a base di fluoropirimidina → nivolumab \+ ipilimumab \(EMA\);/.test(msiC.action)
   && !/nivolumab \+ ipilimumab \((?!I linea del CRC non resecabile o metastatico; mCRC dopo chemioterapia di associazione)/.test(msiC.drug), msiC.action);
 check("MSI CRC (441): dostarlimab nel retto localmente avanzato MSI-H presentato come L. 648/96, non come indicazione EMA, con il link all'elenco 648",
@@ -854,6 +854,21 @@ check("referti: nessun segnaposto tra graffe diverso da {GENI} (makeRef sostitui
   SC.every(sc => sc.entries.every(e => !/\{(?!GENI\})[^}]*\}/.test([e.referto, e.referto_diag, e.referto_pred].filter(Boolean).join(" ")))));
 check("CLAUDE.md e AGENTS.md riportano la regola sui campi referto",
   ["CLAUDE.md", "AGENTS.md"].every(f => require("fs").readFileSync(require("path").join(__dirname, "..", f), "utf8").includes("no regulatory or guideline status of any kind (EMA, AIFA, FDA, NCCN, ESMO, AIOM included)")));
+
+check("EGFR polmone: AIFA per amivantamab + lazertinib in I linea (amivantamab Det. 385/2026, lazertinib Det. 386/2026, classe H), con link e data; testo della 386 non reperito",
+  (() => { const n = entryDi("nsclc", "EGFR").note;
+    return n.includes("AIFA, amivantamab + lazertinib in I linea negli adulti con NSCLC avanzato (esone 19 del/L858R), verificato il 08/12/2026")
+      && n.includes("https://www.aifa.gov.it/documents/20142/961234/Determina_Pres-385-2026_RYBREVANT-amivantamab.pdf")
+      && n.includes("Det. Pres. 386/2026 del 26/03/2026") && n.includes("https://www.gazzettaufficiale.it/eli/gu/2026/04/03/78/sg/pdf")
+      && n.includes("https://www.aifa.gov.it/documents/20142/3815901/Classe-H_per_principio-attivo_31-07-2026.csv")
+      && n.includes("testo della Det. 386/2026 non reperito al 08/12/2026") && !/C\(nn\)/.test(n); })());
+
+check("anti-EGFR CRC (436): stato AIFA di cetuximab (Det. 1195/2016) e panitumumab (Det. 374/2022), classe H, indicazioni, link e data",
+  (() => { const n = entryDi("crc", "KRAS").note;
+    return n.includes("cetuximab, classe H (Det. 1195/2016, GU n. 230 del 01/10/2016: https://www.aifa.gov.it/sites/default/files/DETERMINA_ERBITUX.pdf; letta il 08/12/2026)")
+      && n.includes("mCRC RAS wild-type con espressione di EGFR, con chemioterapia a base di irinotecan, in I linea con FOLFOX, o in monoterapia dopo fallimento di oxaliplatino e irinotecan se intolleranti a irinotecan; registro di monitoraggio chiuso")
+      && n.includes("panitumumab, classe H (Det. 374/2022, GU SG n. 125 del 30/05/2022: https://www.gazzettaufficiale.it/eli/gu/2022/05/30/125/sg/pdf; letta il 05/12/2026)")
+      && n.startsWith("Mutazione esoni 2,3,4 = resistenza a anti-EGFR."); })());
 
 /* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);
