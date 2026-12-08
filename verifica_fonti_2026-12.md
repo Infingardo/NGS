@@ -332,3 +332,16 @@ Fonti come nei blocchi precedenti (registri AIFA: CSV dei registri attivi al 19/
   - 477: il segnaposto è ora «[variante]», da compilare a mano come nella 473; la frase su G12C è un blocco opzionale tra quadre: «[Per variante G12C: bersaglio di inibitori specifici (sotorasib, adagrasib), da valutare in sede multidisciplinare.]», da rimuovere se la variante non è G12C;
   - 441 e 471: tolto «in prima linea» dai referti; la linea resta in `action` e `drug`;
   - test: nessun segnaposto tra graffe diverso da `{GENI}` nei referti; nessuna linea di terapia nei referti delle card del giro.
+
+## Letture AIFA del 08/12/2026 (aifa.gov.it di nuovo raggiungibile)
+Aggiorna le righe 3, 28 e 35 e i punti D15 ed E16; ciò che resta aperto è indicato qui sotto.
+
+| Riga | Esito | Fonti lette |
+|---|---|---|
+| 35: nivolumab + ipilimumab, I linea CRC dMMR/MSI-H | **Classe H** per entrambi, indicazione di I linea rimborsata, registro dedicato, requisito di innovazione terapeutica | [Det. Pres. 521/2026](https://www.aifa.gov.it/documents/20142/847786/Determina_Pres-521-2026_OPDIVO.pdf) · [Det. Pres. 530/2026](https://www.aifa.gov.it/documents/20142/847786/Determina_Pres-530-2026_YERVOY.pdf) · [registri attivi al 19/11/2026](https://www.aifa.gov.it/documents/20142/3258518/Elenco_Registri_PT_attivi_19.11.2026.csv) |
+| 3: lazertinib | **Classe H**. La C(nn) della Det. 484/2025 è superata: Det. Pres. 386/2026 del 26/03/2026, avviso nello stesso fascicolo della 385/2026 (che il 05/12 risultava «avviso in GU non reperito»). Testo della 386/2026 non reperito al 08/12/2026: la classe viene dalla lista di classe H | [GU SG n. 78 del 03/04/2026](https://www.gazzettaufficiale.it/eli/gu/2026/04/03/78/sg/pdf) · [lista classe H al 31/07/2026](https://www.aifa.gov.it/documents/20142/3815901/Classe-H_per_principio-attivo_31-07-2026.csv) · [Det. Pres. 385/2026](https://www.aifa.gov.it/documents/20142/961234/Determina_Pres-385-2026_RYBREVANT-amivantamab.pdf) · [comunicato AIFA 07/2026](https://www.aifa.gov.it/documents/20142/3346516/Comunicato_AIFA_07-2026.pdf) |
+| 28: cetuximab, RAS wild-type | Det. 1195/2016: classe H; con irinotecan, I linea con FOLFOX, monoterapia dopo fallimento di oxaliplatino e irinotecan se intolleranti a irinotecan; chiusura del registro. Riportata nella card 436, insieme a panitumumab (Det. 374/2022, riga 29) | [Det. 1195/2016, GU n. 230 del 01/10/2016](https://www.aifa.gov.it/sites/default/files/DETERMINA_ERBITUX.pdf) |
+
+Modificate: `note` delle card 436 (anti-EGFR CRC), 441 (CRC MSI) e 444 (EGFR NSCLC). Referti, `action`, `drug`, badge e `last_review` invariati.
+Aperti: testo della Det. Pres. 386/2026 (indicazione e condizioni di lazertinib lette solo nel comunicato AIFA e nella Det. 385/2026).
+Non riletti: comunicati del CdA su elacestrant e capivasertib; le altre determine segnate «non letta».
