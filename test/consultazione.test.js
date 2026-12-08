@@ -893,19 +893,21 @@ check("da inviare quanto confermato: PD-L1 22C3/28-8, FISH sarcomi, 1p/19q, CDKN
   stati(["l22c3","l288","fishMdm2","fishEwsr1","fishSs18","fishDdit3","fishFoxo1","fishPdgfb","fishTfe3","fishMaml2","fishMyb","c1p19q","cdkn2a","rna","brca","hrd","germ","tmb","mlh1met","mgmt","foxl2","sdhb","ss18ssx","tfe3ihc","mybihc"], "invio"));
 check("linfomi (confermati l'08/12/2026): MYC, BCL2, BCL6 in IHC e FISH, clonalità IgH e TCR in PCR in sede",
   stati(["mycIhc","bcl2Ihc","bcl6Ihc","fishLinf","igh","tcr"], "sede"));
-check("non confermati restano «da verificare»: +7/−10, USP6, FOS, FGFR2b, DPYD",
-  stati(["p710","fishUsp6","fos","fgfr2b","dpyd"], "verificare"));
-check("ALK segnalato come Sacco; clone 43-14A della Claudina 18 dichiarato da verificare",
-  D.etichetta("alk") === "IHC ALK D5F3: in sede (Sacco)" && D.etichetta("cldn") === "IHC Claudina 18: in sede (clone 43-14A da verificare)");
+check("non disponibili in sede (08/12/2026): FISH KIAA1549::BRAF, +7/−10, USP6, FOS, FGFR2b, DPYD da inviare",
+  stati(["fishKiaa","p710","fishUsp6","fos","fgfr2b","dpyd"], "invio"));
+check("BRAF nei casi MMR dubbi: prima immuno, se equivoca NGS",
+  D.etichetta("brafMmr") === "IHC BRAF V600E nei casi MMR dubbi: in sede (solo colon-retto; se l'immuno è equivoca: NGS)");
+check("ALK segnalato come Sacco; Claudina 18 in sede come companion diagnostic (43-14A)",
+  D.etichetta("alk") === "IHC ALK D5F3: in sede (Sacco)" && D.etichetta("cldn") === "IHC Claudina 18: in sede (companion diagnostic, clone 43-14A)");
 check("card PD-L1: solo i cloni che la card nomina (SP263 in sede, 22C3 e 28-8 da inviare); SP142 non proposto come sostituto",
   D.IHC["IHC PD-L1 (22C3 / 28-8 / SP263 — platform-specific)"].join() === "sp263,l22c3,l288");
-check("astrocitoma pilocitico: stessa etichetta nella ricerca per diagnosi e nella card (FISH KIAA1549::BRAF da verificare)",
+check("astrocitoma pilocitico: stessa etichetta nella ricerca per diagnosi e nella card (FISH KIAA1549::BRAF da inviare)",
   D.riga(D.ALTERNATIVE["Pannello RNA esteso / FISH"]) === D.riga(D.COPERTURA.BRAF));
-check("card BRAF glioma: RNA da inviare e FISH KIAA1549::BRAF da verificare",
-  D.riga(D.COPERTURA.BRAF) === "Pannello RNA esteso: da inviare · FISH KIAA1549::BRAF: da verificare");
+check("card BRAF glioma: RNA e FISH KIAA1549::BRAF da inviare",
+  D.riga(D.COPERTURA.BRAF) === "Pannello RNA esteso: da inviare · FISH KIAA1549::BRAF: da inviare");
 check("card MMR: IHC in sede, metilazione MLH1 e test germinale da inviare",
   D.IHC["IHC MMR: MLH1 · MSH2 · MSH6 · PMS2"].join() === "mmr,brafMmr,mlh1met,germ"
-  && D.etichetta("brafMmr") === "IHC BRAF V600E nei casi MMR dubbi: in sede (solo colon-retto)");
+  && D.ESAMI.brafMmr.stato === "sede");
 check("PD-L1: formulazione dello strumento PD-L1 (SP263 su indicazione dell'oncologo o invio; >90%; limiti; referto; SP142 non intercambiabile)",
   ["l22c3","l288"].every(id => D.ESAMI[id].stato === "invio" && D.ESAMI[id].nota === "alternativa in sede: SP263")
   && ["quando il clone companion diagnostic richiesto è 22C3 o 28-8", "Alternativa in sede: SP263 (Ventana), su indicazione dell'oncologo curante, oppure invio esterno del clone companion",

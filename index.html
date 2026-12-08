@@ -1019,7 +1019,7 @@ function renderDispHome(){
   const box=document.getElementById("home-disp");
   if(typeof DISPONIBILITA==="undefined"){box.style.display="none";return;}
   const chip=t=>`<span style="display:inline-block;border:1px solid #CFD8DC;border-radius:12px;padding:1px 9px;margin:3px 4px 0 0">${esc(t)}</span>`;
-  const col=(stato,titolo)=>`<div style="margin-top:10px"><b>${titolo}</b><br>${DISPONIBILITA.perStato(stato).map(chip).join("")}</div>`;
+  const col=(stato,titolo)=>DISPONIBILITA.perStato(stato).length?`<div style="margin-top:10px"><b>${titolo}</b><br>${DISPONIBILITA.perStato(stato).map(chip).join("")}</div>`:"";
   box.innerHTML=`<div style="font-size:16px;font-weight:700;color:#1B5E20">Cosa facciamo in sede (ASST FBF-Sacco)</div><div style="color:#546E7A">Aggiornato al ${DISPONIBILITA.AGGIORNATO}</div>${col("sede","✅ In sede")}${col("invio","📤 Da inviare")}${col("verificare","❓ Da verificare")}`;
 }
 function renderIHCBox(e){
