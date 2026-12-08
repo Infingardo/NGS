@@ -903,6 +903,19 @@ check("card BRAF glioma: RNA da inviare e FISH KIAA1549::BRAF da verificare",
   D.riga(D.COPERTURA.BRAF) === "Pannello RNA esteso: da inviare · FISH KIAA1549::BRAF: da verificare");
 check("card MMR: IHC in sede, metilazione MLH1 e test germinale da inviare",
   D.IHC["IHC MMR: MLH1 · MSH2 · MSH6 · PMS2"].join() === "mmr,mlh1met,germ");
+check("PD-L1: formulazione dello strumento PD-L1 (SP263 su indicazione dell'oncologo o invio; >90%; limiti; referto; SP142 non intercambiabile)",
+  ["l22c3","l288"].every(id => D.ESAMI[id].stato === "invio" && D.ESAMI[id].nota === "alternativa in sede: SP263")
+  && ["quando il clone companion diagnostic richiesto è 22C3 o 28-8", "Alternativa in sede: SP263 (Ventana), su indicazione dell'oncologo curante, oppure invio esterno del clone companion",
+      "Concordanza analitica >90% (Hirsch 2017, Tsao 2018, studi Blueprint)",
+      "non equivale a intercambiabilità regolatoria formale, né a equivalenza clinico-decisionale vicino ai cutoff",
+      "va documentato nel referto", "SP142 non è intercambiabile"].every(x => D.PDL1_AVVISO.includes(x))
+  && D.PDL1_FONTI.length === 2);
+const renderDispSrc = SOURCE.match(/function renderDisp\(ids\)\{[\s\S]*?\n\}/)[0];
+const renderDisp = new Function("DISPONIBILITA", "esc", renderDispSrc + "\nreturn renderDisp;")(D, x => x);
+const cardPdl1 = tutteLeEntry.find(e => e.genes.includes("PD-L1"));
+const htmlPdl1 = renderDisp(D.IHC[cardPdl1.ihc.test]);
+check("card PD-L1: il markup mostra avviso SP263, strumento PD-L1 e le due fonti Blueprint",
+  htmlPdl1.includes(D.PDL1_AVVISO) && htmlPdl1.includes(D.PDL1_LINK) && D.PDL1_FONTI.every(u => htmlPdl1.includes(`href="${u}"`)));
 check("le due pagine caricano disponibilita.js con percorso relativo",
   [SOURCE, complSrc].every(h => h.includes('<script src="./disponibilita.js"></script>')));
 check("index.html mostra la disponibilità in home, nelle card e nella ricerca per diagnosi",
