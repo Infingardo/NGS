@@ -6,4 +6,5 @@
 - **Letture AIFA del 08/12/2026** (PR #9): nivolumab+ipilimumab I linea CRC classe H; lazertinib classe H (Det. 386/2026, testo non reperito); cetuximab Det. 1195/2016 e panitumumab in card 436. Aperti: comunicati CdA elacestrant/capivasertib, altre determine «non letta». Prossimo passo: badge `evidence`/regola FDA, documento clinico o linee guida, su indicazione di Filippo.
 - **Giro completato e pubblicato il 05/12/2026**: PR #7 unita in main (facd3c1), GitHub Pages pubblicato e verificato, branch cancellato. Prossimo giro: badge `evidence`/regola FDA, documento clinico `.md`, linee guida ESMO/AIOM sui PDF di Filippo, PD-L1.
 - **Decisioni prese:** PD-L1 escluso; gruppo B solo testo; ESMO/AIOM «non reperito» (passaggio unico sui PDF di Filippo); NCCN «non consultato (accesso riservato)»; POLE «non reperita» (non «non autorizzato»); KRAS G12C CRC lacuna senza card.
-- **Test:** `node test/consultazione.test.js` → 256/0 (08/12/2026).
+- **Disponibilità in sede** (08/12/2026, `disponibilita.js`, unico file da aggiornare). Da chiedere a Filippo: PD-L1 per lo «squamoso» (quale sede, cosa scrivere), clone Claudina 18, voci «da verificare».
+- **Test:** `node test/consultazione.test.js` → 273/0 (08/12/2026).

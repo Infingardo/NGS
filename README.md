@@ -32,6 +32,10 @@ Sviluppato per uso interno — non sostituisce linee guida AIOM/ESMO/WHO né il 
 | **CNV** | 3 geni (EGFR, ERBB2, MET) |
 | **MSI** | 126 marcatori (pannello Bethesda esteso) |
 
+### Disponibilità degli esami in ASST
+
+Per ogni test consigliato le pagine dicono se è **in sede**, **da inviare** o **da verificare**. L'elenco è in `disponibilita.js`, l'unico file da aggiornare (e la data `AGGIORNATO`). Ciò che non è confermato resta «da verificare».
+
 ### Cosa il pannello **NON** analizza
 
 - 1p/19q codelezione → oligodendroglioma (FISH/CGH)
