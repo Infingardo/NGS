@@ -919,7 +919,7 @@ function goIstotipo(id){const _tv=document.getElementById("trap-view");if(_tv)_t
 // Riga di disponibilità (dati in disponibilita.js). Per PD-L1 rimanda allo strumento dedicato.
 function renderDisp(ids){
   if(!ids||typeof DISPONIBILITA==="undefined")return"";
-  const pdl1=ids.includes("sp263")?`<br>${esc(DISPONIBILITA.PDL1_AVVISO)} <a href="${DISPONIBILITA.PDL1_LINK}" target="_blank" rel="noopener noreferrer">Apri lo strumento PD-L1</a>`:"";
+  const pdl1=ids.includes("sp263")?`<br>${esc(DISPONIBILITA.PDL1_AVVISO)} <a href="${DISPONIBILITA.PDL1_LINK}" target="_blank" rel="noopener noreferrer">Apri lo strumento PD-L1</a> · Blueprint: ${DISPONIBILITA.PDL1_FONTI.map((u,n)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">fase ${n+1}</a>`).join(", ")}`:"";
   return`<div style="margin-top:6px;font-size:12px;color:#1B5E20"><b>Disponibilità:</b> ${esc(DISPONIBILITA.riga(ids))}${pdl1}</div>`;
 }
 function dispDi(mappa,chiave){return typeof DISPONIBILITA==="undefined"?null:DISPONIBILITA[mappa][chiave];}
