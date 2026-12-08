@@ -645,13 +645,67 @@ const DIAGNOSI=[
     {alt:"BRAF V600E",geni:["BRAF"],classe:"snv",ruolo:"misto",nota:"Minoranza dei casi.",alternativa:"IHC VE1"},
     {alt:"FGFR1 mutazione",geni:["FGFR1"],classe:"snv",ruolo:"diagnostico",nota:"Minoranza dei casi."},
     {alt:"NF1 inattivazione",geni:["NF1"],classe:"snv",ruolo:"diagnostico",nota:"Minoranza dei casi."}]},
-  {id:"secretorio",label:"Carcinoma secretorio (mammella / ghiandole salivari)",sinonimi:["carcinoma secretorio","secretory carcinoma","mammary analogue secretory carcinoma","masc"],escludi:["tiroid","thyroid"],fonte:_W.BR+"; "+_W.HN,alterazioni:[
+  {id:"secretorio",label:"Carcinoma secretorio (mammella / ghiandole salivari)",sede:"salivari",sinonimi:["carcinoma secretorio","secretory carcinoma","mammary analogue secretory carcinoma","masc"],escludi:["tiroid","thyroid"],fonte:_W.BR+"; "+_W.HN,alterazioni:[
     {alt:"ETV6::NTRK3",geni:["ETV6","NTRK3"],classe:"fusions",ruolo:"misto",nota:"Alterazione tipica."},
-    {alt:"ETV6::RET (salivari, minoranza)",geni:["ETV6","RET"],classe:"fusions",ruolo:"misto",nota:"Minoranza dei casi salivari."}]},
-  {id:"mucoepidermoide",label:"Carcinoma mucoepidermoide",sinonimi:["carcinoma mucoepidermoide","mucoepidermoid carcinoma"],fonte:_W.HN,alterazioni:[
-    {alt:"CRTC1 (o CRTC3)::MAML2",geni:["CRTC1","CRTC3","MAML2"],classe:"fusions",ruolo:"diagnostico",nota:"Alterazione tipica.",alternativa:"FISH MAML2"}]},
-  {id:"adenoidocistico",label:"Carcinoma adenoido-cistico",sinonimi:["carcinoma adenoido cistico","carcinoma adenoidocistico","adenoid cystic carcinoma"],fonte:_W.HN,alterazioni:[
+    {alt:"ETV6::RET (salivari, minoranza)",geni:["ETV6","RET"],classe:"fusions",ruolo:"misto",nota:"Minoranza dei casi salivari."},
+    {alt:"ETV6::MET (salivari, raro)",geni:["ETV6","MET"],classe:"fusions",ruolo:"misto",nota:""},
+    {alt:"ETV6::MAML3 (salivari, raro)",geni:["ETV6","MAML3"],classe:"fusions",ruolo:"misto",nota:"",alternativa:"Pannello RNA esteso"},
+    {alt:"VIM::RET (salivari, raro)",geni:["VIM","RET"],classe:"fusions",ruolo:"misto",nota:""}]},
+  {id:"mucoepidermoide",label:"Carcinoma mucoepidermoide",sede:"salivari",avviso:"Una FISH MAML2 positiva va confermata con PCR per MAML2 o NGS.",sinonimi:["carcinoma mucoepidermoide","mucoepidermoid carcinoma"],fonte:_W.HN,alterazioni:[
+    {alt:"CRTC1 (o CRTC3)::MAML2",geni:["CRTC1","CRTC3","MAML2"],classe:"fusions",ruolo:"diagnostico",nota:"Alterazione tipica.",alternativa:"FISH MAML2"},
+    {alt:"EWSR1::POU5F1 (rarissima)",geni:["EWSR1","POU5F1"],classe:"fusions",ruolo:"diagnostico",nota:"",alternativa:"Pannello RNA esteso"}]},
+  {id:"adenoidocistico",label:"Carcinoma adenoido-cistico",sede:"salivari",avviso:"NFIB è partner di fusione anche di PLAG1 e HMGA2 (adenoma pleomorfo): un riarrangiamento di NFIB da solo non è specifico, contano MYB o MYBL1.",sinonimi:["carcinoma adenoido cistico","carcinoma adenoidocistico","adenoid cystic carcinoma"],fonte:_W.HN,alterazioni:[
     {alt:"MYB (o MYBL1)::NFIB",geni:["MYB","MYBL1","NFIB"],classe:"fusions",ruolo:"diagnostico",nota:"Alterazione tipica.",alternativa:"FISH MYB; IHC MYB (non specifica)"}]},
+  {id:"duttale_salivare",label:"Carcinoma duttale delle ghiandole salivari",sede:"salivari",sinonimi:["carcinoma duttale salivare","salivary duct carcinoma"],escludi:["mammell","breast"],fonte:_W.HN,alterazioni:[
+    {alt:"ERBB2 amplificazione",geni:["ERBB2"],classe:"cnv",ruolo:"predittivo",nota:"Circa 35%. Il WHO indica le terapie mirate come ancora in studio.",alternativa:"IHC HER2; FISH HER2"},
+    {alt:"HRAS mutazione",geni:["HRAS"],classe:"snv",ruolo:"diagnostico",nota:"Circa 23%."},
+    {alt:"PIK3CA mutazione",geni:["PIK3CA"],classe:"snv",ruolo:"predittivo",nota:"Circa 23%. Il WHO indica le terapie mirate come ancora in studio."},
+    {alt:"TP53 mutazione",geni:["TP53"],classe:"snv",ruolo:"diagnostico",nota:"Circa 55%.",alternativa:"IHC p53"},
+    {alt:"PTEN delezione",geni:["PTEN"],classe:"del",ruolo:"predittivo",nota:"Il WHO indica le terapie mirate come ancora in studio."},
+    {alt:"BRAF mutazione (V600E)",geni:["BRAF"],classe:"snv",ruolo:"predittivo",nota:"Il WHO indica le terapie mirate come ancora in studio.",alternativa:"IHC VE1"},
+    {alt:"Fusioni ALK (piccola quota)",geni:["ALK"],classe:"fusions",ruolo:"misto",nota:"",alternativa:"IHC ALK"},
+    {alt:"ETV6::NTRK3 (piccola quota)",geni:["ETV6","NTRK3"],classe:"fusions",ruolo:"misto",nota:""},
+    {alt:"Riarrangiamenti PLAG1 o HMGA2",geni:["PLAG1","HMGA2"],classe:"fusions",ruolo:"diagnostico",nota:"Circa metà dei casi: indicano un adenoma pleomorfo preesistente.",alternativa:"PLAG1/HMGA2: NGS esterno"},
+    {alt:"Espressione del recettore degli androgeni (AR)",geni:["AR"],classe:"altro",ruolo:"misto",nota:"Circa 90%; è un dato immunoistochimico. Il WHO indica le terapie mirate come ancora in studio.",alternativa:"IHC AR"},
+    {alt:"AR guadagno di copie",geni:["AR"],classe:"cnv",ruolo:"diagnostico",nota:"Descritto; descritte anche varianti di splicing."}]},
+  {id:"intraduttale_salivare",label:"Carcinoma intraduttale delle ghiandole salivari",avviso:"La FISH break-apart per RET è spesso falsamente negativa con NCOA4::RET (inversione intracromosomica): un negativo non esclude la fusione.",sede:"salivari",sinonimi:["carcinoma intraduttale salivare","intraductal carcinoma salivary"],escludi:["mammell","breast","prostat","pancrea"],fonte:_W.HN,alterazioni:[
+    {alt:"Fusioni RET (NCOA4, TRIM27, TRIM33, KIAA1217)",geni:["RET"],classe:"fusions",ruolo:"diagnostico",nota:"Tipi a dotto intercalare, oncocitico e misto; talvolta apocrino."},
+    {alt:"STRN::ALK (raro)",geni:["STRN","ALK"],classe:"fusions",ruolo:"diagnostico",nota:"Tipo a dotto intercalare.",alternativa:"IHC ALK"},
+    {alt:"TUT1::ETV5 (raro)",geni:["TUT1","ETV5"],classe:"fusions",ruolo:"diagnostico",nota:"Tipo a dotto intercalare.",alternativa:"Pannello RNA esteso"},
+    {alt:"BRAF V600E",geni:["BRAF"],classe:"snv",ruolo:"diagnostico",nota:"Tipo oncocitico.",alternativa:"IHC VE1"},
+    {alt:"HRAS, PIK3CA, TP53 mutazioni",geni:["HRAS","PIK3CA","TP53"],classe:"snv",ruolo:"diagnostico",nota:"Tipo apocrino."}]},
+  {id:"ex_pleomorfo",label:"Carcinoma ex adenoma pleomorfo",avviso:"Criterio essenziale: adenoma pleomorfo preesistente (clinico o istologico) con carcinoma. PLAG1 o HMGA2 da soli non provano la malignità; hanno fusioni di PLAG1 anche oltre la metà dei carcinomi mioepiteliali de novo.",sede:"salivari",sinonimi:["carcinoma ex adenoma pleomorfo","ca ex adenoma pleomorfo","carcinoma ex pleomorphic adenoma"],fonte:_W.HN,alterazioni:[
+    {alt:"Riarrangiamenti PLAG1 o HMGA2",geni:["PLAG1","HMGA2"],classe:"fusions",ruolo:"diagnostico",nota:"Con le amplificazioni, circa due terzi: indicano l'adenoma pleomorfo preesistente.",alternativa:"PLAG1/HMGA2: NGS esterno"},
+    {alt:"Amplificazione di PLAG1 o HMGA2",geni:["PLAG1","HMGA2"],classe:"cnv",ruolo:"diagnostico",nota:"Marcatore dell'adenoma pleomorfo preesistente."},
+    {alt:"TP53, HRAS, PIK3CA mutazioni",geni:["TP53","HRAS","PIK3CA"],classe:"snv",ruolo:"diagnostico",nota:"Segni di progressione a carcinoma."},
+    {alt:"EGFR amplificazione",geni:["EGFR"],classe:"cnv",ruolo:"diagnostico",nota:"Segno di progressione."},
+    {alt:"MYC amplificazione",geni:["MYC"],classe:"cnv",ruolo:"diagnostico",nota:"Segno di progressione."}]},
+  {id:"mioepiteliale_salivare",label:"Carcinoma mioepiteliale delle ghiandole salivari",sede:"salivari",sinonimi:["carcinoma mioepiteliale salivare","carcinoma mioepiteliale","myoepithelial carcinoma"],escludi:["mammell","breast","tessuti molli"],fonte:_W.HN,alterazioni:[
+    {alt:"Fusioni PLAG1",geni:["PLAG1"],classe:"fusions",ruolo:"diagnostico",nota:"Oltre la metà, sia de novo sia ex adenoma pleomorfo.",alternativa:"PLAG1: NGS esterno"},
+    {alt:"Fusioni HMGA2 (piccola quota)",geni:["HMGA2"],classe:"fusions",ruolo:"diagnostico",nota:"",alternativa:"Pannello RNA esteso"},
+    {alt:"Fusioni EWSR1 (piccola quota)",geni:["EWSR1"],classe:"fusions",ruolo:"diagnostico",nota:"",alternativa:"FISH EWSR1"}]},
+  {id:"epimioepiteliale",label:"Carcinoma epiteliale-mioepiteliale",sede:"salivari",sinonimi:["carcinoma epiteliale mioepiteliale","epithelial myoepithelial carcinoma"],fonte:_W.HN,alterazioni:[
+    {alt:"HRAS mutazione (soprattutto codone 61)",geni:["HRAS"],classe:"snv",ruolo:"diagnostico",nota:""}]},
+  {id:"mucinoso_salivare",label:"Adenocarcinoma mucinoso delle ghiandole salivari",sede:"salivari",sinonimi:["adenocarcinoma mucinoso salivare"],escludi:["colon","retto","mammell","ovai","polmon","appendic","stomaco","gastric","pancrea"],fonte:_W.HN,alterazioni:[
+    {alt:"AKT1 p.E17K",geni:["AKT1"],classe:"snv",ruolo:"diagnostico",nota:"Ricorrente."},
+    {alt:"TP53 mutazione",geni:["TP53"],classe:"snv",ruolo:"diagnostico",nota:"Di solito associata.",alternativa:"IHC p53"}]},
+  {id:"adenoma_pleomorfo",label:"Adenoma pleomorfo",avviso:"NFIB è partner di fusione anche di PLAG1 e HMGA2: un riarrangiamento di NFIB da solo non indica un carcinoma adenoido-cistico.",sede:"salivari",sinonimi:["adenoma pleomorfo","pleomorphic adenoma","tumore misto salivare"],fonte:_W.HN,alterazioni:[
+    {alt:"Fusioni PLAG1",geni:["PLAG1"],classe:"fusions",ruolo:"diagnostico",nota:"Oltre il 50%. NFIB è uno dei partner.",alternativa:"PLAG1: NGS esterno"},
+    {alt:"Fusioni HMGA2",geni:["HMGA2"],classe:"fusions",ruolo:"diagnostico",nota:"10-15%. NFIB è uno dei partner.",alternativa:"Pannello RNA esteso"},
+    {alt:"Amplificazione HMGA2",geni:["HMGA2"],classe:"cnv",ruolo:"diagnostico",nota:"Descritta, anche isolata."}]},
+  {id:"basali_salivare",label:"Adenoma e adenocarcinoma a cellule basali (ghiandole salivari)",avviso:"Le alterazioni non distinguono l'adenoma dall'adenocarcinoma: la distinzione è l'invasione.",sede:"salivari",sinonimi:["adenoma a cellule basali","adenocarcinoma a cellule basali","basal cell adenoma","basal cell adenocarcinoma"],escludi:["cute","cutane"],fonte:_W.HN,alterazioni:[
+    {alt:"CTNNB1 alterazioni",geni:["CTNNB1"],classe:"snv",ruolo:"diagnostico",nota:"Soprattutto adenoma tubulo-trabecolare; quota dell'adenocarcinoma."},
+    {alt:"CYLD alterazioni",geni:["CYLD"],classe:"snv",ruolo:"diagnostico",nota:"Soprattutto adenoma membranoso; quota dell'adenocarcinoma."}]},
+  {id:"acinose_salivare",label:"Carcinoma a cellule acinose delle ghiandole salivari",sede:"salivari",sinonimi:["carcinoma a cellule acinose","acinic cell carcinoma"],escludi:["pancrea"],fonte:_W.HN,alterazioni:[
+    {alt:"Riarrangiamento NR4A3 (t(4;9), iperespressione da enhancer)",geni:["NR4A3"],classe:"altro",ruolo:"diagnostico",nota:"Maggioranza dei casi. Non genera un trascritto di fusione. L'IHC NR4A3 (o NR4A2) può confermare nei casi difficili.",alternativa:"IHC NR4A3"}]},
+  {id:"cellule_chiare_salivare",label:"Carcinoma a cellule chiare ialinizzante",sede:"salivari",sinonimi:["carcinoma a cellule chiare ialinizzante","hyalinizing clear cell carcinoma"],escludi:["rene","renale","ovai","endometr"],fonte:_W.HN,alterazioni:[
+    {alt:"EWSR1::ATF1",geni:["EWSR1","ATF1"],classe:"fusions",ruolo:"diagnostico",nota:"Maggioranza dei casi.",alternativa:"FISH EWSR1 break-apart; pannello RNA esteso"},
+    {alt:"EWSR1::CREM",geni:["EWSR1","CREM"],classe:"fusions",ruolo:"diagnostico",nota:"Descritta.",alternativa:"FISH EWSR1 break-apart; pannello RNA esteso"}]},
+  {id:"polimorfo_salivare",label:"Adenocarcinoma polimorfo (incluso il sottotipo cribriforme)",sede:"salivari",sinonimi:["adenocarcinoma polimorfo","polymorphous adenocarcinoma","adenocarcinoma cribriforme delle ghiandole salivari"],fonte:_W.HN,alterazioni:[
+    {alt:"PRKD1 p.E710D",geni:["PRKD1"],classe:"snv",ruolo:"diagnostico",nota:"Circa 70-89% del tipo convenzionale."},
+    {alt:"Fusioni PRKD1, PRKD2 o PRKD3",geni:["PRKD1","PRKD2","PRKD3"],classe:"fusions",ruolo:"diagnostico",nota:"Circa 70-94% del sottotipo cribriforme.",alternativa:"Pannello RNA esteso"}]},
+  {id:"microsecretorio",label:"Adenocarcinoma microsecretorio",sede:"salivari",sinonimi:["adenocarcinoma microsecretorio","microsecretory adenocarcinoma"],fonte:_W.HN,alterazioni:[
+    {alt:"MEF2C::SS18",geni:["MEF2C","SS18"],classe:"fusions",ruolo:"diagnostico",nota:"Alterazione caratteristica.",alternativa:"FISH SS18; pannello RNA esteso"}]},
   {id:"granulosa_adulto",label:"Tumore a cellule della granulosa, tipo adulto",avviso:"Scheda valida solo per il tipo ADULTO. Il tumore a cellule della granulosa giovanile è un'entità distinta, in cui FOXL2 p.C134W non è l'alterazione tipica: stabilire il tipo prima di usare questa scheda.",sinonimi:["tumore a cellule della granulosa","tumore della granulosa","granulosa cell tumor"],escludi:["giovanile","juvenile"],fonte:_W.FGT,alterazioni:[
     {alt:"FOXL2 c.402C>G (p.C134W)",geni:["FOXL2"],classe:"snv",ruolo:"diagnostico",nota:"Alterazione definente della forma adulta.",alternativa:"Test mutazionale mirato FOXL2"}]},
   {id:"endometrio",label:"Carcinoma endometriale (classificazione molecolare)",avviso:"I tre classificatori non sono equivalenti: con più alterazioni coesistenti l'ordine è POLE patogenetico → dMMR/MSI → p53. Una mutazione TP53 non assegna il sottogruppo p53-abnormal se coesistono POLE patogenetico o dMMR; il sottogruppo p53 si definisce per IHC.",sinonimi:["carcinoma endometriale","carcinoma dell endometrio","adenocarcinoma endometrioide","carcinoma endometrioide","carcinoma sieroso dell endometrio","carcinoma sieroso di alto grado dell endometrio","carcinoma sieroso endometriale","carcinoma sieroso uterino","carcinoma a cellule chiare dell endometrio","carcinoma a cellule chiare endometriale","carcinosarcoma dell endometrio","carcinosarcoma endometriale","carcinosarcoma uterino"],fonte:_W.FGT+"; FIGO 2023 (Berek et al., Int J Gynaecol Obstet 2023) per l'ordine dei classificatori",alterazioni:[
@@ -681,6 +735,8 @@ function normDx(s){return String(s||"").toLowerCase().normalize("NFD").replace(/
 function cercaDiagnosi(q){
   const n=normDx(q);if(n.length<3)return[];
   const tok=n.split(" ");
+  // La sola sede («parotide», «ghiandole salivari») elenca tutte le voci di quella sede.
+  if(/^(parotid[a-z]*|salivar[a-z]*|ghiandol[a-z]+ (salivar|sottomandibolar|sublingual)[a-z]*)$/.test(n))return DIAGNOSI.filter(d=>d.sede==="salivari");
   // `escludi`: qualificatori che indicano un'entità DIVERSA con nome simile
   // (granulosa giovanile, condrosarcoma periferico/mesenchimale/extrascheletrico).
   return DIAGNOSI.filter(d=>!(d.escludi||[]).some(x=>n.includes(normDx(x)))&&[d.label,...d.sinonimi].map(normDx).some(s=>
