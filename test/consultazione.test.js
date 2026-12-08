@@ -871,6 +871,48 @@ check("anti-EGFR CRC (436): stato AIFA di cetuximab (Det. 1195/2016) e panitumum
       && n.startsWith("Mutazione esoni 2,3,4 = resistenza a anti-EGFR."); })());
 
 /* ─────────────────────────────────────────────────────────────── */
+group("Disponibilità degli esami in sede");
+const D = require("../disponibilita.js");
+const tutteLeEntry = SC.flatMap(s => s.entries);
+const nonMappati = (valori, mappa) => [...new Set(valori)].filter(x => !mappa[x]);
+const ihcTests = tutteLeEntry.filter(e => e.ihc).map(e => e.ihc.test);
+const alternative = DIAGNOSI.flatMap(d => d.alterazioni.map(a => a.alternativa).filter(Boolean));
+const warnGeni = tutteLeEntry.filter(e => e.panel_coverage_warning).map(e => e.genes[0]);
+const complSrc = require("fs").readFileSync(require("path").join(__dirname, "..", "test-complementari.html"), "utf8");
+const complNomi = JSON.parse(complSrc.match(/const TESTS = (\[.*\]);/)[1]).map(x => x.test);
+check("ogni test IHC delle card ha una disponibilità", nonMappati(ihcTests, D.IHC).length === 0, nonMappati(ihcTests, D.IHC).join(" | "));
+check("ogni test alternativo delle diagnosi ha una disponibilità", nonMappati(alternative, D.ALTERNATIVE).length === 0, nonMappati(alternative, D.ALTERNATIVE).join(" | "));
+check("ogni card con avviso di copertura ha una disponibilità", nonMappati(warnGeni, D.COPERTURA).length === 0, nonMappati(warnGeni, D.COPERTURA).join(" "));
+check("ogni test complementare ha una disponibilità", complNomi.length === 13 && nonMappati(complNomi, D.COMPLEMENTARI).length === 0, nonMappati(complNomi, D.COMPLEMENTARI).join(" | "));
+check("ogni codice usato nelle mappe esiste nell'elenco esami",
+  [D.IHC, D.ALTERNATIVE, D.COPERTURA, D.COMPLEMENTARI].every(m => Object.values(m).flat().every(id => D.ESAMI[id])));
+const stati = (ids, atteso) => ids.every(id => D.ESAMI[id] && D.ESAMI[id].stato === atteso);
+check("in sede quanto confermato: NGS, HER2 e FISH HER2, MMR, PD-L1 SP263/SP142, ALK, BRAF, IDH1, Claudina 18, CD117, DOG1, CD34, p53, INI1, STAT6, MDM2/CDK4 IHC",
+  stati(["ngs","her2","fishHer2","mmr","sp263","sp142","alk","braf","idh1","cldn","cd117","dog1","cd34","p53","ini1","stat6","mdm2ihc","cdk4ihc"], "sede"));
+check("da inviare quanto confermato: PD-L1 22C3/28-8, FISH sarcomi, 1p/19q, CDKN2A/B, RNA, BRCA/HRD, germinali, TMB, metilazioni, FOXL2, SDHB, SS18-SSX, TFE3, MYB",
+  stati(["l22c3","l288","fishMdm2","fishEwsr1","fishSs18","fishDdit3","fishFoxo1","fishPdgfb","fishTfe3","fishMaml2","fishMyb","c1p19q","cdkn2a","rna","brca","hrd","germ","tmb","mlh1met","mgmt","foxl2","sdhb","ss18ssx","tfe3ihc","mybihc"], "invio"));
+check("non confermati restano «da verificare»: +7/−10, FISH linfomi, USP6, FOS, FGFR2b, DPYD",
+  stati(["p710","fishLinf","fishUsp6","fos","fgfr2b","dpyd"], "verificare"));
+check("ALK segnalato come Sacco; clone 43-14A della Claudina 18 dichiarato da verificare",
+  D.etichetta("alk") === "IHC ALK D5F3: in sede (Sacco)" && D.etichetta("cldn") === "IHC Claudina 18: in sede (clone 43-14A da verificare)");
+check("card PD-L1: solo i cloni che la card nomina (SP263 in sede, 22C3 e 28-8 da inviare); SP142 non proposto come sostituto",
+  D.IHC["IHC PD-L1 (22C3 / 28-8 / SP263 — platform-specific)"].join() === "sp263,l22c3,l288");
+check("astrocitoma pilocitico: stessa etichetta nella ricerca per diagnosi e nella card (FISH KIAA1549::BRAF da verificare)",
+  D.riga(D.ALTERNATIVE["Pannello RNA esteso / FISH"]) === D.riga(D.COPERTURA.BRAF));
+check("card BRAF glioma: RNA da inviare e FISH KIAA1549::BRAF da verificare",
+  D.riga(D.COPERTURA.BRAF) === "Pannello RNA esteso: da inviare · FISH KIAA1549::BRAF: da verificare");
+check("card MMR: IHC in sede, metilazione MLH1 e test germinale da inviare",
+  D.IHC["IHC MMR: MLH1 · MSH2 · MSH6 · PMS2"].join() === "mmr,mlh1met,germ");
+check("le due pagine caricano disponibilita.js con percorso relativo",
+  [SOURCE, complSrc].every(h => h.includes('<script src="./disponibilita.js"></script>')));
+check("index.html mostra la disponibilità in home, nelle card e nella ricerca per diagnosi",
+  SOURCE.includes('id="home-disp"') && SOURCE.includes('dispDi("IHC",e.ihc.test)') && SOURCE.includes('dispDi("COPERTURA",e.genes[0])') && SOURCE.includes('dispDi("ALTERNATIVE",a.alternativa)'));
+check("se disponibilita.js non si carica le pagine non si bloccano",
+  (SOURCE.match(/typeof DISPONIBILITA==="undefined"/g) || []).length === 3 && complSrc.includes('if(typeof DISPONIBILITA!=="undefined")'));
+check("nessun referto parla di disponibilità in sede o invio",
+  tutteLeEntry.every(e => !/in sede\b.*invi|da inviare|in house/i.test([e.referto, e.referto_diag, e.referto_pred].filter(Boolean).join(" "))));
+
+/* ─────────────────────────────────────────────────────────────── */
 console.log(`\n${"─".repeat(60)}\n  ${pass} passati, ${fail} falliti`);
 if (fail) { console.log("\n  Difetti:"); failures.forEach(f => console.log(`    · ${f}`)); }
 process.exitCode = fail ? 1 : 0;

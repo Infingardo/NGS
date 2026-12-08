@@ -321,9 +321,10 @@
   </div>
   <section style="width:100%;max-width:820px;margin-top:8px;background:#fff;border:1.5px solid #90CAF9;border-left:5px solid #1565C0;border-radius:10px;padding:16px 20px;">
     <div style="font-size:16px;font-weight:700;color:#0D47A1;margin-bottom:6px;">Diagnostica molecolare complementare</div>
-    <p style="font-size:13px;line-height:1.55;color:#455A64;margin-bottom:11px;">13 test selezionati non coperti dal Diatech v3: indicazioni morfologiche, metodica consigliata e limiti di interpretazione. Verificare la disponibilità in house prima dell'eventuale invio esterno.</p>
+    <p style="font-size:13px;line-height:1.55;color:#455A64;margin-bottom:11px;">13 test selezionati non coperti dal Diatech v3: indicazioni morfologiche, metodica consigliata e limiti di interpretazione. Ogni scheda indica se l'esame è in sede, da inviare o da verificare.</p>
     <a href="./test-complementari.html" style="display:inline-block;background:#1565C0;color:#fff;border-radius:6px;padding:9px 13px;text-decoration:none;font-weight:700;font-size:13px;">Consulta i test complementari →</a>
   </section>
+  <section id="home-disp" style="width:100%;max-width:820px;margin-top:18px;background:#fff;border:1.5px solid #A5D6A7;border-left:5px solid #2E7D32;border-radius:10px;padding:16px 20px;font-size:12px;line-height:1.6;color:#263238"></section>
   <div class="home-limits">
     <div class="home-limits-title">⚠️ Questo pannello NON analizza</div>
     <div class="home-limits-grid">
@@ -419,6 +420,7 @@
 
 <!-- ============ REFERTO VIEW ============ -->
 
+<script src="./disponibilita.js"></script>
 <script>
 const PANEL_VERSION="Diatech Pharmacogenetics v3 · SNV/InsDel + Fusioni + CNV + MSI";
 const DATA_REVIEWED="2026-03";       // ultima revisione generale (baseline)
@@ -914,11 +916,25 @@ function goGeneFiltered(type){state.geneTypeFilter=type;const sg=document.getEle
 function setGeneTypeFilter(t){state.geneTypeFilter=t;renderGenes();}
 function goGene(){const _tv=document.getElementById("trap-view");if(_tv)_tv.style.display="none";state.geneTypeFilter=null;const sg=document.getElementById("gene-search");if(sg)sg.value="";document.getElementById("home").style.display="none";document.getElementById("gene-view").style.display="block";document.getElementById("layout").style.display="none";document.getElementById("scope-bar").style.display="none";renderGenes();}
 function goIstotipo(id){const _tv=document.getElementById("trap-view");if(_tv)_tv.style.display="none";document.getElementById("home").style.display="none";document.getElementById("gene-view").style.display="none";document.getElementById("layout").style.display="flex";const si=document.getElementById("search");if(si)si.value="";document.getElementById("scope-bar").style.display="none";if(id){state.selected=id;state.expanded=null;state.filter="ALL";}render();}
+// Riga di disponibilità (dati in disponibilita.js). Per PD-L1 rimanda allo strumento dedicato.
+function renderDisp(ids){
+  if(!ids||typeof DISPONIBILITA==="undefined")return"";
+  const pdl1=ids.includes("sp263")?`<br>${esc(DISPONIBILITA.PDL1_AVVISO)} <a href="${DISPONIBILITA.PDL1_LINK}" target="_blank" rel="noopener noreferrer">Apri lo strumento PD-L1</a>`:"";
+  return`<div style="margin-top:6px;font-size:12px;color:#1B5E20"><b>Disponibilità:</b> ${esc(DISPONIBILITA.riga(ids))}${pdl1}</div>`;
+}
+function dispDi(mappa,chiave){return typeof DISPONIBILITA==="undefined"?null:DISPONIBILITA[mappa][chiave];}
+function renderDispHome(){
+  const box=document.getElementById("home-disp");
+  if(typeof DISPONIBILITA==="undefined"){box.style.display="none";return;}
+  const chip=t=>`<span style="display:inline-block;border:1px solid #CFD8DC;border-radius:12px;padding:1px 9px;margin:3px 4px 0 0">${esc(t)}</span>`;
+  const col=(stato,titolo)=>`<div style="margin-top:10px"><b>${titolo}</b><br>${DISPONIBILITA.perStato(stato).map(chip).join("")}</div>`;
+  box.innerHTML=`<div style="font-size:16px;font-weight:700;color:#1B5E20">Cosa facciamo in sede (ASST FBF-Sacco)</div><div style="color:#546E7A">Aggiornato al ${DISPONIBILITA.AGGIORNATO}</div>${col("sede","✅ In sede")}${col("invio","📤 Da inviare")}${col("verificare","❓ Da verificare")}`;
+}
 function renderIHCBox(e){
   if(!e.ihc)return"";
   const cfg={primary:{cls:"b-ihc-primary",icon:"🔵",label:"IHC — Test Primario"},complementary:{cls:"b-ihc-compl",icon:"🟡",label:"IHC + NGS — Complementari"},alternative:{cls:"b-ihc-alt",icon:"🟢",label:"IHC — Screening (NGS per conferma)"},ihc_only:{cls:"b-ihc-only",icon:"⚠️",label:"Solo IHC — Non nel pannello NGS"}};
   const c=cfg[e.ihc.type]||cfg.complementary;
-  return`<div class="${c.cls}"><div class="ihc-title">${c.icon} ${c.label}</div><div class="ihc-test">${esc(e.ihc.test)}</div><div class="ihc-note">${esc(e.ihc.note)}</div></div>`;
+  return`<div class="${c.cls}"><div class="ihc-title">${c.icon} ${c.label}</div><div class="ihc-test">${esc(e.ihc.test)}</div><div class="ihc-note">${esc(e.ihc.note)}</div>${renderDisp(dispDi("IHC",e.ihc.test))}</div>`;
 }
 const ROLE_ICON={diagnostico:"🔬",predittivo:"💊",prognostico:"📊",misto:"🔀"};
 const COP_LBL={coperta:"✓ analizzato dal pannello per questa classe (quali varianti: vedi scheda gene)",coperta_fus:"◐ gene nel pannello fusioni: rilevata solo se partner e breakpoint rientrano nel disegno del kit (verificare sul manuale Diatech)",parziale:"⚠️ gene nel pannello, ma non per questa classe di alterazione: NON rilevata",non_coperta:"✗ non nel pannello"};
@@ -941,7 +957,7 @@ function renderDiagnosi(lista){
       const geni=a.geni.map(g=>{const cg=coperturaAlterazione({geni:[g],classe:a.classe});
         return idx[g]&&cg==="coperta"?`<button type="button" class="${COP_CLS[cg]} dx-gene" data-gene="${esc(g)}" onclick="openGenePanel(this.dataset.gene)">${esc(g)}</button>`:`<span class="${COP_CLS[cg]}">${esc(g)}</span>`;}).join(" ");
       const lbl=c==="coperta"&&a.classe==="fusions"?COP_LBL.coperta_fus:COP_LBL[c];
-      return`<div class="dx-row"><span class="dx-alt">${esc(a.alt)}</span> <span class="dx-sub">· ${esc(CLASSE_LBL[a.classe]||a.classe)} · ${ROLE_ICON[a.ruolo]||""} ${esc(RL[a.ruolo]||a.ruolo)}</span><br>${geni} <span class="dx-sub">${esc(lbl)}</span><br>${esc(a.nota||"")}${a.alternativa?`<br><b>Alternativa:</b> ${esc(a.alternativa)}`:""}</div>`;
+      return`<div class="dx-row"><span class="dx-alt">${esc(a.alt)}</span> <span class="dx-sub">· ${esc(CLASSE_LBL[a.classe]||a.classe)} · ${ROLE_ICON[a.ruolo]||""} ${esc(RL[a.ruolo]||a.ruolo)}</span><br>${geni} <span class="dx-sub">${esc(lbl)}</span><br>${esc(a.nota||"")}${a.alternativa?`<br><b>Alternativa:</b> ${esc(a.alternativa)}${renderDisp(dispDi("ALTERNATIVE",a.alternativa))}`:""}</div>`;
     }).join("");
     const scen=d.scenario&&SC.find(s=>s.id===d.scenario);
     const link=scen?` <button type="button" class="scope-btn" data-sc="${esc(scen.id)}" onclick="goIstotipo(this.dataset.sc)">Apri scenario ${esc(scen.label)} →</button>`:"";
@@ -981,7 +997,7 @@ function render(){
     const ev=evBadges(e.evidence);
     const pc=e.genes.map(g=>{if(e.panel_coverage_warning)return`<span class="g-warn">${esc(g)} ⚠️</span>`;const ok=inPanel(g,e.type);return`<span class="${ok?"g-ok":"g-ko"}">${esc(g)} ${ok?"✓":"✗"}</span>`;}).join("");
     const isSplit=(e.role==="diagnostico"||e.role==="misto")&&e.referto_diag;
-    const coverWarnBox=e.panel_coverage_warning?`<div style="background:#FFF3E0;border:1.5px solid #FFB74D;border-left:4px solid #E65100;border-radius:6px;padding:8px 12px;font-size:12px;color:#4E342E;line-height:1.6">${esc(e.panel_coverage_warning)}</div>`:"";
+    const coverWarnBox=e.panel_coverage_warning?`<div style="background:#FFF3E0;border:1.5px solid #FFB74D;border-left:4px solid #E65100;border-radius:6px;padding:8px 12px;font-size:12px;color:#4E342E;line-height:1.6">${esc(e.panel_coverage_warning)}${renderDisp(dispDi("COPERTURA",e.genes[0]))}</div>`:"";
     // `trappola`: errore interpretativo che l'alterazione induce a commettere.
     // Campo a sé, non prosa dentro `note`: così l'indice delle trappole si genera dal dato.
     const trapBox=e.trappola?`<div class="trap-box"><div class="trap-lbl">⚠️ Trappola</div><div class="trap-txt">${esc(e.trappola)}</div></div>`:"";
@@ -1010,6 +1026,7 @@ function openModal(){document.getElementById("mo").classList.add("open");}
 function closeModal(){document.getElementById("mo").classList.remove("open");}
 function closeModalOuter(e){if(e.target===document.getElementById("mo"))closeModal();}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModal();});
+renderDispHome();
 goHome();
 </script>
 </body>
