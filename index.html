@@ -686,6 +686,79 @@ function cercaDiagnosi(q){
   return DIAGNOSI.filter(d=>!(d.escludi||[]).some(x=>n.includes(normDx(x)))&&[d.label,...d.sinonimi].map(normDx).some(s=>
     s.length<5?tok.includes(s):((" "+s).includes(" "+n)&&n.length>=4)||(" "+n+" ").includes(" "+s+" ")));
 }
+// «C'è o non c'è?»: per ciò che chiede l'oncologo (gene o esame) dice se il pannello lo legge,
+// per quali classi di alterazione, e se l'esame è in sede, da inviare o da verificare.
+// Tutto deriva da PANEL, DIAGNOSI e disponibilita.js.
+const SINONIMI_RICERCA={"her2":"erbb2","cldn18":"claudina 18","cldn18 2":"claudina 18"};
+// Parole che dicono QUALE alterazione si chiede: il verdetto riguarda la coppia gene–classe.
+// classe null = il pannello NGS non la legge per nessun gene.
+const CLASSE_CHIESTA=[
+  [/^(fusion|riarrang|traslocaz)/,"fusions","fusioni"],
+  [/^(amplificaz|cnv)/,"cnv","amplificazioni (CNV)"],
+  [/^(mutazion|mutat|snv|indel|variant|inserzion)/,"snv","SNV/InsDel"],
+  [/^(delezion|perdita)/,null,"delezioni di intere copie del gene (le piccole delezioni, es. di un esone, sono InsDel e si leggono)"],
+  [/^(espression|overespression|iperespression)/,null,"espressione proteica"]
+];
+// Parole che chiedono un METODO diverso dall'NGS: la risposta riguarda quell'esame, non il pannello.
+const METODO_CHIESTO=[
+  [/^(fish|ish)$/,"fish","in FISH"],
+  [/^(ihc|immuno)/,"ihc","in immunoistochimica"],
+  [/^metilaz/,"metilazione","metilazione"],
+  [/^germinal/,"germinal","test germinale"]
+];
+function cercaDisponibilita(q,disp){
+  const unisci=t=>normDx(t).replace(/\bpd l1\b/g,"pdl1");
+  const n=unisci(q),r={geni:[],fuori:[],esami:[],diagnosi:[],chiesta:null,metodo:null};
+  if(n.length<3)return r;
+  const tutteParole=n.split(" ");
+  tutteParole.forEach(p=>{const c=CLASSE_CHIESTA.find(([re])=>re.test(p));if(c&&!r.chiesta)r.chiesta={classe:c[1],nome:c[2]};});
+  // Una delezione o inserzione di esone è una InsDel, non una perdita di copie.
+  const esone=tutteParole.some(p=>/^(esone|exon|ex\d)/.test(p));
+  if(esone&&(!r.chiesta||r.chiesta.classe===null))r.chiesta={classe:"snv",nome:"SNV/InsDel"};
+  tutteParole.forEach(p=>{const m=METODO_CHIESTO.find(([re])=>re.test(p));if(m&&!r.metodo)r.metodo={chiave:m[1],nome:m[2]};});
+  const parole=tutteParole.filter(p=>!METODO_CHIESTO.some(([re])=>re.test(p))&&!CLASSE_CHIESTA.some(([re])=>re.test(p))&&!/^(esone|exon|ex\d|\d+$)/.test(p)&&!["di","del","gene","test"].includes(p));
+  const alias=SINONIMI_RICERCA[n]||SINONIMI_RICERCA[parole.join(" ")];
+  const combacia=g=>{const x=normDx(g);return parole.includes(x)||(parole.length===1&&parole[0].length>=3&&x.startsWith(parole[0]))||x===alias||(parole.includes("her2")&&x==="erbb2");};
+  if(r.metodo){
+    if(disp){
+      const nomi=parole.map(p=>p==="her2"?"her2":(SINONIMI_RICERCA[p]||p));
+      r.esami=Object.keys(disp.ESAMI).filter(id=>{const t=" "+unisci(disp.ESAMI[id].nome);
+        // «germ» vale solo per i soggetti che la voce nomina; per gli altri geni: da verificare.
+        if(r.metodo.chiave==="germinal"){
+          const coperti=/^(lynch|mlh1|msh2|msh6|pms2|ret|apc|brca[12]?)$/;
+          return (id==="germ"&&nomi.every(p=>coperti.test(p)))||(id==="dpyd"&&nomi.includes("dpyd"));
+        }
+        return t.includes(" "+r.metodo.chiave)&&nomi.every(p=>t.includes(" "+p));});
+    }
+    r.metodo.soggetto=parole.join(" ").toUpperCase();
+    return r;
+  }
+  const CLASSI=[["snv","SNV/InsDel"],["fusions","fusioni"],["cnv","amplificazioni (CNV)"]];
+  const tutti=[...new Set(CLASSI.flatMap(([k])=>PANEL[k]))];
+  tutti.filter(combacia).sort().forEach(g=>r.geni.push({g,
+    letta:!r.chiesta||(r.chiesta.classe!==null&&PANEL[r.chiesta.classe].includes(g)),
+    legge:CLASSI.filter(([k])=>PANEL[k].includes(g)).map(([,l])=>l),
+    nonLegge:CLASSI.filter(([k])=>!PANEL[k].includes(g)).map(([,l])=>l)}));
+  if(parole.includes("msi"))r.geni.push({g:"MSI",letta:!r.chiesta,legge:["instabilità dei microsatelliti"],nonLegge:[]});
+  PANEL.msi.filter(combacia).forEach(g=>r.geni.push({g,letta:!r.chiesta,legge:["MSI (è un marcatore del test, non un gene bersaglio)"],nonLegge:[]}));
+  const fuori=new Set(),daDiagnosi=new Set();
+  DIAGNOSI.forEach(d=>d.alterazioni.forEach(a=>{
+    const t=a.geni.filter(g=>g!=="MSI"&&!tutti.includes(g)&&!PANEL.msi.includes(g)&&combacia(g));
+    // Per i geni del pannello le diagnosi si elencano solo se non è chiesta una classe precisa.
+    if(!r.chiesta&&a.geni.some(g=>tutti.includes(g)&&combacia(g))&&!r.diagnosi.includes(d.label))r.diagnosi.push(d.label);
+    if(!t.length)return;
+    t.forEach(g=>fuori.add(g));
+    if(!r.diagnosi.includes(d.label))r.diagnosi.push(d.label);
+    if(disp)(disp.ALTERNATIVE[a.alternativa]||[]).forEach(id=>daDiagnosi.add(id));
+  }));
+  r.fuori=[...fuori].sort();
+  if(disp){
+    const contiene=(nome,ps)=>ps.length>0&&ps.every(p=>(" "+unisci(nome)).includes(" "+p));
+    r.esami=Object.keys(disp.ESAMI).filter(id=>{const nome=disp.ESAMI[id].nome;
+      return contiene(nome,tutteParole)||contiene(nome,parole)||(alias&&(" "+unisci(nome)).includes(" "+alias))||daDiagnosi.has(id);});
+  }
+  return r;
+}
 // coperta: il gene è nel pannello per la classe di questa alterazione.
 // parziale: il gene è nel pannello ma per un'altra classe → questa alterazione NON è rilevata.
 // non_coperta: nessun gene dell'alterazione è nel pannello.
@@ -797,7 +870,8 @@ function renderGenes(){
     }).join('');
     return`<div class="gene-letter">${l}</div><div class="gene-list">${pills}</div>`;
   }).join('');
-  document.getElementById('gene-grid').innerHTML=html||'<div style="color:#90A4AE;padding:20px;text-align:center">Nessun gene trovato</div>';
+  const fp=renderDisponibilita(q);
+  document.getElementById('gene-grid').innerHTML=fp+(html||(fp?'':`<div style="color:#546E7A;padding:20px;text-align:center">Nessun gene trovato${q.length>=3?': se è un gene, il pannello Diatech v3 non lo analizza; per un invio, da verificare':''}</div>`));
 }
 function openGenePanel(gene){
   const geneMap=getGeneIndex();
@@ -923,12 +997,29 @@ function renderDisp(ids){
   const pdl1=ids.includes("sp263")?`<br>${esc(DISPONIBILITA.PDL1_AVVISO)} <br><a href="${DISPONIBILITA.PDL1_LINK}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#6A1B9A;color:#fff;border-radius:6px;padding:9px 13px;text-decoration:none;font-weight:700;font-size:13px;margin:8px 0 4px">Apri lo strumento PD-L1 →</a><br>Blueprint: ${DISPONIBILITA.PDL1_FONTI.map((u,n)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">fase ${n+1}</a>`).join(", ")}`:"";
   return`<div style="margin-top:6px;font-size:12px;color:#1B5E20"><b>Disponibilità:</b> ${esc(DISPONIBILITA.riga(ids))}${pdl1}</div>`;
 }
+function renderDisponibilita(q){
+  const disp=typeof DISPONIBILITA==="undefined"?null:DISPONIBILITA;
+  const r=cercaDisponibilita(q,disp);
+  const metodoSenza=r.metodo&&r.metodo.soggetto&&!r.esami.length&&disp;
+  if(!r.geni.length&&!r.fuori.length&&!r.esami.length&&!metodoSenza)return"";
+  const riga=(icona,testo)=>`<div style="margin-top:4px">${icona} ${testo}</div>`;
+  const geni=r.geni.map(x=>x.letta
+    ?riga("✅",`<b>${esc(x.g)}: sì, nel pannello NGS (in sede)</b> per ${esc(r.chiesta?r.chiesta.nome:x.legge.join(", "))}${!r.chiesta&&x.nonLegge.length?`. <span style="color:#BF360C">Non legge: ${esc(x.nonLegge.join(", "))}</span>`:""}${(r.chiesta?r.chiesta.classe==="fusions":x.legge.includes("fusioni"))?`<br><span style="color:#BF360C">Fusioni: una specifica è rilevata solo se partner e breakpoint rientrano nel disegno del kit (verificare sul manuale Diatech)</span>`:""}`)
+    :riga("❌",`<b>${esc(x.g)}, ${esc(r.chiesta.nome)}: il pannello NGS NON le legge</b>. Di ${esc(x.g)} legge solo: ${esc(x.legge.join(", "))}`)).join("");
+  const fuori=r.fuori.map(g=>riga("❌",`<b>${esc(g)}: non nel pannello NGS</b>`)).join("");
+  const ICONA={sede:"✅",invio:"📤",verificare:"❓"};
+  const esami=r.esami.map(id=>{const x=disp.ESAMI[id];return riga(ICONA[x.stato],`${esc(x.nome)}: <b>${esc(disp.STATO_LBL[x.stato])}</b>${x.nota?` (${esc(x.nota)})`:""}`);}).join("");
+  const pdl1=disp&&r.esami.some(id=>["sp263","sp142","l22c3","l288"].includes(id))?`<div style="margin-top:8px"><a href="${disp.PDL1_LINK}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#6A1B9A;color:#fff;border-radius:6px;padding:8px 12px;text-decoration:none;font-weight:700">Apri lo strumento PD-L1 →</a></div>`:"";
+  const dx=r.diagnosi.length?`<div style="margin-top:8px">Diagnosi in elenco che lo richiedono (elenco parziale): ${r.diagnosi.map(l=>`<button type="button" class="scope-btn" data-q="${esc(l)}" onclick="cercaTesto(this.dataset.q)">${esc(l)}</button>`).join(" ")}</div>`:"";
+  return`<div style="background:#fff;border:1.5px solid #90A4AE;border-left:5px solid #1565C0;border-radius:8px;padding:12px 16px;margin-bottom:12px;font-size:13px;line-height:1.6;text-align:left"><div style="font-weight:700;color:#0D47A1">C'è o non c'è?</div>${geni}${fuori}${esami}${metodoSenza?riga("❓",`${esc(r.metodo.soggetto)} ${esc(r.metodo.nome)}: <b>non in elenco, da verificare</b>`):""}${pdl1}${dx}</div>`;
+}
+function cercaTesto(t){document.getElementById("search").value=t;onSearchInput();}
 function dispDi(mappa,chiave){return typeof DISPONIBILITA==="undefined"?null:DISPONIBILITA[mappa][chiave];}
 function renderDispHome(){
   const box=document.getElementById("home-disp");
   if(typeof DISPONIBILITA==="undefined"){box.style.display="none";return;}
   const chip=t=>`<span style="display:inline-block;border:1px solid #CFD8DC;border-radius:12px;padding:1px 9px;margin:3px 4px 0 0">${esc(t)}</span>`;
-  const col=(stato,titolo)=>`<div style="margin-top:10px"><b>${titolo}</b><br>${DISPONIBILITA.perStato(stato).map(chip).join("")}</div>`;
+  const col=(stato,titolo)=>DISPONIBILITA.perStato(stato).length?`<div style="margin-top:10px"><b>${titolo}</b><br>${DISPONIBILITA.perStato(stato).map(chip).join("")}</div>`:"";
   box.innerHTML=`<div style="font-size:16px;font-weight:700;color:#1B5E20">Cosa facciamo in sede (ASST FBF-Sacco)</div><div style="color:#546E7A">Aggiornato al ${DISPONIBILITA.AGGIORNATO}</div>${col("sede","✅ In sede")}${col("invio","📤 Da inviare")}${col("verificare","❓ Da verificare")}`;
 }
 function renderIHCBox(e){
@@ -984,10 +1075,11 @@ function render(){
   else{document.getElementById("sc-hdr").innerHTML=`<div style="display:flex;align-items:center;gap:11px;margin-bottom:3px"><span style="font-size:24px">${sc.icon}</span><div><div style="font-size:18px;font-weight:700;color:#0D1B2A">${esc(sc.label)}</div><div style="font-size:12px;color:#546E7A;font-style:italic">${esc(sc.subtitle)}</div></div></div>${sc.notes?`<div id="sc-note">${esc(sc.notes)}</div>`:""}`.trim();}
   const _q=document.getElementById("search").value;
   const _dx=cercaDiagnosi(_q);
-  document.getElementById("dx-box").innerHTML=renderDiagnosi(_dx);
-  if(!entries.length&&_dx.length){document.getElementById("sc-hdr").innerHTML="";document.getElementById("filters").innerHTML="";}
-  if(!entries.length){document.getElementById("cards").innerHTML=_dx.length?"":(_q.trim().length>=4
-    ?'<div id="no-res">Nessuna scheda e nessuna diagnosi in elenco per questo testo. <b>L\'assenza dall\'elenco non significa che il pannello non abbia nulla di utile</b>: l\'elenco delle diagnosi è parziale. Prova a cercare per gene (es. KRAS).</div>'
+  const _fp=renderDisponibilita(_q);
+  document.getElementById("dx-box").innerHTML=_fp+renderDiagnosi(_dx);
+  if(!entries.length&&(_dx.length||_fp)){document.getElementById("sc-hdr").innerHTML="";document.getElementById("filters").innerHTML="";}
+  if(!entries.length){document.getElementById("cards").innerHTML=(_dx.length||_fp)?"":(_q.trim().length>=4
+    ?'<div id="no-res">Nessuna scheda e nessuna diagnosi in elenco per questo testo, e non è tra i geni del pannello né tra gli esami in elenco: se è un gene, il pannello Diatech v3 non lo analizza; per un invio, da verificare. <b>L\'assenza dall\'elenco non significa che il pannello non abbia nulla di utile</b>: l\'elenco delle diagnosi è parziale. Prova a cercare per gene (es. KRAS).</div>'
     :'<div id="no-res">Nessun risultato — prova a cercare per gene (es. KRAS), farmaco, o istotipo</div>');return;}
   document.getElementById("cards").innerHTML=entries.map((e,i)=>{
     const _sc=entryScenarios?entryScenarios[i]:sc;

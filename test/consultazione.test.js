@@ -891,18 +891,23 @@ check("in sede quanto confermato: NGS, HER2 e FISH HER2, MMR, PD-L1 SP263/SP142,
   stati(["ngs","her2","fishHer2","mmr","sp263","sp142","alk","braf","idh1","cldn","cd117","dog1","cd34","p53","ini1","stat6","mdm2ihc","cdk4ihc"], "sede"));
 check("da inviare quanto confermato: PD-L1 22C3/28-8, FISH sarcomi, 1p/19q, CDKN2A/B, RNA, BRCA/HRD, germinali, TMB, metilazioni, FOXL2, SDHB, SS18-SSX, TFE3, MYB",
   stati(["l22c3","l288","fishMdm2","fishEwsr1","fishSs18","fishDdit3","fishFoxo1","fishPdgfb","fishTfe3","fishMaml2","fishMyb","c1p19q","cdkn2a","rna","brca","hrd","germ","tmb","mlh1met","mgmt","foxl2","sdhb","ss18ssx","tfe3ihc","mybihc"], "invio"));
-check("non confermati restano «da verificare»: +7/−10, FISH linfomi, USP6, FOS, FGFR2b, DPYD",
-  stati(["p710","fishLinf","fishUsp6","fos","fgfr2b","dpyd"], "verificare"));
-check("ALK segnalato come Sacco; clone 43-14A della Claudina 18 dichiarato da verificare",
-  D.etichetta("alk") === "IHC ALK D5F3: in sede (Sacco)" && D.etichetta("cldn") === "IHC Claudina 18: in sede (clone 43-14A da verificare)");
+check("linfomi (confermati l'08/12/2026): MYC, BCL2, BCL6 in IHC e FISH, clonalità IgH e TCR in PCR in sede",
+  stati(["mycIhc","bcl2Ihc","bcl6Ihc","fishLinf","igh","tcr"], "sede"));
+check("non disponibili in sede (08/12/2026): FISH KIAA1549::BRAF, +7/−10, USP6, FOS, FGFR2b, DPYD da inviare",
+  stati(["fishKiaa","p710","fishUsp6","fos","fgfr2b","dpyd"], "invio"));
+check("BRAF nei casi MMR dubbi: prima immuno, se equivoca NGS",
+  D.etichetta("brafMmr") === "IHC BRAF V600E nei casi MMR dubbi: in sede (solo colon-retto; se l'immuno è equivoca: NGS)");
+check("ALK segnalato come Sacco; Claudina 18 in sede come companion diagnostic (43-14A)",
+  D.etichetta("alk") === "IHC ALK D5F3: in sede (Sacco)" && D.etichetta("cldn") === "IHC Claudina 18: in sede (companion diagnostic, clone 43-14A)");
 check("card PD-L1: solo i cloni che la card nomina (SP263 in sede, 22C3 e 28-8 da inviare); SP142 non proposto come sostituto",
   D.IHC["IHC PD-L1 (22C3 / 28-8 / SP263 — platform-specific)"].join() === "sp263,l22c3,l288");
-check("astrocitoma pilocitico: stessa etichetta nella ricerca per diagnosi e nella card (FISH KIAA1549::BRAF da verificare)",
+check("astrocitoma pilocitico: stessa etichetta nella ricerca per diagnosi e nella card (FISH KIAA1549::BRAF da inviare)",
   D.riga(D.ALTERNATIVE["Pannello RNA esteso / FISH"]) === D.riga(D.COPERTURA.BRAF));
-check("card BRAF glioma: RNA da inviare e FISH KIAA1549::BRAF da verificare",
-  D.riga(D.COPERTURA.BRAF) === "Pannello RNA esteso: da inviare · FISH KIAA1549::BRAF: da verificare");
+check("card BRAF glioma: RNA e FISH KIAA1549::BRAF da inviare",
+  D.riga(D.COPERTURA.BRAF) === "Pannello RNA esteso: da inviare · FISH KIAA1549::BRAF: da inviare");
 check("card MMR: IHC in sede, metilazione MLH1 e test germinale da inviare",
-  D.IHC["IHC MMR: MLH1 · MSH2 · MSH6 · PMS2"].join() === "mmr,mlh1met,germ");
+  D.IHC["IHC MMR: MLH1 · MSH2 · MSH6 · PMS2"].join() === "mmr,brafMmr,mlh1met,germ"
+  && D.ESAMI.brafMmr.stato === "sede");
 check("PD-L1: formulazione dello strumento PD-L1 (SP263 su indicazione dell'oncologo o invio; >90%; limiti; referto; SP142 non intercambiabile)",
   ["l22c3","l288"].every(id => D.ESAMI[id].stato === "invio" && D.ESAMI[id].nota === "alternativa in sede: SP263")
   && ["quando il clone companion diagnostic richiesto è 22C3 o 28-8", "Alternativa in sede: SP263 (Ventana), su indicazione dell'oncologo curante, oppure invio esterno del clone companion",
@@ -918,12 +923,64 @@ check("card PD-L1: il markup mostra avviso SP263, strumento PD-L1 e le due fonti
   htmlPdl1.includes(D.PDL1_AVVISO) && htmlPdl1.includes(D.PDL1_LINK) && D.PDL1_FONTI.every(u => htmlPdl1.includes(`href="${u}"`)));
 check("home: pulsante che porta allo strumento PD-L1",
   /<a id="home-pdl1" href="https:\/\/infingardo\.github\.io\/PDL1\/"/.test(SOURCE));
+const { cercaDisponibilita } = require("./extract.js");
+const cerca = q => cercaDisponibilita(q, D);
+check("«brca», «brca1», «brca2»: non nel pannello, test tumorale e germinale da inviare",
+  ["brca","brca1","brca2"].every(q => { const r = cerca(q); return r.geni.length === 0 && r.fuori.length >= 1 && r.fuori.every(g => /^BRCA/.test(g)) && r.esami.includes("brca") && r.esami.includes("germ"); }), JSON.stringify(cerca("brca2")));
+const brca = cerca("brca");
+check("«brca»: elenco diagnosi dichiarato parziale e ogni pulsante porta alla sua diagnosi",
+  brca.diagnosi.length >= 2 && SOURCE.includes("Diagnosi in elenco che lo richiedono (elenco parziale):") && brca.diagnosi.every(l => cercaDiagnosi(l).some(d => d.label === l)));
+check("«kras»: sì nel pannello per SNV, dichiara cosa non legge",
+  (() => { const r = cerca("kras"); return r.geni.length === 1 && r.geni[0].legge.includes("SNV/InsDel") && r.geni[0].nonLegge.includes("amplificazioni (CNV)") && r.fuori.length === 0; })());
+check("«her2» trova ERBB2 nel pannello e gli esami HER2 in sede",
+  (() => { const r = cerca("her2"); return r.geni.some(x => x.g === "ERBB2") && r.esami.includes("her2") && r.esami.includes("fishHer2"); })());
+check("richiesta a più parole («mutazione KRAS», «fusione ROS1») trova il gene",
+  cerca("mutazione KRAS").geni.some(x => x.g === "KRAS") && cerca("fusione ROS1").geni.some(x => x.g === "ROS1"));
+check("«fgfr2b», «cldn18», «msi», «mgmt», «hrd», «tmb»: risposta con lo stato giusto",
+  cerca("fgfr2b").esami.join() === "fgfr2b" && cerca("cldn18").esami.includes("cldn") && cerca("msi").geni.some(x => x.g === "MSI")
+  && cerca("mgmt").esami.join() === "mgmt" && cerca("hrd").esami.includes("hrd") && cerca("tmb").esami.join() === "tmb");
+check("testo sconosciuto o sotto 3 lettere: nessun «sì»; senza disponibilita.js restano gli avvisi sul pannello",
+  ["zzzz","br"].every(q => { const r = cerca(q); return !r.geni.length && !r.fuori.length && !r.esami.length; })
+  && cercaDisponibilita("brca", null).fuori.join() === "BRCA1,BRCA2"
+  && SOURCE.includes("se è un gene, il pannello Diatech v3 non lo analizza; per un invio, da verificare"));
+check("classe richiesta: «fusione BRAF», «amplificazione KRAS», «delezione CDKN2A», «espressione FGFR2» → non letta",
+  [["fusione BRAF","BRAF"],["amplificazione KRAS","KRAS"],["delezione CDKN2A","CDKN2A"],["espressione FGFR2","FGFR2"]].every(([q,g]) => { const x = cerca(q).geni.find(y => y.g === g); return x && x.letta === false; }));
+check("classe richiesta letta: «amplificazione MET», «fusione NTRK», «mutazione IDH» → sì",
+  cerca("amplificazione MET").geni.some(x => x.g === "MET" && x.letta) && cerca("fusione NTRK").geni.length >= 2 && cerca("fusione NTRK").geni.every(x => x.letta) && cerca("mutazione IDH").geni.map(x => x.g).join() === "IDH1,IDH2");
+check("«BAT25», «PDL1», «NGS», «delezione CDKN2A», «mgmt metilazione» hanno risposta",
+  cerca("BAT25").geni.some(x => x.g === "BAT25") && cerca("PDL1").esami.join() === cerca("PD-L1").esami.join() && cerca("PDL1").esami.length === 4
+  && cerca("NGS").esami.includes("ngs") && cerca("delezione CDKN2A").esami.includes("cdkn2a") && cerca("mgmt metilazione").esami.join() === "mgmt");
+check("ricerca per gene: anche un gene assente ha una risposta esplicita",
+  SOURCE.includes("Nessun gene trovato${q.length>=3?': se è un gene, il pannello Diatech v3 non lo analizza; per un invio, da verificare'"));
+check("delezione/inserzione di esone = InsDel letta: «delezione esone 19 EGFR», «EGFR ex19del», «inserzione esone 20 ERBB2»",
+  [["delezione esone 19 EGFR","EGFR"],["EGFR ex19del","EGFR"],["inserzione esone 20 ERBB2","ERBB2"],["KRAS G12C","KRAS"]].every(([q,g]) => cerca(q).geni.some(x => x.g === g && x.letta)),
+  JSON.stringify(cerca("EGFR ex19del")));
+check("metodo chiesto: «ROS1 FISH», «RET germinale», «metilazione MLH1» rispondono sull'esame, mai «sì nel pannello»",
+  ["ROS1 FISH","RET germinale","metilazione MLH1"].every(q => cerca(q).geni.length === 0)
+  && cerca("ROS1 FISH").esami.length === 0 && cerca("ROS1 FISH").metodo.soggetto === "ROS1"
+  && cerca("RET germinale").esami.join() === "germ" && cerca("metilazione MLH1").esami.join() === "mlh1met");
+check("metodo chiesto in elenco: «HER2 FISH», «BRAF immuno», «ihc ALK», «fish MDM2»",
+  cerca("HER2 FISH").esami.join() === "fishHer2" && cerca("BRAF immuno").esami.includes("braf")
+  && cerca("ihc ALK").esami.join() === "alk" && cerca("fish MDM2").esami.join() === "fishMdm2");
+check("germinale: solo i soggetti nominati nell'elenco; «EGFR/BRAF/KRAS germinale» restano non in elenco",
+  ["EGFR germinale","BRAF germinale","KRAS germinale"].every(q => cerca(q).esami.length === 0 && cerca(q).metodo.soggetto)
+  && ["BRCA germinale","RET germinale","Lynch germinale","test germinale"].every(q => cerca(q).esami.join() === "germ"));
+check("«fusione MSI», «amplificazione MSI» non rispondono sì",
+  ["fusione MSI","amplificazione MSI"].every(q => cerca(q).geni.every(x => x.letta === false)));
+check("linfomi: «myc immuno», «fish bcl6», «IgH», «TCR» trovano l'esame in sede",
+  cerca("myc immuno").esami.join() === "mycIhc" && cerca("fish bcl6").esami.join() === "fishLinf" && cerca("IgH").esami.includes("igh") && cerca("TCR").esami.join() === "tcr",
+  JSON.stringify([cerca("myc immuno").esami, cerca("IgH").esami]));
+check("gene del pannello (KRAS): elenca anche le diagnosi in cui compare; con una classe chiesta non le elenca",
+  cerca("KRAS").diagnosi.length > 0 && cerca("fusione KRAS").diagnosi.length === 0,
+  JSON.stringify(cerca("KRAS").diagnosi));
+check("verdetto sulle fusioni: porta il limite su partner e breakpoint",
+  /rilevata solo se partner e breakpoint rientrano nel disegno del kit \(verificare sul manuale Diatech\)<\/span>`:""}`\)/.test(require("fs").readFileSync(require("path").join(__dirname,"..","index.html"),"utf8")));
 check("le due pagine caricano disponibilita.js con percorso relativo",
   [SOURCE, complSrc].every(h => h.includes('<script src="./disponibilita.js"></script>')));
 check("index.html mostra la disponibilità in home, nelle card e nella ricerca per diagnosi",
   SOURCE.includes('id="home-disp"') && SOURCE.includes('dispDi("IHC",e.ihc.test)') && SOURCE.includes('dispDi("COPERTURA",e.genes[0])') && SOURCE.includes('dispDi("ALTERNATIVE",a.alternativa)'));
 check("se disponibilita.js non si carica le pagine non si bloccano",
-  (SOURCE.match(/typeof DISPONIBILITA==="undefined"/g) || []).length === 3 && complSrc.includes('if(typeof DISPONIBILITA!=="undefined")'));
+  (SOURCE.match(/typeof DISPONIBILITA==="undefined"/g) || []).length === 4 && complSrc.includes('if(typeof DISPONIBILITA!=="undefined")'));
 check("nessun referto parla di disponibilità in sede o invio",
   tutteLeEntry.every(e => !/in sede\b.*invi|da inviare|in house/i.test([e.referto, e.referto_diag, e.referto_pred].filter(Boolean).join(" "))));
 
