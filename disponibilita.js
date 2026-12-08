@@ -41,8 +41,8 @@
     mdm2ihc: s("IHC MDM2"),
     cdk4ihc: s("IHC CDK4"),
 
-    l22c3: i("IHC PD-L1 22C3", "alternativa in sede: SP263"),
-    l288: i("IHC PD-L1 28-8", "alternativa in sede: SP263"),
+    l22c3: i("IHC PD-L1 22C3", "alternativa in sede: SP263, non stabilita in tutte le sedi"),
+    l288: i("IHC PD-L1 28-8", "alternativa in sede: SP263, non stabilita in tutte le sedi"),
     sdhb: i("IHC SDHB"),
     ss18ssx: i("IHC SS18-SSX"),
     tfe3ihc: i("IHC TFE3"),
@@ -78,7 +78,7 @@
     mammaglobina: i("IHC mammaglobina"),
   };
 
-  const PDL1_AVVISO = "PD-L1: quando il clone companion diagnostic richiesto è 22C3 o 28-8, non è disponibile in sede. Alternativa in sede: SP263 (Ventana), su indicazione dell'oncologo curante, oppure invio esterno del clone companion. Concordanza analitica >90% (Hirsch 2017, Tsao 2018, studi Blueprint). SP263 non è il companion diagnostic del trial: la concordanza analitica non equivale a intercambiabilità regolatoria formale, né a equivalenza clinico-decisionale vicino ai cutoff. L'uso del clone alternativo va documentato nel referto. SP142 non è intercambiabile.";
+  const PDL1_AVVISO = "PD-L1: quando il clone companion diagnostic richiesto è 22C3 o 28-8, non è disponibile in sede. Alternativa in sede: SP263 (Ventana), su indicazione dell'oncologo curante, oppure invio esterno del clone companion. L'intercambiabilità dipende dalla sede: supportata nel polmone (studi Blueprint, solo polmone) e, con studi piccoli, nel testa-collo; limitata a un solo studio in esofago squamoso, uroteliale (22C3) e melanoma (28-8); non stabilita in gastrico, TNBC, cervice (22C3) e uroteliale (28-8). Fuori da polmone e testa-collo: inviare il clone companion, salvo che l'oncologo accetti SP263 conoscendone il limite. SP263 non è il companion diagnostic del trial: la concordanza analitica non equivale a intercambiabilità regolatoria formale, né a equivalenza clinico-decisionale vicino ai cutoff. L'uso del clone alternativo va documentato nel referto. SP142 non è intercambiabile.";
   const PDL1_FONTI = ["https://doi.org/10.1016/j.jtho.2016.11.2228", "https://doi.org/10.1016/j.jtho.2018.05.013"];
   const PDL1_LINK = "https://infingardo.github.io/PDL1/";
 

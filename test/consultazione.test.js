@@ -908,10 +908,10 @@ check("card BRAF glioma: RNA e FISH KIAA1549::BRAF da inviare",
 check("card MMR: IHC in sede, metilazione MLH1 e test germinale da inviare",
   D.IHC["IHC MMR: MLH1 · MSH2 · MSH6 · PMS2"].join() === "mmr,brafMmr,mlh1met,germ"
   && D.ESAMI.brafMmr.stato === "sede");
-check("PD-L1: formulazione dello strumento PD-L1 (SP263 su indicazione dell'oncologo o invio; >90%; limiti; referto; SP142 non intercambiabile)",
-  ["l22c3","l288"].every(id => D.ESAMI[id].stato === "invio" && D.ESAMI[id].nota === "alternativa in sede: SP263")
+check("PD-L1: formulazione dello strumento PD-L1 (SP263 su indicazione dell'oncologo o invio; intercambiabilità per sede; limiti; referto; SP142 non intercambiabile)",
+  ["l22c3","l288"].every(id => D.ESAMI[id].stato === "invio" && D.ESAMI[id].nota === "alternativa in sede: SP263, non stabilita in tutte le sedi") && !/>90%/.test(D.PDL1_AVVISO)
   && ["quando il clone companion diagnostic richiesto è 22C3 o 28-8", "Alternativa in sede: SP263 (Ventana), su indicazione dell'oncologo curante, oppure invio esterno del clone companion",
-      "Concordanza analitica >90% (Hirsch 2017, Tsao 2018, studi Blueprint)",
+      "supportata nel polmone (studi Blueprint, solo polmone)", "non stabilita in gastrico, TNBC, cervice (22C3) e uroteliale (28-8)", "limitata a un solo studio in esofago squamoso, uroteliale (22C3) e melanoma (28-8)", "Fuori da polmone e testa-collo: inviare il clone companion",
       "non equivale a intercambiabilità regolatoria formale, né a equivalenza clinico-decisionale vicino ai cutoff",
       "va documentato nel referto", "SP142 non è intercambiabile"].every(x => D.PDL1_AVVISO.includes(x))
   && D.PDL1_FONTI.length === 2);
