@@ -286,6 +286,7 @@
     </div>
     
   </div>
+  <div style="width:100%;max-width:820px;margin-top:16px;text-align:center"><a id="home-pdl1" href="https://infingardo.github.io/PDL1/" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#6A1B9A;color:#fff;border-radius:6px;padding:9px 13px;text-decoration:none;font-weight:700;font-size:13px;font-size:15px;padding:12px 20px">Ti serve il PD-L1? Apri lo strumento PD-L1 →</a></div>
   <div class="home-panel-section">
     <div class="home-panel-title">Cosa analizza questo pannello &mdash; clicca per esplorare</div>
     <div class="home-panel-grid">
@@ -919,7 +920,7 @@ function goIstotipo(id){const _tv=document.getElementById("trap-view");if(_tv)_t
 // Riga di disponibilità (dati in disponibilita.js). Per PD-L1 rimanda allo strumento dedicato.
 function renderDisp(ids){
   if(!ids||typeof DISPONIBILITA==="undefined")return"";
-  const pdl1=ids.includes("sp263")?`<br>${esc(DISPONIBILITA.PDL1_AVVISO)} <a href="${DISPONIBILITA.PDL1_LINK}" target="_blank" rel="noopener noreferrer">Apri lo strumento PD-L1</a> · Blueprint: ${DISPONIBILITA.PDL1_FONTI.map((u,n)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">fase ${n+1}</a>`).join(", ")}`:"";
+  const pdl1=ids.includes("sp263")?`<br>${esc(DISPONIBILITA.PDL1_AVVISO)} <br><a href="${DISPONIBILITA.PDL1_LINK}" target="_blank" rel="noopener noreferrer" style="display:inline-block;background:#6A1B9A;color:#fff;border-radius:6px;padding:9px 13px;text-decoration:none;font-weight:700;font-size:13px;margin:8px 0 4px">Apri lo strumento PD-L1 →</a><br>Blueprint: ${DISPONIBILITA.PDL1_FONTI.map((u,n)=>`<a href="${u}" target="_blank" rel="noopener noreferrer">fase ${n+1}</a>`).join(", ")}`:"";
   return`<div style="margin-top:6px;font-size:12px;color:#1B5E20"><b>Disponibilità:</b> ${esc(DISPONIBILITA.riga(ids))}${pdl1}</div>`;
 }
 function dispDi(mappa,chiave){return typeof DISPONIBILITA==="undefined"?null:DISPONIBILITA[mappa][chiave];}

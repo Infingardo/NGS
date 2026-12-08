@@ -7,4 +7,4 @@
 - **Giro completato e pubblicato il 05/12/2026**: PR #7 unita in main (facd3c1), GitHub Pages pubblicato e verificato, branch cancellato. Prossimo giro: badge `evidence`/regola FDA, documento clinico `.md`, linee guida ESMO/AIOM sui PDF di Filippo, PD-L1.
 - **Decisioni prese:** PD-L1 escluso; gruppo B solo testo; ESMO/AIOM «non reperito» (passaggio unico sui PDF di Filippo); NCCN «non consultato (accesso riservato)»; POLE «non reperita» (non «non autorizzato»); KRAS G12C CRC lacuna senza card.
 - **Disponibilità in sede** (08/12/2026, `disponibilita.js`, unico file da aggiornare). PD-L1: alternativa in sede a 22C3/28-8 = SP263, con la formulazione dello strumento PD-L1. Aperti: clone Claudina 18, voci «da verificare», referti ALK/EGFR con «prima linea»; nel repo PDL1 note che propongono SP142 come alternativa.
-- **Test:** `node test/consultazione.test.js` → 275/0 (08/12/2026).
+- **Test:** `node test/consultazione.test.js` → 276/0 (08/12/2026).
