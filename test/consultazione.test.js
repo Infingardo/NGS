@@ -537,7 +537,7 @@ check("UI: i geni cliccabili sono <button> con data-gene (niente stringhe JS int
 // round 2 verify-agent
 check("solo fusioni coperte (TMI) → esito 'fusione', non 'si'", esitoDi("tmi") === "fusione" && esitoDi("fibrosarcoma_infantile") === "fusione");
 const sec = esitoDiagnosi(DIAGNOSI.find(d => d.id === "secretorio"));
-check("le fusioni non entrano nel conteggio delle alterazioni analizzate", sec.coperte === 0 && sec.fusioni === 2, JSON.stringify(sec));
+check("le fusioni non entrano nel conteggio delle alterazioni analizzate", sec.coperte === 0 && sec.fusioni === 4, JSON.stringify(sec));
 check("granulosa: avviso che la scheda vale solo per il tipo adulto", /solo per il tipo ADULTO/.test(DIAGNOSI.find(d => d.id === "granulosa_adulto").avviso || ""));
 check("endometrio: avviso sulla gerarchia POLE → dMMR → p53", /POLE patogenetico → dMMR\/MSI → p53/.test(DIAGNOSI.find(d => d.id === "endometrio").avviso || ""));
 check("frammento interno di parola non trova diagnosi ('arcoma')", ids("arcoma").length === 0, ids("arcoma").join(","));
@@ -975,6 +975,31 @@ check("gene del pannello (KRAS): elenca anche le diagnosi in cui compare; con un
   JSON.stringify(cerca("KRAS").diagnosi));
 check("verdetto sulle fusioni: porta il limite su partner e breakpoint",
   /rilevata solo se partner e breakpoint rientrano nel disegno del kit \(verificare sul manuale Diatech\)<\/span>`:""}`\)/.test(require("fs").readFileSync(require("path").join(__dirname,"..","index.html"),"utf8")));
+// Ghiandole salivari (WHO Head and Neck 5ª ed., capitolo 4, letto l'08/12/2026)
+const SALIVARI = ["secretorio","mucoepidermoide","adenoidocistico","duttale_salivare","intraduttale_salivare","ex_pleomorfo","mioepiteliale_salivare","epimioepiteliale","mucinoso_salivare","adenoma_pleomorfo","basali_salivare","acinose_salivare","cellule_chiare_salivare","polimorfo_salivare","microsecretorio"];
+const sal = q => cercaDiagnosi(q).map(d => d.id).sort().join();
+check("«parotide», «ghiandole salivari», «salivari» elencano tutte le 15 voci salivari",
+  ["parotide","ghiandole salivari","salivari","ghiandola sottomandibolare"].every(q => sal(q) === [...SALIVARI].sort().join()), sal("parotide"));
+const diag = id => DIAGNOSI.find(d => d.id === id);
+const cop = id => diag(id).alterazioni.map(coperturaAlterazione).join();
+check("duttale salivare: copertura per classe (CNV/SNV coperte, PTEN delezione e AR no)",
+  cop("duttale_salivare") === "coperta,coperta,coperta,coperta,parziale,coperta,coperta,coperta,non_coperta,parziale,parziale", cop("duttale_salivare"));
+check("intraduttale con TUT1::ETV5; fusioni e amplificazioni PLAG1/HMGA2 su righe distinte",
+  diag("intraduttale_salivare").alterazioni.some(a => a.alt.startsWith("TUT1::ETV5"))
+  && ["ex_pleomorfo","adenoma_pleomorfo"].every(id => diag(id).alterazioni.some(a => a.classe === "cnv" && /Amplificazione.*HMGA2/.test(a.alt)) && diag(id).alterazioni.every(a => a.classe !== "fusions" || !/mplificazion/.test(a.alt))));
+check("secretorio: MAML3 non coperta, MET e VIM::RET nel pannello fusioni", cop("secretorio") === "coperta,coperta,coperta,non_coperta,coperta", cop("secretorio"));
+check("entità senza nulla nel pannello hanno esito 'no'",
+  ["adenoma_pleomorfo","mioepiteliale_salivare","acinose_salivare","cellule_chiare_salivare","polimorfo_salivare","microsecretorio","adenoidocistico","mucoepidermoide"].every(id => esitoDi(id) === "no"));
+check("mucinoso ed epiteliale-mioepiteliale: AKT1 e HRAS letti", esitoDi("mucinoso_salivare") === "si" && esitoDi("epimioepiteliale") === "si");
+check("avvisi WHO: MAML2 da confermare, RET falsamente negativa, NFIB non specifico, ex adenoma pleomorfo",
+  /confermata con PCR per MAML2 o NGS/.test(diag("mucoepidermoide").avviso) && /falsamente negativa con NCOA4::RET/.test(diag("intraduttale_salivare").avviso)
+  && /NFIB da solo non è specifico/.test(diag("adenoidocistico").avviso) && /da soli non provano la malignità/.test(diag("ex_pleomorfo").avviso));
+check("AR e S100 in sede, PLAG1 da inviare per NGS, NR4A3 e mammaglobina non in sede (da inviare)",
+  stati(["arIhc","s100"], "sede") && stati(["plag1","nr4a3","mammaglobina"], "invio"));
+check("ricerca «plag1»: fuori pannello, NGS esterno, diagnosi salivari",
+  cerca("plag1").fuori.includes("PLAG1") && cerca("plag1").esami.includes("plag1") && cerca("plag1").diagnosi.includes("Carcinoma ex adenoma pleomorfo"), JSON.stringify(cerca("plag1")));
+check("le voci salivari non compaiono per sedi diverse",
+  sal("carcinoma duttale della mammella") === "" && sal("carcinoma a cellule acinose del pancreas") === "" && sal("adenocarcinoma mucinoso del colon") === "" && sal("carcinoma a cellule chiare del rene") === "");
 check("le due pagine caricano disponibilita.js con percorso relativo",
   [SOURCE, complSrc].every(h => h.includes('<script src="./disponibilita.js"></script>')));
 check("index.html mostra la disponibilità in home, nelle card e nella ricerca per diagnosi",

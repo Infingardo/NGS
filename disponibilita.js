@@ -30,6 +30,8 @@
     p53: s("IHC p53"),
     ini1: s("IHC INI1"),
     stat6: s("IHC STAT6"),
+    arIhc: s("IHC AR (recettore degli androgeni)"),
+    s100: s("IHC S100"),
     mycIhc: s("IHC MYC (C-MYC)", "linfomi B: prima l'immuno, poi la FISH"),
     bcl2Ihc: s("IHC BCL2"),
     bcl6Ihc: s("IHC BCL6"),
@@ -64,6 +66,7 @@
     mgmt: i("Metilazione MGMT"),
     tmb: i("TMB formale"),
     foxl2: i("FOXL2 mirato"),
+    plag1: i("PLAG1 (NGS)"),
 
     fishKiaa: i("FISH KIAA1549::BRAF"),
     p710: i("Profilo +7/−10"),
@@ -71,6 +74,8 @@
     fos: i("FOS (IHC o FISH)"),
     fgfr2b: i("IHC FGFR2b"),
     dpyd: i("DPYD germinale"),
+    nr4a3: i("IHC NR4A3"),
+    mammaglobina: i("IHC mammaglobina"),
   };
 
   const PDL1_AVVISO = "PD-L1: quando il clone companion diagnostic richiesto è 22C3 o 28-8, non è disponibile in sede. Alternativa in sede: SP263 (Ventana), su indicazione dell'oncologo curante, oppure invio esterno del clone companion. Concordanza analitica >90% (Hirsch 2017, Tsao 2018, studi Blueprint). SP263 non è il companion diagnostic del trial: la concordanza analitica non equivale a intercambiabilità regolatoria formale, né a equivalenza clinico-decisionale vicino ai cutoff. L'uso del clone alternativo va documentato nel referto. SP142 non è intercambiabile.";
@@ -93,6 +98,12 @@
 
   const ALTERNATIVE = {
     "FISH DDIT3": ["fishDdit3"],
+    "IHC AR": ["arIhc"],
+    "IHC HER2; FISH HER2": ["her2", "fishHer2"],
+    "IHC NR4A3": ["nr4a3"],
+    "PLAG1: NGS esterno": ["plag1"],
+    "PLAG1/HMGA2: NGS esterno": ["plag1", "rna"],
+    "FISH SS18; pannello RNA esteso": ["fishSs18", "rna"],
     "FISH EWSR1": ["fishEwsr1"],
     "FISH EWSR1 break-apart; pannello RNA esteso": ["fishEwsr1", "rna"],
     "FISH FOXO1": ["fishFoxo1"],
