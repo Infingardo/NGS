@@ -6,7 +6,7 @@
           "verificare" = disponibilità non confermata: non presumerla.
    Fonte: indicazioni di Filippo dell'08/12/2026 e lista anticorpi FBF/Sacco. */
 (function (root) {
-  const AGGIORNATO = "08/12/2026";
+  const AGGIORNATO = "15/12/2026";
   const STATO_LBL = { sede: "in sede", invio: "da inviare", verificare: "da verificare" };
   const s = (nome, nota) => ({ nome, stato: "sede", nota });
   const i = (nome, nota) => ({ nome, stato: "invio", nota });
@@ -20,7 +20,8 @@
     brafMmr: s("IHC BRAF V600E nei casi MMR dubbi", "solo colon-retto; se l'immuno è equivoca: NGS"),
     sp263: s("IHC PD-L1 SP263"),
     sp142: s("IHC PD-L1 SP142"),
-    alk: s("IHC ALK D5F3", "Sacco"),
+    alk: s("IHC ALK D5F3", "Sacco; clone companion, da riservare a polmone e casi dubbi"),
+    alkAlk1: s("IHC ALK-1", "Sacco; clone di scelta per ALCL e IMT"),
     braf: s("IHC BRAF V600E (VE1)"),
     idh1: s("IHC IDH1 R132H"),
     cldn: s("IHC Claudina 18", "companion diagnostic, clone 43-14A"),
@@ -112,7 +113,7 @@
     "FISH MDM2; IHC CDK4 solo come supporto": ["fishMdm2", "cdk4ihc"],
     "FISH MYB; IHC MYB (non specifica)": ["fishMyb", "mybihc"],
     "FISH break-apart PDGFB o pannello RNA esteso": ["fishPdgfb", "rna"],
-    "IHC ALK": ["alk"],
+    "IHC ALK": ["alk", "alkAlk1"],
     "IHC INI1 (perdita)": ["ini1"],
     "IHC MLH1/PMS2/MSH2/MSH6": ["mmr"],
     "IHC SDHB; consulenza genetica": ["sdhb"],
