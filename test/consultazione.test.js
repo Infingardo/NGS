@@ -888,7 +888,7 @@ check("ogni codice usato nelle mappe esiste nell'elenco esami",
   [D.IHC, D.ALTERNATIVE, D.COPERTURA, D.COMPLEMENTARI].every(m => Object.values(m).flat().every(id => D.ESAMI[id])));
 const stati = (ids, atteso) => ids.every(id => D.ESAMI[id] && D.ESAMI[id].stato === atteso);
 check("in sede quanto confermato: NGS, HER2 e FISH HER2, MMR, PD-L1 SP263/SP142, ALK, BRAF, IDH1, Claudina 18, CD117, DOG1, CD34, p53, INI1, STAT6, MDM2/CDK4 IHC",
-  stati(["ngs","her2","fishHer2","mmr","sp263","sp142","alk","braf","idh1","cldn","cd117","dog1","cd34","p53","ini1","stat6","mdm2ihc","cdk4ihc"], "sede"));
+  stati(["ngs","her2","fishHer2","mmr","sp263","sp142","alk","alkAlk1","braf","idh1","cldn","cd117","dog1","cd34","p53","ini1","stat6","mdm2ihc","cdk4ihc"], "sede"));
 check("da inviare quanto confermato: PD-L1 22C3/28-8, FISH sarcomi, 1p/19q, CDKN2A/B, RNA, BRCA/HRD, germinali, TMB, metilazioni, FOXL2, SDHB, SS18-SSX, TFE3, MYB",
   stati(["l22c3","l288","fishMdm2","fishEwsr1","fishSs18","fishDdit3","fishFoxo1","fishPdgfb","fishTfe3","fishMaml2","fishMyb","c1p19q","cdkn2a","rna","brca","hrd","germ","tmb","mlh1met","mgmt","foxl2","sdhb","ss18ssx","tfe3ihc","mybihc"], "invio"));
 check("linfomi (confermati l'08/12/2026): MYC, BCL2, BCL6 in IHC e FISH, clonalità IgH e TCR in PCR in sede",
@@ -897,8 +897,11 @@ check("non disponibili in sede (08/12/2026): FISH KIAA1549::BRAF, +7/−10, USP6
   stati(["fishKiaa","p710","fishUsp6","fos","fgfr2b","dpyd"], "invio"));
 check("BRAF nei casi MMR dubbi: prima immuno, se equivoca NGS",
   D.etichetta("brafMmr") === "IHC BRAF V600E nei casi MMR dubbi: in sede (solo colon-retto; se l'immuno è equivoca: NGS)");
-check("ALK segnalato come Sacco; Claudina 18 in sede come companion diagnostic (43-14A)",
-  D.etichetta("alk") === "IHC ALK D5F3: in sede (Sacco)" && D.etichetta("cldn") === "IHC Claudina 18: in sede (companion diagnostic, clone 43-14A)");
+check("ALK: D5F3 e ALK-1 al Sacco, con indicazione di reparto (D5F3 riservato a polmone e casi dubbi; ALK-1 per ALCL e IMT); Claudina 18 in sede come companion diagnostic (43-14A)",
+  D.etichetta("alk") === "IHC ALK D5F3: in sede (Sacco; clone companion, da riservare a polmone e casi dubbi)" &&
+  D.etichetta("alkAlk1") === "IHC ALK-1: in sede (Sacco; clone di scelta per ALCL e IMT)" &&
+  D.IHC["IHC anti-ALK (clone D5F3 Ventana — Benchmark)"].join() === "alk" &&
+  D.ALTERNATIVE["IHC ALK"].join() === "alk,alkAlk1" && D.etichetta("cldn") === "IHC Claudina 18: in sede (companion diagnostic, clone 43-14A)");
 check("card PD-L1: solo i cloni che la card nomina (SP263 in sede, 22C3 e 28-8 da inviare); SP142 non proposto come sostituto",
   D.IHC["IHC PD-L1 (22C3 / 28-8 / SP263 — platform-specific)"].join() === "sp263,l22c3,l288");
 check("astrocitoma pilocitico: stessa etichetta nella ricerca per diagnosi e nella card (FISH KIAA1549::BRAF da inviare)",
@@ -961,7 +964,7 @@ check("metodo chiesto: «ROS1 FISH», «RET germinale», «metilazione MLH1» ri
   && cerca("RET germinale").esami.join() === "germ" && cerca("metilazione MLH1").esami.join() === "mlh1met");
 check("metodo chiesto in elenco: «HER2 FISH», «BRAF immuno», «ihc ALK», «fish MDM2»",
   cerca("HER2 FISH").esami.join() === "fishHer2" && cerca("BRAF immuno").esami.includes("braf")
-  && cerca("ihc ALK").esami.join() === "alk" && cerca("fish MDM2").esami.join() === "fishMdm2");
+  && cerca("ihc ALK").esami.join() === "alk,alkAlk1" && cerca("fish MDM2").esami.join() === "fishMdm2");
 check("germinale: solo i soggetti nominati nell'elenco; «EGFR/BRAF/KRAS germinale» restano non in elenco",
   ["EGFR germinale","BRAF germinale","KRAS germinale"].every(q => cerca(q).esami.length === 0 && cerca(q).metodo.soggetto)
   && ["BRCA germinale","RET germinale","Lynch germinale","test germinale"].every(q => cerca(q).esami.join() === "germ"));
